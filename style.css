@@ -1067,11 +1067,13 @@ footer {
 
 /* TITULO */
 
-.service-card h3{
-  font-size: 45px;
+.service-card h3 {
+  font-size: clamp(28px, 2.5vw, 38px);
   color: #fff;
-  line-height: 1.1;
+  line-height: 1.15;
   margin-top: 35px;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 /* TEXTO */
@@ -1140,8 +1142,9 @@ footer {
     padding: 30px;
   }
 
-  .service-card h4{
-    font-size: 32px;
+  .service-card h3{
+    font-size: 28px;
+    line-height: 1.2;
   }
 
   .service-card p{
