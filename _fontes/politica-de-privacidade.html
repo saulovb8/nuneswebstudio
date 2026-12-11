@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- Fonte do PDF politica-de-privacidade.pdf (raiz do site).
+     A pasta _fontes/ começa com "_" e por isso não é publicada pelo
+     GitHub Pages (Jekyll). Para regerar o PDF, veja CONTEXTO-PROJETO.md
+     (Rodada 15). -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Política de Privacidade — NunesWebStudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 18mm 0 18mm; }
+  @page cover { margin: 0; }
+  :root {
+    --gold: #d4af37; --gold-light: #e9cf7a; --gold-dark: #8a6b1e;
+    --ink: #0a0a0b; --graphite: #141518; --line: rgba(212,175,55,.28);
+    --text: #2a2a2e; --muted: #6b6b72;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: "Poppins", sans-serif; color: var(--text); font-size: 9.8pt; line-height: 1.55;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Capa */
+  .cover { height: 297mm; background: radial-gradient(70% 55% at 85% 10%, rgba(212,175,55,.20), transparent 60%),
+           linear-gradient(160deg, var(--graphite), var(--ink) 70%); color: #f4f1e8;
+           padding: 26mm 22mm; display: flex; flex-direction: column; justify-content: space-between;
+           page-break-after: always; position: relative; overflow: hidden; page: cover; }
+  .cover::before { content: ""; position: absolute; inset: 0;
+           background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                             linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+           background-size: 14mm 14mm; }
+  .cover > * { position: relative; }
+  .brand { font-weight: 700; font-size: 15pt; letter-spacing: -.01em; }
+  .brand span { color: var(--gold); }
+  .tag { font-family: "JetBrains Mono", monospace; font-size: 8.5pt; letter-spacing: .22em; color: var(--gold-light);
+         text-transform: uppercase; border: 1px solid var(--line); padding: 2mm 4mm; border-radius: 99px; display: inline-block; }
+  .cover h1 { font-size: 40pt; line-height: 1.05; font-weight: 700; letter-spacing: -.02em; margin: 8mm 0 6mm; }
+  .cover h1 em { font-style: normal; color: var(--gold-light); }
+  .cover p.lead { font-weight: 300; font-size: 12pt; max-width: 130mm; color: #cfcabb; }
+  .cover .meta { display: flex; gap: 14mm; font-family: "JetBrains Mono", monospace; font-size: 8.5pt; color: #a9a495;
+                 border-top: 1px solid var(--line); padding-top: 6mm; }
+  .cover .meta b { display: block; color: var(--gold-light); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; font-size: 7.5pt; margin-bottom: 1mm; }
+
+  /* Conteúdo */
+  .page { padding: 2mm 22mm 0; }
+  .run { display: flex; justify-content: space-between; align-items: center; font-size: 8pt; color: var(--muted);
+         border-bottom: 1px solid #e7e2d2; padding-bottom: 4mm; margin-bottom: 9mm; }
+  .run .brand { font-size: 10pt; color: var(--ink); }
+  section { margin-bottom: 5.5mm; break-inside: avoid-page; }
+  h2 { font-size: 13pt; font-weight: 600; color: var(--ink); margin-bottom: 2.5mm; display: flex; gap: 3.5mm; align-items: baseline; }
+  h2 .n { font-family: "JetBrains Mono", monospace; font-size: 9pt; color: var(--gold-dark); font-weight: 500; }
+  p + p { margin-top: 2mm; }
+  ul { margin: 2mm 0 0 0; list-style: none; }
+  li { padding-left: 5mm; position: relative; margin-top: 1.4mm; }
+  li::before { content: ""; position: absolute; left: 0; top: 2.6mm; width: 2mm; height: 2mm; border-radius: 50%; background: var(--gold); }
+  b, strong { font-weight: 600; color: var(--ink); }
+  .note { background: #faf7ee; border-left: 2.5px solid var(--gold); padding: 4mm 5mm; border-radius: 0 3mm 3mm 0; margin-top: 3mm; }
+  .contact { margin-top: 5mm; background: linear-gradient(160deg, var(--graphite), var(--ink)); color: #e9e5d8;
+             border-radius: 4mm; padding: 6mm 8mm; break-inside: avoid; }
+  .contact h2 { color: #fff; }
+  .contact a { color: var(--gold-light); text-decoration: none; }
+  .foot { margin-top: 8mm; font-size: 8pt; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="brand">Nunes<span>Web</span>Studio</div>
+  <div>
+    <span class="tag">Documento oficial · LGPD</span>
+    <h1>Política de <em>Privacidade</em></h1>
+    <p class="lead">Como a NunesWebStudio trata as informações de quem visita o site nuneswebstudio.com.br e entra em contato para solicitar um orçamento.</p>
+  </div>
+  <div class="meta">
+    <div><b>Versão</b>1.0</div>
+    <div><b>Atualizada em</b>11 de dezembro de 2026</div>
+    <div><b>Site</b>nuneswebstudio.com.br</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="run"><div class="brand">Nunes<span style="color:var(--gold)">Web</span>Studio</div><div>Política de Privacidade</div></div>
+
+  <section>
+    <h2><span class="n">01</span>Quem somos</h2>
+    <p>A <b>NunesWebStudio</b> é um estúdio de desenvolvimento web que cria landing pages, sites corporativos, e-commerce, lojas virtuais e sistemas web. Para os fins da Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD), a NunesWebStudio é a <b>controladora</b> dos dados pessoais descritos neste documento.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Quais dados coletamos</h2>
+    <p>O site não tem cadastro, login nem formulário que envie dados para um servidor próprio. Só tratamos as informações que você decide compartilhar:</p>
+    <ul>
+      <li><b>Contato pelo WhatsApp:</b> seu nome, número de telefone e o conteúdo das mensagens que você enviar.</li>
+      <li><b>Contato por e-mail:</b> seu endereço de e-mail, nome e o conteúdo da mensagem.</li>
+      <li><b>Formulário de orçamento:</b> as respostas que você escolher (tipo de projeto, prazo, etc.) são montadas em uma mensagem que abre no seu WhatsApp. Nada é enviado antes de você tocar em “enviar” no próprio WhatsApp.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Para que usamos</h2>
+    <ul>
+      <li>Responder dúvidas e enviar propostas e orçamentos;</li>
+      <li>Planejar, desenvolver e entregar o projeto contratado;</li>
+      <li>Manter o histórico do atendimento e cumprir obrigações legais e fiscais.</li>
+    </ul>
+    <p class="note">A NunesWebStudio <b>não vende, não aluga e não compartilha</b> seus dados com terceiros para fins de marketing.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Bases legais</h2>
+    <p>Tratamos seus dados com base no <b>procedimento preliminar a um contrato</b> a pedido do titular (art. 7º, V, da LGPD), na <b>execução do contrato</b> quando o projeto é fechado, e no <b>cumprimento de obrigação legal</b> (art. 7º, II) para registros fiscais.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Cookies e armazenamento no navegador</h2>
+    <p>O site <b>não usa cookies de rastreamento, publicidade ou ferramentas de análise</b> (como Google Analytics). A única informação guardada no seu navegador é a <b>preferência de idioma</b> (PT ou EN), salva no armazenamento local do próprio navegador. Ela não identifica você e pode ser apagada a qualquer momento nas configurações do navegador.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Serviços de terceiros</h2>
+    <p>Para funcionar, o site carrega recursos de serviços externos, que podem registrar dados técnicos da conexão (como endereço IP e tipo de navegador) segundo as suas próprias políticas:</p>
+    <ul>
+      <li><b>GitHub Pages</b> — hospedagem do site;</li>
+      <li><b>Google Fonts</b> — fontes tipográficas;</li>
+      <li><b>Cloudflare (cdnjs)</b> — bibliotecas de animação;</li>
+      <li><b>WhatsApp (Meta)</b> — quando você escolhe conversar por lá.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>Por quanto tempo guardamos</h2>
+    <p>As conversas e informações de contato são mantidas pelo tempo necessário para o atendimento e a execução do projeto. Dados ligados a contratos e notas fiscais são guardados pelo prazo exigido pela legislação. Depois disso, são excluídos.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">08</span>Segurança</h2>
+    <p>O site é servido com conexão criptografada (HTTPS) e o acesso às conversas e arquivos de clientes é restrito ao responsável pelo estúdio. Nenhum sistema é totalmente imune a falhas, mas adotamos medidas razoáveis para proteger suas informações.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">09</span>Seus direitos</h2>
+    <p>Pela LGPD, você pode, a qualquer momento e sem custo:</p>
+    <ul>
+      <li>confirmar se tratamos seus dados e ter acesso a eles;</li>
+      <li>corrigir dados incompletos, inexatos ou desatualizados;</li>
+      <li>pedir a exclusão dos dados, salvo quando a lei exigir que sejam mantidos;</li>
+      <li>revogar o consentimento e pedir informações sobre com quem os dados foram compartilhados.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span>Alterações nesta política</h2>
+    <p>Esta política pode ser atualizada para refletir mudanças no site ou na legislação. A data da versão mais recente fica sempre na capa deste documento.</p>
+  </section>
+
+  <div class="contact">
+    <h2><span class="n" style="color:var(--gold-light)">11</span>Fale com a NunesWebStudio</h2>
+    <p>Para exercer seus direitos ou tirar dúvidas sobre esta política:</p>
+    <p>E-mail: <a href="mailto:contatonuneswebstudio@gmail.com">contatonuneswebstudio@gmail.com</a><br>
+       WhatsApp: <a href="https://wa.me/5579998365235">+55 (79) 99836-5235</a><br>
+       Site: <a href="https://nuneswebstudio.com.br">nuneswebstudio.com.br</a></p>
+    <p style="margin-top:5mm;font-size:8pt;color:#8f8a7c">© 2026 NunesWebStudio. Todos os direitos reservados.</p>
+  </div>
+
+</div>
+
+</body>
+</html>

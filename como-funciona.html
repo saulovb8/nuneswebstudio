@@ -24,74 +24,37 @@
 
 <header class="header">
 
-  <nav class="nav">
-    <a href="index.html">INÍCIO</a>
-    <a href="index.html#services">SERVIÇOS</a>
-    <a href="index.html#pricing">PLANOS</a>
-    <a href="index.html#diferenciais">DIFERENCIAIS</a>
+  <!-- Mesma ordem e mesmas âncoras do menu da página principal -->
+  <nav class="nav" aria-label="Navegação principal">
+    <a href="index.html#inicio">INÍCIO</a>
+    <a href="index.html#servicos">SERVIÇOS</a>
+    <a href="index.html#planos">PLANOS</a>
   </nav>
 
-  <a href="https://wa.me/5579998365235" target="_blank" rel="noopener" class="btn-header">ORÇAMENTO GRÁTIS</a>
+  <div class="lang-switch" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+  </div>
 
 </header>
 
-<!-- ================= HERO ================= -->
-
-<section class="hero">
-
-<div class="hero-content">
-
-<span class="badge">
-<i class="fa-solid fa-star"></i>
-PROCESSO DE DESENVOLVIMENTO
-</span>
-
-<h1>
-
-Como transformo sua ideia em um
-<span>site profissional</span>
-
-</h1>
-
-<p>
-
-Cada projeto é desenvolvido pensando em gerar resultados para o seu negócio.
-Do planejamento até a entrega, você acompanha todas as etapas e recebe um
-site moderno, rápido e preparado para conquistar novos clientes.
-
-</p>
-
-<div class="hero-buttons">
-
-<a href="https://wa.me/5579998365235" target="_blank" class="btn">
-
-Solicitar orçamento
-
-</a>
-
-<a href="#processo" class="btn-secondary">
-
-Ver Processo
-
-</a>
-
-</div>
-
-</div>
-
-</section>
-
 <!-- ================= PROCESSO ================= -->
+<!-- Estrutura compacta: identificação → título → texto → etapas -->
 
 <section class="process" id="processo">
 
 <div class="section-title">
 
-<h2>Da ideia ao site no ar.</h2>
+<span class="badge">PROCESSO DE DESENVOLVIMENTO</span>
+
+<h1 class="gold-shine">Da ideia ao site no ar.</h1>
 
 <p>
 
-Cada etapa é conduzida com atenção aos detalhes. O prazo varia conforme a complexidade e o escopo do projeto.
+Cada projeto é desenvolvido pensando em gerar resultados para o seu negócio.
+Do planejamento até a entrega, você acompanha todas as etapas. O prazo varia
+conforme a complexidade e o escopo do projeto.
 
 </p>
 
@@ -315,7 +278,7 @@ para garantir que tudo funcione.
 
 <section class="cta">
 
-<h2>
+<h2 class="gold-shine">
 
 Vamos transformar sua ideia em realidade?
 
@@ -333,6 +296,8 @@ pode gerar mais clientes para sua empresa.
 
 target="_blank"
 
+rel="noopener"
+
 class="btn">
 
 Solicitar orçamento
@@ -340,6 +305,30 @@ Solicitar orçamento
 </a>
 
 </section>
+
+<script src="js/i18n.js"></script>
+
+<!-- Cards que aparecem/desaparecem conforme a rolagem (nos dois sentidos) -->
+<script>
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+  var items = document.querySelectorAll(".timeline-item, .features .section-title, .card");
+  if (!items.length) return;
+
+  // Só esconde os cards quando o JS está ativo: sem JS, tudo aparece normalmente.
+  document.documentElement.classList.add("js-scroll-reveal");
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      entry.target.classList.toggle("is-visible", entry.isIntersecting);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+  items.forEach(function (item) { observer.observe(item); });
+})();
+</script>
 
 </body>
 

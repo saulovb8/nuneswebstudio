@@ -92,7 +92,7 @@
      Entrada e saída ficam em pontos distantes, então não há "pisca"
      com poucos pixels de rolagem. */
   var sectionHeadings = document.querySelectorAll(
-    ".about-title h2, .services-title h2, .process-title h2, .cases-title h2, .pricing-title h2, .guide-title h2, .faq-title h2, .cta-title h2"
+    ".about-title h2, .services-title h2, .process-title h2, .cases-title h2, .pricing-title h2, .faq-title h2, .cta-title h2"
   );
 
   // Posição de layout (offsetTop), não a visual: no desktop as seções
@@ -127,25 +127,29 @@
       yPercent: 0,
       opacity: 1,
       filter: "blur(0px)",
-      duration: 0.85,
+      duration: 0.7,
       ease: "power4.out",
       stagger: 0.1,
       scrollTrigger: {
         trigger: heading,
         start: titleEnter,
         end: sectionLeave,
-        toggleActions: "play reverse play reverse"
+        // "Desenvolvedor Web premium." (Sobre mim): some só ao descer
+        // para a próxima seção e reaparece ao voltar; subir de volta
+        // para o Hero (que fica empilhado atrás) não o esconde.
+        toggleActions: section.id === "sobre" ? "play reverse play none" : "play reverse play reverse"
       }
     });
   });
 
   /* ---------------------------------------------------------
-     9.2 — SCROLL-LINKED OPACITY + BLUR REVEAL
-     Aplicado de forma seletiva (não em tudo): parágrafos do
-     "Sobre mim" e o texto de apoio do "Processo" — a seção que
-     precisava de reforço. Ligado diretamente à posição do
-     scroll (scrub), não a um gatilho único: sobe e desce com o
-     usuário.
+     9.2 — OPACITY + BLUR REVEAL DOS PARÁGRAFOS
+     Parágrafos do "Sobre mim" e textos de apoio de Processo, Planos
+     e Contato. Antes o efeito era ligado à posição do scroll (scrub)
+     e o texto só ficava nítido quando chegava ao MEIO da tela (top
+     48%): lia-se borrado durante meia tela de rolagem. Agora ele
+     entra inteiro em 0,7 s assim que aparece (top 92%) e volta ao
+     estado inicial só quando sai por baixo, ao subir a página.
   --------------------------------------------------------- */
 
   function scrubTextReveal(selector) {
@@ -157,12 +161,12 @@
           opacity: 1,
           filter: "blur(0px)",
           y: 0,
-          ease: "none",
+          duration: 0.7,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: el,
             start: "top 92%",
-            end: "top 48%",
-            scrub: 0.6
+            toggleActions: "play none none reverse"
           }
         }
       );
@@ -184,12 +188,9 @@
   if (!isMobile) {
     var parallaxTargets = [
       { selector: ".deco-line-1", speed: 60 },
-      { selector: ".deco-line-2", speed: -50 },
       { selector: ".tech-glow-services", speed: 40 },
-      { selector: ".tech-glow-cases", speed: -35 },
       { selector: ".tech-glow-pricing", speed: 45 },
       { selector: ".deco-corner-tr", speed: -25 },
-      { selector: ".deco-corner-bl", speed: 25 },
       { selector: ".closing-glow", speed: 30 },
       { selector: ".closing-line-1", speed: -20 },
       { selector: ".closing-line-2", speed: 20 },
@@ -316,21 +317,40 @@
       var pressed = false;
       var rect = null;
 
-      gsap.set(card, { transformPerspective: 800 });
+      // Antes havia um gsap.set(card, { transformPerspective }) aqui,
+      // no carregamento: o GSAP lia a rotação de ENTRADA do CSS
+      // (ex.: rotateY(7deg) dos cards de Preços, ainda fora da tela) e
+      // a gravava como estilo fixo — o card ficava torto até o mouse
+      // passar por cima. Agora as transformações só começam no hover
+      // e são devolvidas ao CSS (clearProps) quando o mouse sai.
+      var engaged = false;
+      var releaseTimer = null;
 
-      var setRX = gsap.quickTo(card, "rotationX", { duration: 0.5, ease: "power3.out" });
-      var setRY = gsap.quickTo(card, "rotationY", { duration: 0.5, ease: "power3.out" });
-      var setY = gsap.quickTo(card, "y", { duration: 0.5, ease: "power3.out" });
-      var setZ = gsap.quickTo(card, "z", { duration: 0.5, ease: "power3.out" });
+      var engage = function () {
+        clearTimeout(releaseTimer);
+        if (engaged) return;
+        engaged = true;
+        gsap.set(card, { transformPerspective: 800, rotationX: 0, rotationY: 0, x: 0, y: 0, z: 0, scale: 1 });
+
+        // Setters recriados a cada hover (os anteriores são descartados
+        // junto com o transform no clearProps).
+        setRX = gsap.quickTo(card, "rotationX", { duration: 0.5, ease: "power3.out" });
+        setRY = gsap.quickTo(card, "rotationY", { duration: 0.5, ease: "power3.out" });
+        setY = gsap.quickTo(card, "y", { duration: 0.5, ease: "power3.out" });
+        setZ = gsap.quickTo(card, "z", { duration: 0.5, ease: "power3.out" });
+      };
+
+      var setRX, setRY, setY, setZ;
 
       card.addEventListener("mouseenter", function () {
+        engage();
         hovering = true;
         rect = card.getBoundingClientRect();
         card.style.setProperty("--spot-o", "1");
       });
 
       card.addEventListener("mousemove", function (event) {
-        if (!hovering) return;
+        if (!hovering || !engaged) return;
         if (!rect) rect = card.getBoundingClientRect();
 
         var px = (event.clientX - rect.left) / rect.width - 0.5;
@@ -347,6 +367,7 @@
 
       card.addEventListener("mouseleave", function () {
         hovering = false;
+        if (!engaged) return;
         pressed = false;
         rect = null;
         setRX(0);
@@ -355,11 +376,20 @@
         setZ(0);
         gsap.to(card, { scale: 1, duration: 0.3, ease: "power2.out", overwrite: "auto" });
         card.style.setProperty("--spot-o", "0");
+
+        // Depois de voltar a zero, devolve o transform ao CSS.
+        releaseTimer = setTimeout(function () {
+          if (hovering) return;
+          gsap.killTweensOf(card);
+          gsap.set(card, { clearProps: "transform" });
+          engaged = false;
+        }, 650);
       });
 
       /* Pressão ao clicar: o card "afunda" no mousedown e volta
          com uma pequena elevação de mola no mouseup. */
       card.addEventListener("mousedown", function () {
+        engage();
         pressed = true;
         gsap.to(card, {
           scale: 0.97,
@@ -404,6 +434,16 @@
     ScrollTrigger.refresh();
   });
 
+  // Troca de idioma (js/i18n.js) e volta pelo histórico (bfcache)
+  // podem mudar a altura dos textos: recalcula os gatilhos.
+  document.addEventListener("nws:langchange", function () {
+    ScrollTrigger.refresh();
+  });
+
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) ScrollTrigger.refresh();
+  });
+
   // As fontes do Google podem terminar depois do "load" e mudam a
   // altura dos títulos/textos.
   if (document.fonts && document.fonts.ready) {
@@ -434,7 +474,7 @@
       }, 250);
     });
 
-    document.querySelectorAll("body > section").forEach(function (section) {
+    document.querySelectorAll("section").forEach(function (section) {
       sectionResizeObserver.observe(section);
     });
   }

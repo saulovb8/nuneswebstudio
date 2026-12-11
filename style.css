@@ -58,13 +58,19 @@ body {
 
 /* Compensa a altura do header fixo/sticky ao rolar até uma seção
    pela navegação, para a transição parecer contínua, sem saltos. */
-#home,
-#about,
-#services,
-#pricing,
-#diferenciais,
+#inicio,
+#sobre,
+#servicos,
+#planos,
 #faq {
   scroll-margin-top: 90px;
+}
+
+/* "Início" leva ao topo real da página (o selo "Desenvolvimento
+   Web Premium" fica acima do #inicio): a margem maior que a própria
+   posição da seção faz o navegador parar em scrollY = 0. */
+#inicio {
+  scroll-margin-top: 100vh;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -249,35 +255,10 @@ header span {
 
 }
 
-/* IMAGEM */
-.hero-img {
-  transform: translateY(-20px);
-  flex-shrink: 0;
-}
-
-.hero-img img {
-  display: block;
-  width: 200px;
-  height: auto;
-  max-height: 260px;
-  border-radius: 50%;
-  border: 3px solid var(--primary);
-}
-
 @media (max-width: 900px) {
   .hero {
     flex-direction: column;
     text-align: center;
-  }
-
-  .hero-img {
-    transform: none;
-    margin-top: 30px;
-  }
-
-  .hero-img img {
-    width: 150px;
-    max-height: 200px;
   }
 }
 
@@ -288,66 +269,11 @@ header span {
    dos efeitos originais do hero.
 ========================================================= */
 
-/* 2. Halo dourado pequeno e concentrado atrás da foto (não altera tamanho/proporção/posição/border-radius da foto) */
-.hero-img {
-  position: relative;
-}
-
-.hero-img::before {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(212, 175, 55, 0.30) 0%,
-    rgba(212, 175, 55, 0.12) 55%,
-    rgba(212, 175, 55, 0) 78%
-  );
-  filter: blur(14px);
-  animation: heroPhotoGlow 8s ease-in-out infinite;
-}
-
-@keyframes heroPhotoGlow {
-  0%, 100% {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.02);
-  }
-}
-
-/* 4. Profundidade extra na foto via sombra (não altera largura/altura/proporção) */
-.hero-img img {
-  box-shadow:
-    0 25px 50px -12px rgba(0, 0, 0, 0.6),
-    0 0 40px rgba(212, 175, 55, 0.18);
-  transition: box-shadow 0.4s ease;
-}
-
-/* 6. Realce discreto no hover da foto, sem alterar o tamanho */
-.hero-img:hover img {
-  box-shadow:
-    0 30px 60px -12px rgba(0, 0, 0, 0.65),
-    0 0 55px rgba(212, 175, 55, 0.3);
-}
-
-/* 5. Entrada suave dos elementos do hero ao carregar a página
+/* Entrada suave do texto do hero ao carregar a página
    (roda junto com o .active já aplicado pelo IntersectionObserver
    existente; não interfere no .reveal usado em outras seções) */
 .hero.reveal.active .hero-text {
   animation: heroTextEnter 0.9s ease both;
-}
-
-.hero.reveal.active .hero-img {
-  animation: heroImgFadeIn 0.9s ease 0.2s both;
-}
-
-.hero.reveal.active .hero-img img {
-  animation: heroPhotoEnter 1s cubic-bezier(.22,.9,.32,1) 0.25s both;
 }
 
 @keyframes heroTextEnter {
@@ -358,28 +284,6 @@ header span {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes heroImgFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes heroPhotoEnter {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@media (max-width: 900px) {
-  .hero-img::before {
-    inset: -8px;
   }
 }
 
@@ -544,70 +448,6 @@ footer {
     100% { background-position: 200% 50%; }
 }
 
-.btn-header{
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-
-    background: #d4af37;
-    color: #000;
-    text-decoration: none;
-    padding: 18px 35px;
-    border-radius: 3px;
-    font-weight: bold;
-    letter-spacing: 2px;
-
-    transition: .35s ease;
-}
-
-/* Hover */
-
-.btn-header:hover{
-
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 0 15px rgba(212,175,55,.45),
-        0 0 35px rgba(212,175,55,.25);
-
-}
-
-/* Faixa de brilho */
-
-.btn-header::after{
-
-    content:"";
-
-    position:absolute;
-
-    top:-70%;
-    left:-150%;
-
-    width:60px;
-    height:240%;
-
-    background:linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.2),
-        rgba(255,255,255,.95),
-        rgba(255,255,255,.2),
-        transparent
-    );
-
-    transform:rotate(25deg);
-
-}
-
-/* Executa a animação */
-
-.btn-header:hover::after{
-
-    animation:shine .8s ease forwards;
-
-}
 
 @keyframes shine{
 
@@ -735,146 +575,6 @@ footer {
   font-size: 21px;
   line-height: 1.9;
   margin-bottom: 35px;
-}
-
-/* TAGS */
-
-.about-tags{
-    display:flex;
-    flex-wrap:wrap;
-    gap:22px;
-    margin-top:45px;
-}
-
-.about-tags span{
-
-    position:relative;
-
-    padding:18px 36px;
-
-    border-radius:50px;
-
-    border:1px solid rgba(212,175,55,.25);
-
-    background:#0f0f0f;
-
-    color:#d8d8d8;
-
-    font-size:15px;
-
-    font-weight:600;
-
-    letter-spacing:2px;
-
-    text-transform:uppercase;
-
-    overflow:hidden;
-
-    cursor:pointer;
-
-    transition:.45s ease;
-
-    animation:goldPulse 3s infinite;
-}
-
-/* Fundo dourado */
-
-.about-tags span::before{
-
-    content:"";
-
-    position:absolute;
-
-    inset:0;
-
-    background:linear-gradient(
-        135deg,
-        #8b6914,
-        #d4af37,
-        #ffd85c,
-        #b8860b
-    );
-
-    opacity:0;
-
-    transition:.45s;
-
-    z-index:-1;
-}
-
-/* Reflexo */
-
-.about-tags span::after{
-
-    content:"";
-
-    position:absolute;
-
-    top:-150%;
-
-    left:-70%;
-
-    width:40%;
-
-    height:400%;
-
-    background:rgba(255,255,255,.45);
-
-    transform:rotate(25deg);
-
-    transition:.8s;
-}
-
-/* Hover */
-
-.about-tags span:hover{
-
-    color:#000;
-
-    transform:translateY(-6px) scale(1.05);
-
-    border-color:#ffd54a;
-
-    box-shadow:
-        0 0 15px rgba(212,175,55,.45),
-        0 0 35px rgba(212,175,55,.35),
-        0 0 60px rgba(212,175,55,.2);
-
-}
-
-.about-tags span:hover::before{
-
-    opacity:1;
-}
-
-.about-tags span:hover::after{
-
-    left:170%;
-}
-
-/* Brilho contínuo */
-
-@keyframes goldPulse{
-
-    0%{
-
-        box-shadow:0 0 0 rgba(212,175,55,0);
-
-    }
-
-    50%{
-
-        box-shadow:
-        0 0 12px rgba(212,175,55,.18);
-
-    }
-
-    100%{
-
-        box-shadow:0 0 0 rgba(212,175,55,0);
-
-    }
-
 }
 
 /* SKILLS */
@@ -1395,10 +1095,6 @@ footer {
 }
 
 /* --- CASES SECTION --- */
-.cases {
-  padding: 80px 10%;
-  background-color: #0a0a0a;
-}
 
 .cases-title > span {
   color: #c5a059;
@@ -1416,39 +1112,6 @@ footer {
   font-style: italic; /* Opcional, para dar o destaque da imagem */
 }
 
-.cases-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 30px;
-  margin-top: 50px;
-}
-
-.case-card {
-  background-color: #111;
-  padding: 40px;
-  border-radius: 15px;
-  border: 1px solid #222;
-  position: relative;
-  transition: transform 0.3s ease;
-}
-
-.case-card:hover {
-  border-color: #333;
-  transform: translateY(-5px);
-}
-
-.case-card h3 {
-  font-size: 1.2rem;
-  color: #fff;
-  margin-top: 20px;
-}
-
-.case-card p {
-  color: #8d8d8d;
-  line-height: 1.7;
-  margin-top: 12px;
-  font-size: 0.95rem;
-}
 
 .cases-areas {
   margin-top: 60px;
@@ -1456,7 +1119,7 @@ footer {
 
 .cases-areas h3 {
   font-size: 1.3rem;
-  color: #fff;
+  color: var(--gold);
   margin-bottom: 20px;
 }
 
@@ -1900,243 +1563,6 @@ html {
     cursor: pointer;
 }
 
-/* =========================
-SERVICES GUIDE
-MESMO ESTILO DO PRICING
-========================= */
-
-.services-guide{
-  padding: 140px 8%;
-  background: #070707;
-}
-
-/* TÍTULO */
-
-.guide-title > span{
-  color: #d4af37;
-  letter-spacing: 3px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.guide-title h2{
-  font-size: 90px;
-  line-height: 0.95;
-  margin-top: 20px;
-  color: #fff;
-  font-weight: 800;
-}
-
-.guide-title h2 span:not(.split-line):not(.split-line-inner){
-  color: #d4af37;
-  font-style: italic;
-}
-
-.guide-title p{
-  color: #777;
-  margin-top: 30px;
-  max-width: 800px;
-  font-size: 18px;
-  line-height: 1.7;
-}
-
-/* CONTAINER */
-
-.guide-container{
-  margin-top: 80px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-}
-
-/* CARD */
-
-.guide-item{
-  position: relative;
-
-  background:
-  linear-gradient(
-    145deg,
-    rgba(255,255,255,0.03),
-    rgba(255,255,255,0.01)
-  );
-
-  border: 1px solid rgba(255,255,255,0.08);
-
-  border-radius: 30px;
-
-  overflow: hidden;
-
-  transition: 0.4s ease;
-}
-
-.guide-item::before{
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  background:
-  radial-gradient(
-    circle at top,
-    rgba(212,175,55,0.18),
-    transparent 70%
-  );
-
-  opacity: 0;
-  transition: 0.4s;
-
-  pointer-events: none;
-}
-
-.guide-item:hover::before{
-  opacity: 1;
-}
-
-.guide-item:hover{
-  transform: translateY(-8px);
-
-  background:
-  linear-gradient(
-    145deg,
-    rgba(212,175,55,0.08),
-    rgba(255,255,255,0.02)
-  );
-
-  border-color: rgba(212,175,55,0.25);
-}
-
-/* TOPO */
-
-.guide-question{
-  width: 100%;
-  background: transparent;
-  border: none;
-  outline: none;
-  text-align: left;
-  font-family: inherit;
-
-  padding: 32px 35px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  cursor: pointer;
-}
-
-.guide-question h3{
-  color: #fff;
-  font-size: 28px;
-  font-weight: 700;
-}
-
-.guide-question > span{
-  color: #d4af37;
-  font-size: 36px;
-  font-weight: 300;
-
-  transition: 0.3s ease;
-}
-
-/* RESPOSTA */
-
-.guide-answer{
-  padding: 0 35px 35px;
-
-  border-top: 1px solid rgba(255,255,255,0.05);
-}
-
-.guide-answer p{
-  color: #b5b5b5;
-  margin-top: 22px;
-  line-height: 1.9;
-  font-size: 17px;
-}
-
-.guide-answer h4{
-  color: #d4af37;
-  margin-top: 30px;
-  margin-bottom: 10px;
-
-  font-size: 20px;
-}
-
-.guide-answer ul{
-  margin-top: 20px;
-  margin-left: 20px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.guide-answer ul li{
-  color: #f1f1f1;
-  font-size: 17px;
-  line-height: 1.7;
-}
-
-.guide-answer strong{
-  display: block;
-  color: #fff;
-  margin-top: 20px;
-  font-size: 18px;
-}
-
-/* RESPONSIVO */
-
-@media(max-width:768px){
-
-  .services-guide{
-    padding: 100px 20px;
-  }
-
-  .guide-title h2{
-    font-size: 55px;
-    line-height: 1.1;
-  }
-
-  .guide-title p{
-    font-size: 16px;
-  }
-
-  .guide-question{
-    padding: 24px 20px;
-    gap: 20px;
-  }
-
-  .guide-question h3{
-    font-size: 20px;
-    line-height: 1.5;
-  }
-
-  .guide-question > span{
-    font-size: 28px;
-  }
-
-  .guide-answer{
-    padding: 0 20px 25px;
-  }
-
-  .guide-answer p,
-  .guide-answer ul li{
-    font-size: 16px;
-  }
-
-}
-.guide-answer{
-  max-height: 0;
-  overflow: hidden;
-  transition: 0.4s ease;
-  padding: 0 35px;
-}
-
-.guide-item.active .guide-answer{
-  max-height: 500px;
-  padding: 0 35px 35px;
-}
-
 /* BOTÕES */
 
 .btn,
@@ -2522,7 +1948,6 @@ html {
 }
 
 .reveal .service-card,
-.reveal .case-card,
 .reveal .price-card {
   opacity: 0;
   transform: translateY(30px);
@@ -2532,31 +1957,26 @@ html {
 }
 
 .reveal.active .service-card,
-.reveal.active .case-card,
 .reveal.active .price-card {
   opacity: 1;
   transform: translateY(0);
 }
 .service-card:nth-child(1),
-.case-card:nth-child(1),
 .price-card:nth-child(1) {
   transition-delay: 0.1s;
 }
 
 .service-card:nth-child(2),
-.case-card:nth-child(2),
 .price-card:nth-child(2) {
   transition-delay: 0.2s;
 }
 
 .service-card:nth-child(3),
-.case-card:nth-child(3),
 .price-card:nth-child(3) {
   transition-delay: 0.3s;
 }
 
 .service-card:nth-child(4),
-.case-card:nth-child(4),
 .price-card:nth-child(4) {
   transition-delay: 0.4s;
 }
@@ -3130,26 +2550,6 @@ html {
   box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.05);
 }
 
-.process {
-  background:
-    radial-gradient(120% 140% at 50% -10%, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0) 55%),
-    #050505;
-  box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.04);
-}
-
-.cases {
-  background:
-    radial-gradient(120% 140% at 50% -10%, rgba(212, 175, 55, 0.02), rgba(212, 175, 55, 0) 55%),
-    #0a0a0a;
-  box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.05);
-}
-
-.services-guide {
-  background:
-    radial-gradient(120% 140% at 50% -10%, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0) 55%),
-    #070707;
-  box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.04);
-}
 
 .faq-section {
   background:
@@ -3192,7 +2592,6 @@ html {
 --------------------------------------------------------- */
 
 .reveal .process-step,
-.reveal .guide-item,
 .reveal .faq-item {
   opacity: 0;
   transform: translateY(24px);
@@ -3202,7 +2601,6 @@ html {
 }
 
 .reveal.active .process-step,
-.reveal.active .guide-item,
 .reveal.active .faq-item {
   opacity: 1;
   transform: translateY(0);
@@ -3213,30 +2611,12 @@ html {
 .process-step:nth-child(3) { transition-delay: 0.19s; }
 .process-step:nth-child(4) { transition-delay: 0.26s; }
 
-.guide-item:nth-child(1) { transition-delay: 0.04s; }
-.guide-item:nth-child(2) { transition-delay: 0.09s; }
-.guide-item:nth-child(3) { transition-delay: 0.14s; }
-.guide-item:nth-child(4) { transition-delay: 0.19s; }
-.guide-item:nth-child(5) { transition-delay: 0.24s; }
-.guide-item:nth-child(6) { transition-delay: 0.29s; }
-.guide-item:nth-child(7) { transition-delay: 0.34s; }
-.guide-item:nth-child(8) { transition-delay: 0.39s; }
-
 .faq-item:nth-child(1) { transition-delay: 0.04s; }
 .faq-item:nth-child(2) { transition-delay: 0.09s; }
 .faq-item:nth-child(3) { transition-delay: 0.14s; }
 .faq-item:nth-child(4) { transition-delay: 0.19s; }
 .faq-item:nth-child(5) { transition-delay: 0.24s; }
 .faq-item:nth-child(6) { transition-delay: 0.29s; }
-
-/* Compensação de especificidade: o hover já existente do
-   guide-item (translateY(-8px)) precisa continuar vencendo a
-   regra compartilhada ".reveal.active .guide-item" agora que
-   a seção passou a usar .reveal — nada no hover foi alterado,
-   apenas reforçado para não ser silenciosamente sobrescrito. */
-.services-guide .guide-container .guide-item:hover {
-  transform: translateY(-8px);
-}
 
 /* ---------------------------------------------------------
    4. ACESSIBILIDADE — prefers-reduced-motion
@@ -3248,23 +2628,9 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .reveal:not(.hero):not(.pricing):not(.service-card):not(.case-card):not(.price-card),
   .reveal .process-step,
-  .reveal .guide-item,
   .reveal .faq-item {
     transition: none;
   }
-}
-
-/* ---------------------------------------------------------
-   5. INTERAÇÃO SUTIL COM O MOUSE (perspectiva)
-   Habilita profundidade 3D para o leve tilt dos cards de
-   "Como trabalho", aplicado via JS em js/script.js. Sem este
-   perspective no elemento pai, a rotação aplicada pelo script
-   pareceria achatada. Não altera colunas, gap ou breakpoints
-   já existentes do grid.
---------------------------------------------------------- */
-
-.cases-grid {
-  perspective: 1000px;
 }
 
 /* =========================================================
@@ -3277,29 +2643,12 @@ html {
    - Seção de Preços/Planos (.pricing, .price-card, .price-btn)
 ========================================================= */
 
-/* ---------------------------------------------------------
-   1. BOTÕES
-   .btn-header já tinha lift + glow + shine no hover; faltava
-   só o retorno tátil ao clicar. Nenhum valor já aprovado foi
-   alterado, apenas um novo estado (:active) foi adicionado.
---------------------------------------------------------- */
-.btn-header:active {
-  transform: translateY(-1px) scale(0.97);
-}
 
 /* ---------------------------------------------------------
    2. ÍCONES
    Pequena reação ao hover em ícones que ainda não tinham
    microinteração própria.
 --------------------------------------------------------- */
-
-/* Ícone do case-card (mesma classe .service-icon dos cards de
-   Serviços, mas o hover abaixo é escopado só ao .case-card —
-   não altera em nada o .service-card já aprovado) */
-.case-card:hover .service-icon {
-  transform: scale(1.08);
-  filter: drop-shadow(0 0 6px rgba(197, 160, 89, 0.3));
-}
 
 /* Número do passo do Processo */
 .step-number {
@@ -3308,23 +2657,19 @@ html {
 
 .process-step:hover .step-number {
   transform: scale(1.1);
-  box-shadow: 0 0 14px rgba(197, 160, 89, 0.28);
 }
 
 /* Ícones "+/−" do FAQ e do Guia de Serviços, com um leve
    realce no restante do botão para reforçar a área clicável */
-.faq-question,
-.guide-question {
+.faq-question {
   transition: background 0.3s ease;
 }
 
-.faq-question:hover,
-.guide-question:hover {
+.faq-question:hover {
   background: rgba(212, 175, 55, 0.035);
 }
 
-.faq-question:hover span[aria-hidden],
-.guide-question:hover > span {
+.faq-question:hover span[aria-hidden] {
   transform: scale(1.08);
 }
 
@@ -3376,7 +2721,7 @@ html {
    5. ACESSIBILIDADE — foco visível por teclado
    Não existia nenhuma regra de :focus em todo o site. Offset
    negativo (inset) para nunca ser cortado por containers com
-   overflow:hidden (ex.: .faq-container, .guide-item).
+   overflow:hidden (ex.: .faq-container).
 --------------------------------------------------------- */
 a:focus-visible,
 button:focus-visible {
@@ -3393,10 +2738,8 @@ button:focus-visible {
    normalmente, como é prática comum de acessibilidade.
 --------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .btn-header:active,
   .process-step:hover .step-number,
-  .faq-question:hover span[aria-hidden],
-  .guide-question:hover > span {
+  .faq-question:hover span[aria-hidden] {
     transform: none;
   }
 
@@ -3439,6 +2782,16 @@ button:focus-visible {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+}
+
+/* (09/12/2026, BLOCO 29) Corta só na horizontal: o .atmo-aurora-1
+   fica 200px acima do Hero para o brilho vazar para cima; cortado
+   aqui, ele deixava uma faixa escura acima do Hero. */
+@supports (overflow-x: clip) {
+  .hero-atmosphere {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
 }
 
 .atmo-aurora {
@@ -3554,26 +2907,9 @@ button:focus-visible {
   animation: atmoSpin 130s linear infinite reverse;
 }
 
-.atmo-dot {
-  width: 5px;
-  height: 5px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(212, 175, 55, 0.35);
-  box-shadow: 0 0 6px rgba(212, 175, 55, 0.4);
-  top: 42%;
-  left: 2%;
-}
-
 @keyframes atmoSpin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
-}
-
-/* Parallax extremamente sutil ao rolar (aplicado via JS em
-   js/script.js, que define --scroll-progress em .hero) */
-.hero-atmosphere {
-  transform: translateY(calc(var(--scroll-progress, 0) * 30px));
 }
 
 @media (max-width: 900px) {
@@ -3599,17 +2935,12 @@ button:focus-visible {
 .about,
 .services,
 .process,
-.cases,
-.services-guide,
 .faq-section {
   position: relative;
 }
 
 .about::before,
 .services::before,
-.process::before,
-.cases::before,
-.services-guide::before,
 .faq-section::before {
   content: "";
   position: absolute;
@@ -3624,18 +2955,12 @@ button:focus-visible {
 }
 
 .services::before   { animation-delay: 2s; }
-.process::before    { animation-delay: 4s; }
-.cases::before       { animation-delay: 6s; }
-.services-guide::before { animation-delay: 8s; }
 .faq-section::before { animation-delay: 10s; }
 
 @media (max-width: 700px) {
   .about::before,
-  .services::before,
-  .process::before,
-  .cases::before,
-  .services-guide::before,
-  .faq-section::before {
+.services::before,
+.faq-section::before {
     display: none;
   }
 }
@@ -3652,7 +2977,6 @@ button:focus-visible {
 .reveal .services-title h2,
 .reveal .process-title h2,
 .reveal .cases-title h2,
-.reveal .guide-title h2,
 .reveal .faq-title h2 {
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.9s cubic-bezier(.16, .84, .44, 1) 0.1s;
@@ -3662,7 +2986,6 @@ button:focus-visible {
 .reveal.active .services-title h2,
 .reveal.active .process-title h2,
 .reveal.active .cases-title h2,
-.reveal.active .guide-title h2,
 .reveal.active .faq-title h2 {
   clip-path: inset(0 0 0 0);
 }
@@ -3698,14 +3021,11 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .atmo-aurora,
-  .atmo-line,
-  .atmo-shape,
-  .about::before,
-  .services::before,
-  .process::before,
-  .cases::before,
-  .services-guide::before,
-  .faq-section::before {
+.atmo-line,
+.atmo-shape,
+.about::before,
+.services::before,
+.faq-section::before {
     animation: none;
     opacity: 0.22;
   }
@@ -3718,7 +3038,6 @@ button:focus-visible {
   .reveal .services-title h2,
   .reveal .process-title h2,
   .reveal .cases-title h2,
-  .reveal .guide-title h2,
   .reveal .faq-title h2 {
     transition: none;
   }
@@ -3741,8 +3060,7 @@ button:focus-visible {
    camada decorativa .section-deco atrás do conteúdo.
 --------------------------------------------------------- */
 
-.services,
-.cases {
+.services {
   z-index: 0;
 }
 
@@ -3820,7 +3138,6 @@ button:focus-visible {
 }
 
 .deco-line-1 { top: 14%; left: 4%; width: 20%; transform: rotate(-3deg); }
-.deco-line-2 { bottom: 12%; right: 4%; width: 18%; transform: rotate(2deg); animation-delay: 3s; }
 
 .deco-corner {
   position: absolute;
@@ -3831,7 +3148,6 @@ button:focus-visible {
 }
 
 .deco-corner-tr { top: 40px; right: 5%; border-left: none; border-bottom: none; }
-.deco-corner-bl { bottom: 40px; left: 5%; border-right: none; border-top: none; }
 
 .deco-dot {
   position: absolute;
@@ -3843,7 +3159,6 @@ button:focus-visible {
 }
 
 .deco-dot-1 { top: 46%; right: 3%; }
-.deco-dot-2 { top: 50%; left: 3%; }
 
 /* ---------------------------------------------------------
    6.3 — PROCESSO: linha de progresso que "desenha" com o
@@ -3871,7 +3186,6 @@ button:focus-visible {
   width: 100%;
   height: calc(var(--process-progress, 0) * 1%);
   background: linear-gradient(180deg, #d4af37, rgba(212, 175, 55, 0.25));
-  box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
   transition: height 0.1s linear;
 }
 
@@ -3924,16 +3238,6 @@ button:focus-visible {
   filter: blur(0);
 }
 
-/* Diferenciais: identidade própria — leve escala em vez de
-   blur, para não repetir a mesma sensação de Serviços */
-.reveal .case-card {
-  transform: translateY(30px) scale(0.96);
-}
-
-.reveal.active .case-card {
-  transform: translateY(0) scale(1);
-}
-
 /* Preços: só a entrada (visual) ganha blur companion — nada
    de conteúdo, link ou valor é tocado */
 .reveal .price-card {
@@ -3947,12 +3251,10 @@ button:focus-visible {
 
 /* Guia de Serviços e FAQ: leve escala complementando o
    deslocamento vertical já existente (BLOCO 3) */
-.reveal .guide-item,
 .reveal .faq-item {
   transform: translateY(24px) scale(0.985);
 }
 
-.reveal.active .guide-item,
 .reveal.active .faq-item {
   transform: translateY(0) scale(1);
 }
@@ -4004,12 +3306,6 @@ button:focus-visible {
 
 .closing-line-1 { left: 0; transform: rotate(-2deg); }
 .closing-line-2 { right: 0; transform: rotate(2deg); animation-delay: 3s; }
-
-.closing-atmosphere .atmo-dot {
-  top: 20%;
-  left: 50%;
-  background: rgba(212, 175, 55, 0.3);
-}
 
 .reveal .footer-container {
   opacity: 0;
@@ -4082,13 +3378,11 @@ button:focus-visible {
   }
 
   .reveal .about-image,
-  .reveal .experience-box,
-  .reveal .service-card,
-  .reveal .case-card,
-  .reveal .price-card,
-  .reveal .guide-item,
-  .reveal .faq-item,
-  .reveal .footer-container {
+.reveal .experience-box,
+.reveal .service-card,
+.reveal .price-card,
+.reveal .faq-item,
+.reveal .footer-container {
     transition: none;
     filter: none;
     transform: none;
@@ -4215,25 +3509,6 @@ button:focus-visible {
   background: radial-gradient(circle, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0) 68%);
 }
 
-.tech-orb {
-  position: absolute;
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  left: 50%;
-  top: 40%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 35% 30%, rgba(255, 244, 214, 0.9), rgba(212, 175, 55, 0.25) 45%, rgba(212, 175, 55, 0) 72%);
-  filter: blur(2px);
-  opacity: 0.55;
-  animation: techPulse 6s ease-in-out infinite;
-}
-
-@keyframes techPulse {
-  0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
-  50%      { opacity: 0.7; transform: translate(-50%, -50%) scale(1.08); }
-}
-
 /* ---------------------------------------------------------
    7.1 — FUNDOS DAS SEÇÕES (substitui os valores tímidos do
    BLOCO 3). Ritmo real preto ↔ grafite, textura de grade
@@ -4256,29 +3531,7 @@ button:focus-visible {
   box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.08);
 }
 
-.process {
-  background:
-    var(--tech-grid),
-    radial-gradient(70% 50% at 50% 0%, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0) 65%),
-    var(--bg-black);
-  box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.06);
-}
 
-.cases {
-  background:
-    var(--tech-grid),
-    radial-gradient(90% 60% at 10% 100%, rgba(212, 175, 55, 0.11), rgba(212, 175, 55, 0) 62%),
-    linear-gradient(180deg, var(--bg-graphite) 0%, var(--bg-graphite-2) 100%);
-  box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.08);
-}
-
-.services-guide {
-  background:
-    var(--tech-grid),
-    radial-gradient(80% 55% at 90% 100%, rgba(212, 175, 55, 0.09), rgba(212, 175, 55, 0) 60%),
-    var(--bg-black);
-  box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.06);
-}
 
 .faq-section {
   background:
@@ -4321,7 +3574,6 @@ button:focus-visible {
   border-color: rgba(212, 175, 55, 0.4);
 }
 
-.atmo-dot,
 .deco-dot {
   width: 6px;
   height: 6px;
@@ -4342,7 +3594,6 @@ button:focus-visible {
 }
 
 .tech-glow-services { top: -180px; right: -220px; }
-.tech-glow-cases { bottom: -220px; left: -220px; }
 .tech-glow-pricing {
   top: 50%;
   left: 50%;
@@ -4363,7 +3614,6 @@ button:focus-visible {
 .process-title > span:first-child,
 .cases-title > span:first-child,
 .pricing-title > span:first-child,
-.guide-title > span:first-child,
 .faq-title > span:first-child,
 .cta-title > span:first-child {
   font-family: var(--mono);
@@ -4380,7 +3630,6 @@ button:focus-visible {
 .process-title > span:first-child::before,
 .cases-title > span:first-child::before,
 .pricing-title > span:first-child::before,
-.guide-title > span:first-child::before,
 .faq-title > span:first-child::before,
 .cta-title > span:first-child::before {
   content: "";
@@ -4390,20 +3639,10 @@ button:focus-visible {
   display: inline-block;
 }
 
-.service-num,
-.case-num {
+.service-num {
   font-family: var(--mono);
 }
 
-.case-num {
-  position: absolute;
-  top: 26px;
-  right: 30px;
-  font-size: 52px;
-  font-weight: 600;
-  color: rgba(212, 175, 55, 0.14);
-  line-height: 1;
-}
 
 /* ---------------------------------------------------------
    7.4 — SERVIÇOS: cards como componentes de produto digital
@@ -4479,10 +3718,6 @@ button:focus-visible {
   background: rgba(255, 255, 255, 0.08);
 }
 
-.process-progress-fill {
-  box-shadow: 0 0 16px 2px rgba(212, 175, 55, 0.55);
-}
-
 .step-number {
   position: relative;
   min-width: 58px;
@@ -4491,7 +3726,7 @@ button:focus-visible {
   font-family: var(--mono);
   background: linear-gradient(160deg, #1a1a1a, #0a0a0a);
   border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: 0 0 0 4px var(--bg-black), 0 0 22px rgba(212, 175, 55, 0.18);
+  box-shadow: 0 0 0 4px var(--bg-black);
   transition: border-color 0.5s ease, box-shadow 0.5s ease, color 0.5s ease;
 }
 
@@ -4499,7 +3734,6 @@ button:focus-visible {
    IntersectionObserver já existente) */
 .reveal.active .step-number {
   border-color: rgba(212, 175, 55, 0.8);
-  box-shadow: 0 0 0 4px var(--bg-black), 0 0 32px rgba(212, 175, 55, 0.4);
   color: var(--primary);
 }
 
@@ -4520,53 +3754,6 @@ button:focus-visible {
 .process-step:nth-child(4) { transition-delay: 0.5s; }
 
 /* ---------------------------------------------------------
-   7.6 — DIFERENCIAIS: composição editorial assimétrica
-   Sai do grid "4 caixas iguais": 2 colunas alternando largura,
-   números grandes parcialmente decorativos, cartão com corte
-   de canto (clip-path) em vez de esquina reta.
---------------------------------------------------------- */
-
-.cases-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 24px;
-}
-
-.case-card {
-  grid-column: span 6;
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
-  border: 1px solid rgba(212, 175, 55, 0.18);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-  padding: 38px 34px 34px;
-}
-
-.case-card:nth-child(1) { grid-column: span 7; }
-.case-card:nth-child(2) { grid-column: span 5; }
-.case-card:nth-child(3) { grid-column: span 5; }
-.case-card:nth-child(4) { grid-column: span 7; }
-
-.case-card:hover {
-  border-color: rgba(212, 175, 55, 0.45);
-}
-
-.case-card .service-icon {
-  margin-bottom: 6px;
-}
-
-@media (max-width: 900px) {
-  .cases-grid { grid-template-columns: 1fr; }
-  .case-card,
-  .case-card:nth-child(1),
-  .case-card:nth-child(2),
-  .case-card:nth-child(3),
-  .case-card:nth-child(4) {
-    grid-column: span 1;
-  }
-}
-
-/* ---------------------------------------------------------
    7.7 — CTA FINAL / RODAPÉ: encerramento cinematográfico
 --------------------------------------------------------- */
 
@@ -4575,14 +3762,6 @@ button:focus-visible {
   height: 420px;
   background: radial-gradient(ellipse, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0) 70%);
   filter: blur(60px);
-}
-
-.closing-ring {
-  top: -40px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 300px;
-  height: 300px;
 }
 
 .footer {
@@ -4639,7 +3818,6 @@ button:focus-visible {
 
   .tech-ring,
   .tech-orbit,
-  .tech-orb,
   .tech-grid-line,
   .tech-marker,
   .tech-label {
@@ -4651,32 +3829,24 @@ button:focus-visible {
   }
 
   .about,
-  .services,
-  .process,
-  .cases,
-  .services-guide,
-  .faq-section,
-  .footer {
+.services,
+.process,
+.faq-section,
+.footer {
     background-image: none;
   }
 
   .about,
-  .services,
-  .cases {
+.services {
     background-color: var(--bg-graphite);
   }
 
   .process,
-  .services-guide,
   .faq-section,
   .footer {
     background-color: var(--bg-black);
   }
 
-  .case-card {
-    clip-path: none;
-    border-radius: 15px;
-  }
 }
 
 /* ---------------------------------------------------------
@@ -4686,7 +3856,6 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .tech-ring,
   .tech-orbit,
-  .tech-orb,
   .service-card .service-icon::after {
     animation: none;
   }
@@ -4741,7 +3910,6 @@ body {
 --------------------------------------------------------- */
 
 .service-card,
-.case-card,
 .price-card {
   transform-style: preserve-3d;
 }
@@ -4749,18 +3917,6 @@ body {
 /* Reflexo de luz que acompanha o cursor, no mesmo padrão já
    aprovado para os cards de Serviços — agora também em
    Diferenciais e Preços. */
-.case-card {
-  --mx: 50%;
-  --my: 50%;
-  --spot-o: 0;
-  /* Reafirma o gradiente diagonal já aprovado (BLOCO 7.6) e
-     acrescenta o reflexo de luz por cima — sem isto, definir
-     background-image aqui sozinho apagaria aquele gradiente. */
-  background-image:
-    radial-gradient(220px circle at var(--mx) var(--my), rgba(212, 175, 55, var(--spot-o)), transparent 60%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
-  background-repeat: no-repeat;
-}
 
 .price-card {
   --mx: 50%;
@@ -4783,11 +3939,6 @@ body {
    deslocamento. Título e foto continuam no lugar de sempre:
    isto só adiciona um deslocamento suave por cima.
 --------------------------------------------------------- */
-
-.hero-img {
-  translate: calc(var(--hx, 0) * 16px) calc(var(--hy, 0) * 12px) 32px;
-  transition: translate 0.5s cubic-bezier(.16, .84, .44, 1);
-}
 
 .hero-text {
   translate: calc(var(--hx, 0) * 9px) calc(var(--hy, 0) * 6px) 14px;
@@ -4883,13 +4034,6 @@ body {
   transform: translateY(0) rotateY(0deg) translateZ(0);
 }
 
-.reveal .case-card {
-  transform: translateY(30px) scale(0.96) rotateY(-7deg) translateZ(-60px);
-}
-
-.reveal.active .case-card {
-  transform: translateY(0) scale(1) rotateY(0deg) translateZ(0);
-}
 
 .reveal .price-card {
   transform: translateY(30px) rotateY(7deg) translateZ(-60px);
@@ -4911,7 +4055,7 @@ body {
 .cases-title > span,
 .pricing-title > span,
 .faq-title > span,
-.guide-title > span {
+.cta-title > span {
   display: inline-block;
   clip-path: inset(0 100% 0 0);
 }
@@ -4921,7 +4065,7 @@ body {
 .reveal.active .cases-title > span,
 .reveal.active .pricing-title > span,
 .reveal.active .faq-title > span,
-.reveal.active .guide-title > span {
+.reveal.active .cta-title > span {
   animation: heroTitleReveal 0.8s cubic-bezier(.16, .84, .44, 1) both;
 }
 
@@ -4962,8 +4106,7 @@ body {
   translate: 0 0 18px;
 }
 
-.service-card:hover .service-icon,
-.case-card:hover .service-icon {
+.service-card:hover .service-icon {
   rotate: 0 0 1 6deg;
   transition: rotate 0.35s cubic-bezier(.22, .9, .32, 1);
 }
@@ -4995,14 +4138,12 @@ body {
   }
 
   .reveal .service-card,
-  .reveal .case-card,
-  .reveal .price-card {
+.reveal .price-card {
     transform: translateY(20px);
   }
 
   .reveal.active .service-card,
-  .reveal.active .case-card,
-  .reveal.active .price-card {
+.reveal.active .price-card {
     transform: translateY(0);
   }
 
@@ -5025,19 +4166,17 @@ body {
     perspective: none;
   }
 
-  .hero-img,
   .hero-text,
-  .hero-text h1,
-  .tech-ring-1,
-  .tech-ring-2,
-  .atmo-aurora-1,
-  .atmo-aurora-2,
-  .tech-panel,
-  .service-card,
-  .case-card,
-  .price-card,
-  .btn,
-  .btn-secondary {
+.hero-text h1,
+.tech-ring-1,
+.tech-ring-2,
+.atmo-aurora-1,
+.atmo-aurora-2,
+.tech-panel,
+.service-card,
+.price-card,
+.btn,
+.btn-secondary {
     rotate: none;
     translate: none;
     transition: none;
@@ -5047,25 +4186,21 @@ body {
   .services-title > span,
   .cases-title > span,
   .pricing-title > span,
-  .faq-title > span,
-  .guide-title > span {
+  .faq-title > span {
     animation: none;
     clip-path: inset(0 0 0 0);
   }
 
   .reveal:not(.hero):not(.pricing):not(.service-card):not(.case-card):not(.price-card),
-  .reveal.active:not(.hero):not(.pricing):not(.service-card):not(.case-card):not(.price-card),
-  .reveal .service-card,
-  .reveal.active .service-card,
-  .reveal .case-card,
-  .reveal.active .case-card,
-  .reveal .price-card,
-  .reveal.active .price-card {
+.reveal.active:not(.hero):not(.pricing):not(.service-card):not(.case-card):not(.price-card),
+.reveal .service-card,
+.reveal.active .service-card,
+.reveal .price-card,
+.reveal.active .price-card {
     transform: none;
   }
 
-  .service-card:hover .service-icon,
-  .case-card:hover .service-icon {
+  .service-card:hover .service-icon {
     rotate: none;
   }
 }
@@ -5100,25 +4235,6 @@ body {
 }
 
 /* ---------------------------------------------------------
-   9.2 — PROCESSO: profundidade 3D real na entrada das etapas
-   (o restante do comportamento — reveal, reversibilidade,
-   stagger por nth-child — já existe nos BLOCOS 3 e 7.5 e
-   continua intocado; isto só acrescenta rotateX/translateZ).
---------------------------------------------------------- */
-
-.process-timeline {
-  perspective: 1100px;
-}
-
-.reveal .process-step {
-  transform: translateY(24px) translateZ(-70px) rotateX(8deg);
-}
-
-.reveal.active .process-step {
-  transform: translateY(0) translateZ(0) rotateX(0deg);
-}
-
-/* ---------------------------------------------------------
    9.3 — PROFUNDIDADE INTERNA DOS CARDS
    Elementos internos em planos Z diferentes do card — dentro do
    preserve-3d já definido no BLOCO 8, o resultado é um objeto
@@ -5133,12 +4249,8 @@ body {
   transform: translateZ(22px) translateY(-3px) scale(1.07);
 }
 
-.case-card:hover .service-icon {
-  transform: translateZ(22px) scale(1.08);
-}
 
-.service-card h3,
-.case-card h3 {
+.service-card h3 {
   transform: translateZ(14px);
 }
 
@@ -5182,21 +4294,12 @@ body {
 /* ---------------------------------------------------------
    9.5 — MOBILE
    Remove a linha viajante (elemento fixo de borda não agrega
-   em telas pequenas) e reduz a profundidade 3D do Processo para
-   evitar exagero em telas estreitas; o reveal simples continua.
+   em telas pequenas).
 --------------------------------------------------------- */
 
 @media (max-width: 700px) {
   .cinematic-travel-line {
     display: none;
-  }
-
-  .reveal .process-step {
-    transform: translateY(18px);
-  }
-
-  .reveal.active .process-step {
-    transform: translateY(0);
   }
 }
 
@@ -5225,12 +4328,10 @@ body {
   }
 
   .service-icon,
-  .service-card:hover .service-icon,
-  .case-card:hover .service-icon,
-  .service-card h3,
-  .case-card h3,
-  .plan-name,
-  .price-card h3 {
+.service-card:hover .service-icon,
+.service-card h3,
+.plan-name,
+.price-card h3 {
     transform: none;
   }
 }
@@ -5300,6 +4401,18 @@ body {
 
 .hero {
   overflow: hidden; /* contém a leve profundidade dos elementos abaixo */
+}
+
+/* (09/12/2026, BLOCO 29) Só na horizontal: o "hidden" acima cortava o
+   brilho dourado (.atmo-aurora-1) na borda de cima do Hero e deixava
+   uma faixa escura atrás do cabeçalho e do selo. Navegadores sem
+   "clip" ficam com o hidden (overflow-y: visible com hidden em x
+   viraria rolagem própria). */
+@supports (overflow-x: clip) {
+  .hero {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
 }
 
 /* ---------------------------------------------------------
@@ -5441,20 +4554,6 @@ body {
    halo grande ou um anel visível o tempo todo.
 --------------------------------------------------------- */
 
-.hero-img::after {
-  content: "";
-  position: absolute;
-  inset: -14px;
-  z-index: -1;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle 10px at 50% 3%, rgba(255, 246, 222, 0.55), transparent 72%);
-  animation: heroFrameOrbit 12s linear infinite;
-}
-
-@keyframes heroFrameOrbit {
-  to { transform: rotate(360deg); }
-}
 
 /* ---------------------------------------------------------
    12.5 — ACESSIBILIDADE: prefers-reduced-motion
@@ -5474,10 +4573,6 @@ body {
     animation: none;
     opacity: 0.35;
     transform: none;
-  }
-
-  .hero-img::after {
-    animation: none;
   }
 }
 
@@ -5650,7 +4745,7 @@ body {
 
 /* 14.3 — Entrada do botão: pequeno movimento vertical + escala,
    mesma técnica de .reveal/.reveal.active já usada em elementos
-   como .experience-box e .guide-item (BLOCO 6.4). */
+   como .experience-box (BLOCO 6.4). */
 .reveal .cta-btn {
   opacity: 0;
   transform: translateY(24px) scale(0.94);
@@ -5788,11 +4883,6 @@ body {
   .hero-text {
     translate: none;
   }
-
-  .hero-img {
-    margin-top: 0;
-    translate: none;
-  }
 }
 
 /* =========================================================
@@ -5817,21 +4907,20 @@ body {
     padding: 12px 16px;
   }
 
+  /* Os 4 itens do menu ficam sempre na mesma linha: fonte,
+     espaçamento entre letras e gap acompanham a largura da tela
+     (até ~320px), em vez de quebrar para uma segunda linha. */
   .nav {
     flex: 0 1 100%;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 18px;
+    gap: clamp(10px, 4vw, 18px);
   }
 
   .nav a {
-    font-size: 11px;
-    letter-spacing: 1.5px;
-  }
-
-  /* No mobile o cabeçalho fica só com o menu; o CTA de orçamento
-     continua no Hero ("Solicitar Orçamento") e no fim da página. */
-  .btn-header {
-    display: none;
+    font-size: clamp(9.5px, 2.9vw, 11px);
+    letter-spacing: clamp(0.6px, 0.35vw, 1.5px);
+    white-space: nowrap;
   }
 
   .premium-box {
@@ -5880,5 +4969,3093 @@ body {
 
   .cases-title h2 {
     font-size: clamp(26px, 9vw, 40px);
+  }
+}
+
+/* =========================================================
+   BLOCO 18 — REFINAMENTO (menu, Hero sem foto, botão
+   "Como funciona" e foto do "Sobre mim")
+========================================================= */
+
+/* 18.1 — Menu: sem o botão "Orçamento grátis" o cabeçalho fica
+   só com a navegação, centralizada e em uma única linha. */
+.header {
+  justify-content: center;
+}
+
+.nav {
+  flex: 0 1 auto;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+.nav a {
+  white-space: nowrap;
+}
+
+/* 18.2 — Hero sem a foto oval: o bloco de texto ocupa o centro.
+   Largura pensada para o título longo caber em 3 linhas no
+   desktop (as mesmas quebras <br> do HTML). */
+.hero-text {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* 18.3 — Botão secundário "Como funciona": contorno dourado em
+   gradiente sobre fundo escuro, seta que desliza no hover. Fica
+   claramente abaixo do botão principal (sólido dourado) na
+   hierarquia: no hover ele NÃO vira dourado sólido nem flutua. */
+.hero-actions .btn-secondary {
+  gap: 10px;
+  padding: 15px 28px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-lighter);
+  background:
+    linear-gradient(#0b0b0b, #0b0b0b) padding-box,
+    linear-gradient(120deg, var(--gold-dark), var(--gold-light) 50%, var(--gold-dark)) border-box;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: color 0.3s ease, box-shadow 0.35s ease, transform 0.35s ease, background 0.35s ease;
+}
+
+.hero-actions .btn-secondary::before {
+  background: linear-gradient(120deg, transparent, rgba(233, 207, 122, 0.22), transparent);
+}
+
+.hero-actions .btn-secondary::after {
+  display: none;
+}
+
+.hero-actions .btn-secondary:hover,
+.hero-actions .btn-secondary:focus-visible {
+  color: var(--gold-light);
+  background:
+    linear-gradient(#15120a, #15120a) padding-box,
+    linear-gradient(120deg, var(--gold), var(--gold-lighter) 50%, var(--gold)) border-box;
+  transform: translateY(-3px);
+  animation: none;
+  box-shadow:
+    0 14px 32px -14px rgba(212, 175, 55, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hero-actions .btn-secondary:hover .btn-arrow,
+.hero-actions .btn-secondary:focus-visible .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* 18.4 — Foto do "Sobre mim": proporção fixa e enquadramento no
+   rosto/tronco (a foto é vertical, 3:4), sem distorção. */
+.about-image img {
+  display: block;
+  aspect-ratio: 3 / 4;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+@media (max-width: 1100px) {
+  .about-image {
+    max-width: 460px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .about-image img {
+    aspect-ratio: 4 / 5;
+    object-position: 50% 30%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .btn-secondary:hover,
+  .hero-actions .btn-secondary:focus-visible,
+  .hero-actions .btn-secondary:hover .btn-arrow,
+  .hero-actions .btn-secondary:focus-visible .btn-arrow {
+    transform: none;
+  }
+}
+
+/* 18.5 — Sem a foto, o título passa a ser o foco do Hero: tamanho
+   próprio (antes herdava os 32px padrão de <h1>), fluido entre
+   celular e desktop, dimensionado para a frase longa do Hero. O selo "Desenvolvimento Web Premium" fica em
+   uma linha só no desktop (antes quebrava "PREMIUM" por causa da
+   largura fixa de 500px). */
+.hero-text h1 {
+  font-size: clamp(28px, 3.3vw, 50px);
+  line-height: 1.12;
+  letter-spacing: -1px;
+  margin-bottom: 26px;
+}
+
+.hero-text > p {
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6;
+  color: #cfcfcf;
+}
+
+@media (min-width: 701px) {
+  .premium-box {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+/* 18.6 — Foto do "Sobre mim": o sua-foto.jpg tinha os pixels em pé
+   (720×1280) mas um metadado EXIF mandando girar 90°, e aparecia
+   deitada. O metadado foi corrigido no próprio arquivo; esta regra
+   fica como proteção caso a foto seja trocada por outra com o mesmo
+   problema (fotos de celular costumam vir assim). */
+.about-image img {
+  image-orientation: none;
+}
+
+/* 18.7 — Processo (mobile): nomes longos das etapas
+   ("Desenvolvimento") passavam da largura do card e geravam
+   rolagem horizontal em telas de ~360px. */
+@media (max-width: 700px) {
+  .step-content h3 {
+    font-size: clamp(20px, 6.2vw, 28px);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* =========================================================
+   BLOCO 19 — IDIOMA, EMPILHAMENTO, FOTO ESTÚDIO E AJUSTES
+========================================================= */
+
+/* 19.1 — Seletor PT / EN, na mesma linha do menu. */
+.header {
+  gap: 36px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.lang-switch button {
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #8a8a8a;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.lang-switch button:hover,
+.lang-switch button:focus-visible {
+  color: #fff;
+}
+
+.lang-switch button.is-active {
+  color: var(--gold-light);
+}
+
+@media (max-width: 700px) {
+  .header,
+  .header.is-scrolled {
+    flex-wrap: nowrap;
+    gap: clamp(8px, 3vw, 18px);
+    padding: 12px 10px;
+  }
+
+  .nav {
+    gap: clamp(7px, 2.8vw, 18px);
+  }
+
+  .nav a {
+    font-size: clamp(8.5px, 2.55vw, 11px);
+    letter-spacing: clamp(0.3px, 0.28vw, 1.5px);
+  }
+
+  .lang-switch {
+    font-size: clamp(8.5px, 2.55vw, 11px);
+    gap: 1px;
+  }
+
+  .lang-switch button {
+    letter-spacing: 1px;
+    padding: 6px 2px;
+  }
+}
+
+/* 19.2 — Hero e "Sobre mim" no fluxo normal, um embaixo do outro.
+   (08/12/2026) Antes o Hero ficava preso (position: sticky) e
+   "Sobre mim" subia por cima dele (empilhamento): a 2ª seção
+   aparecia dentro da 1ª em todos os tamanhos de tela. O sticky, a
+   escala, o escurecimento (::after) e a sombra para cima saíram;
+   cada seção ocupa só o próprio espaço. "Sobre mim" continua
+   sólida (sem o fade/recuo genérico do .reveal, BLOCO 8.5), com o
+   fio dourado no topo marcando a divisa.
+   (09/12/2026) O empilhamento voltou no BLOCO 28, só com sticky +
+   z-index e o Hero com altura mínima de uma tela inteira. */
+.stack-intro,
+.stack-intro .hero {
+  position: relative;
+}
+
+.stack-intro .about.reveal:not(.hero):not(.pricing):not(.service-card):not(.case-card):not(.price-card) {
+  position: relative;
+  opacity: 1;
+  transform: none;
+  box-shadow: inset 0 1px 0 rgba(212, 175, 55, 0.28);
+}
+
+/* 19.4 — Preços: os cards entram só com um leve deslize vertical,
+   sem a rotação 3D de entrada (que deixava os cards tortos ao
+   chegar na seção). Cada card segue o próprio .active. */
+.pricing .price-card.reveal {
+  transform: translateY(24px);
+}
+
+.pricing .price-card.reveal.active {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pricing .price-card.reveal {
+    transform: none;
+  }
+}
+
+/* 19.5 — Foto do "Sobre mim" em estilo estúdio. O tratamento
+   (fundo preto, luz dourada à esquerda do rosto, lado direito em
+   sombra e contorno dourado no ombro) está no próprio arquivo
+   sua-foto.jpg (1080×1440, 3:4, gerada a partir de "sua-foto -.jpg"). Aqui só a moldura: sombra profunda e
+   um reflexo dourado do lado esquerdo, o mesmo lado da luz da foto. */
+.about-image img {
+  box-shadow:
+    0 30px 60px -22px rgba(0, 0, 0, 0.85),
+    -14px 0 44px -20px rgba(212, 175, 55, 0.45);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.about-image .experience-box {
+  z-index: 2;
+}
+
+/* 19.6 — MOBILE: sem rolagem horizontal também no iPhone.
+   - O Safari do iOS não respeita só o "body { overflow-x: hidden }"
+     e aumenta sozinho a fonte com o celular deitado (o menu passava
+     da largura). Desliga esse aumento automático.
+   - Cada bloco principal recorta o próprio conteúdo decorativo na
+     horizontal com "overflow-x: clip" (não cria barra de rolagem
+     nem afeta o sticky do cabeçalho/Hero). Fica fora de html/body,
+     onde o clip já deixou a página em branco no Safari (BLOCO 16).
+   - A caixa "Feito sob medida" ficava 3–10px para fora da tela à
+     esquerda nas telas mais estreitas. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@supports (overflow-x: clip) {
+  body > section,
+  .stack-intro > section,
+  .footer,
+  .header,
+  .premium-box {
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Mais compacta no celular, para não cobrir a foto. */
+  .experience-box {
+    left: 12px;
+    bottom: 12px;
+    max-width: 150px;
+    padding: 12px 16px;
+    border-radius: 14px;
+  }
+
+  .experience-box h3 {
+    font-size: 16px;
+  }
+
+  .experience-box p {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* 19.7 — Fim da página: o rodapé entrava com translateZ (8.5),
+   e com a perspective do body o navegador reservava ~400px de
+   rolagem a mais depois dele (faixa preta vazia abaixo do rodapé,
+   e "Vamos construir sua presença digital" sumia ao chegar no fim).
+   O rodapé passa a entrar só com deslize e fade, em 2D. */
+.footer.reveal:not(.hero):not(.pricing):not(.service-card):not(.case-card):not(.price-card) {
+  transform: translateY(30px);
+}
+
+.footer.reveal.active:not(.hero):not(.pricing):not(.service-card):not(.case-card):not(.price-card) {
+  transform: none;
+}
+
+/* =========================================================
+   BLOCO 20 — FUNDO ESCURO: PRETO + GRAFITE
+   Paleta única para o fundo do site, alternando preto e grafite
+   entre as seções (diferenças de 2–4% de luminosidade: dá ritmo
+   sem quebrar a continuidade). Os grafites têm um leve toque frio,
+   que soa mais tecnológico; o dourado continua sendo o único
+   acento de cor. A grade técnica e os brilhos dourados de cada
+   seção foram mantidos; só a base mudou. Cards, textos e
+   funcionalidades não foram alterados.
+========================================================= */
+:root {
+  --ink-black: #040405;      /* mais profundo: rodapé */
+  --ink-0: #060607;          /* preto */
+  --ink-1: #0a0b0c;          /* preto grafite */
+  --ink-2: #0f1012;          /* grafite escuro */
+  --ink-3: #141518;          /* grafite */
+  --ink-4: #1a1b1f;          /* grafite claro (só em brilhos) */
+
+  /* tokens antigos apontam para a nova paleta */
+  --bg: var(--ink-1);
+  --bg-sec: var(--ink-3);
+  --bg-black: var(--ink-0);
+  --bg-graphite: var(--ink-3);
+  --bg-graphite-2: var(--ink-2);
+}
+
+html,
+body {
+  background-color: var(--ink-0);
+}
+
+/* Início: grafite no alto que desce para o preto (o Hero é
+   transparente e usa este fundo, sem emenda com o cabeçalho) */
+body {
+  background:
+    radial-gradient(1500px 1000px at 50% 0%, var(--ink-3) 0%, var(--ink-1) 50%, var(--ink-0) 100%) no-repeat,
+    var(--ink-0);
+}
+
+/* Sobre mim: grafite */
+.about {
+  background:
+    var(--tech-grid),
+    radial-gradient(90% 60% at 15% 0%, rgba(212, 175, 55, 0.09), rgba(212, 175, 55, 0) 60%),
+    linear-gradient(180deg, var(--ink-3) 0%, var(--ink-2) 100%);
+}
+
+/* Serviços: preto grafite, clareando para baixo */
+.services {
+  background:
+    var(--tech-grid),
+    radial-gradient(80% 55% at 85% 0%, rgba(212, 175, 55, 0.10), rgba(212, 175, 55, 0) 62%),
+    linear-gradient(180deg, var(--ink-1) 0%, var(--ink-2) 100%);
+}
+
+/* Processo: preto (sem halo de luz — BLOCO 23.4) */
+.process {
+  background:
+    var(--tech-grid),
+    var(--ink-0);
+}
+
+/* Planos: preto, com um halo grafite atrás dos cards */
+.pricing {
+  background:
+    var(--tech-grid),
+    radial-gradient(75% 55% at 50% 45%, rgba(26, 27, 31, 0.85), rgba(26, 27, 31, 0) 70%),
+    var(--ink-0);
+}
+
+/* Dúvidas: grafite escuro */
+.faq-section {
+  background:
+    var(--tech-grid),
+    radial-gradient(80% 55% at 15% 0%, rgba(212, 175, 55, 0.07), rgba(212, 175, 55, 0) 60%),
+    linear-gradient(180deg, var(--ink-2) 0%, var(--ink-1) 100%);
+}
+
+/* Orçamento: preto, com o brilho dourado já existente */
+.cta {
+  background:
+    var(--tech-grid),
+    radial-gradient(60% 70% at 50% 0%, rgba(212, 175, 55, 0.09), rgba(212, 175, 55, 0) 65%),
+    var(--ink-0);
+}
+
+/* Rodapé: o tom mais profundo da página */
+.footer {
+  background:
+    var(--tech-grid),
+    radial-gradient(60% 80% at 50% 0%, rgba(212, 175, 55, 0.07), rgba(212, 175, 55, 0) 65%),
+    var(--ink-black);
+}
+
+/* Cabeçalho fixo acompanha a paleta */
+.header.is-scrolled {
+  background: rgba(6, 6, 7, 0.74);
+}
+
+/* 20.1 — Serviços: sem a mancha dourada no meio dos cards.
+   Era o "holofote" do mouse (radial na posição --mx/--my), que
+   ficava aceso no centro mesmo sem hover (--spot-o: 0.14). A
+   camada foi tirada do fundo do card; o resto do acabamento
+   (brilho no canto, fundo grafite, borda e hover) continua. */
+.service-card {
+  --spot-o: 0;
+  background:
+    radial-gradient(120% 100% at 18% -12%, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0) 55%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)),
+    linear-gradient(160deg, #121212 0%, #070707 100%);
+}
+
+/* 20.2 — Planos: sem a mancha dourada no meio dos cards (mesmo
+   "holofote" do mouse removido de Serviços em 20.1; aqui ele
+   ficava aceso com --spot-o: 0.1). O fundo translúcido, a borda,
+   o brilho do canto, a linha que passa no topo e o hover seguem. */
+.price-card {
+  --spot-o: 0;
+  background-image: none;
+}
+
+/* O brilho dourado grande no centro do fundo de Planos ficava bem
+   atrás do card do meio e aparecia através dele (o card é
+   translúcido) como outra mancha. */
+.tech-glow-pricing {
+  display: none;
+}
+
+/* =========================================================
+   BLOCO 21 — REVISÃO MOBILE (320–430px)
+   Auditoria em 320/375/390/430px (PT e EN). Não havia rolagem
+   horizontal nem sobra abaixo do rodapé; os ajustes são de
+   leitura, toque e ritmo:
+   - menu e PT/EN com área de toque de 44px de altura e fonte
+     legível (antes 8,5–11px, com 25px de altura);
+   - tags (Sobre, Serviços, Áreas) uma embaixo da outra, em
+     pílulas enormes: agora quebram lado a lado, compactas;
+   - cards de Serviços e Planos mais enxutos (o número "01" de
+     90px e os espaços vazios deixavam cada card com ~700px);
+   - Processo: "Desenvolvimento" quebrava em "Desenvolviment/o"
+     numa coluna de 208px; o texto passa a ocupar a largura;
+   - Planos: lista com o ✓ à esquerda e o texto centralizado
+     (desalinhado) e seta colada em "orçamento→";
+   - FAQ: perguntas centralizadas e a última à esquerda;
+   - rodapé: links com 25px de altura (agora 44px);
+   - títulos de seção com até 55px, que ocupavam uma tela.
+   Desktop (> 700px) não é afetado, exceto 21.1.
+========================================================= */
+
+/* 21.1 — Destaques dourados em itálico do Hero e do Processo: o
+   texto com gradiente (background-clip: text) é recortado pela
+   caixa do <span>, e a inclinação do itálico da última letra
+   ("refinad|o", "precis|a") ficava fora dela, sumindo pela
+   metade. Uma folga à direita, compensada por margem negativa,
+   pinta a letra inteira sem mudar o espaçamento. */
+.hero h1 span:not(.split-line):not(.split-line-inner) {
+  padding-right: 0.12em;
+  margin-right: -0.12em;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+
+  /* 21.2 — Menu: mesma linha única, mas cada item é um alvo de
+     toque de 44px de altura. O espaço entre os itens virou
+     padding (área clicável), então a largura total é a mesma. */
+  .header,
+  .header.is-scrolled {
+    padding: 2px 8px;
+    gap: clamp(4px, 2.2vw, 14px);
+  }
+
+  .nav {
+    gap: clamp(0px, 2.8vw - 8px, 8px);
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+    font-size: clamp(9.4px, 2.95vw, 12px);
+    letter-spacing: clamp(0.4px, 0.5vw - 1px, 1.3px);
+  }
+
+  .nav a::after {
+    left: 2px;
+    width: calc(100% - 4px);
+    bottom: 8px;
+  }
+
+  .lang-switch {
+    font-size: clamp(9.4px, 2.95vw, 12px);
+  }
+
+  .lang-switch button {
+    min-height: 44px;
+    min-width: 26px;
+    padding: 0 3px;
+  }
+
+  /* 21.3 — Selo "Desenvolvimento Web Premium" mais baixo */
+  .premium-box {
+    padding: 12px 16px;
+    font-size: clamp(10px, 3.1vw, 13px);
+    letter-spacing: clamp(1.6px, 0.7vw, 3px);
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* 21.4 — Títulos de seção: um tamanho só, que cabe na tela */
+  .services-title h2,
+  .process-title h2,
+  .pricing-title h2,
+  .faq-title h2,
+  .cta-title h2 {
+    font-size: clamp(32px, 10vw, 44px);
+    line-height: 1.06;
+  }
+
+  .pricing-title p,
+  .process-title p,
+  .cta-title p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  /* 21.5 — Tags: pílulas compactas, lado a lado (Serviços e
+     Áreas atendidas). São rótulos, não botões. */
+  .service-tags {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .service-tags span {
+    padding: 8px 13px;
+    font-size: 10.5px;
+    letter-spacing: 1.3px;
+    line-height: 1.3;
+  }
+
+  /* 21.6 — Cards de Serviços mais enxutos */
+  .service-card {
+    padding: 26px 22px 28px;
+  }
+
+  .service-top .service-num {
+    font-size: 58px;
+    line-height: 1;
+  }
+
+  .service-card .service-icon {
+    width: 54px;
+    height: 54px;
+    font-size: 24px;
+  }
+
+  .service-card h3 {
+    margin-top: 20px;
+    font-size: clamp(22px, 6.6vw, 26px);
+    line-height: 1.2;
+  }
+
+  .service-tags {
+    margin-top: 24px;
+  }
+
+  /* 21.7 — Processo: número menor e texto em toda a largura,
+     alinhado à esquerda junto da linha do tempo. */
+  .process-step {
+    gap: 16px;
+    margin-bottom: 36px;
+    text-align: left;
+  }
+
+  .step-side {
+    flex: 0 0 44px;
+  }
+
+  .step-number {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+
+  .step-content {
+    text-align: left;
+  }
+
+  .step-content h3 {
+    margin: 10px 0 8px;
+    font-size: clamp(20px, 6vw, 24px);
+    overflow-wrap: normal;
+  }
+
+  .step-content p {
+    font-size: 15px;
+  }
+
+  /* 21.8 — Planos: card alinhado à esquerda (ícone, nome, texto e
+     lista na mesma margem), sem o vão de 55px acima do nome. */
+  .price-card {
+    padding: 28px 22px;
+    text-align: left;
+  }
+
+  .price-card .service-icon {
+    width: 54px;
+    height: 54px;
+    font-size: 24px;
+    margin-bottom: 0;
+  }
+
+  .plan-name {
+    margin: 20px 0 12px;
+    text-align: left;
+  }
+
+  .price-card h3,
+  .plan-desc {
+    text-align: left;
+  }
+
+  .price-card ul {
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .price-card li {
+    margin-bottom: 0;
+    font-size: 15.5px;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .price-btn {
+    gap: 8px;
+  }
+
+  /* 21.9 — Perguntas frequentes alinhadas à esquerda */
+  .faq-question {
+    gap: 14px;
+    padding: 20px 18px;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .faq-question span {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  /* 21.10 — Rodapé: links com área de toque de 44px */
+  .footer-links a,
+  .footer-contact a {
+    padding: 10px 0;
+    margin-bottom: 0;
+  }
+
+  /* 21.11 — "Para cada negócio" legível (era 9px) */
+  .experience-box p {
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   BLOCO 22 — LANDING PAGE ORIENTADA À CONVERSÃO (06/12/2026)
+   Novas seções e CTAs, no mesmo padrão aditivo dos blocos
+   anteriores. Nada acima foi removido; os títulos das seções
+   novas reaproveitam .cases-title (visual e animação por linha).
+   - 22.1 base comum das seções novas + CTA de fim de seção
+   - 22.2 Por que ter um site       - 22.3 Para quem
+   - 22.4 Portfólio                 - 22.5 Serviços/Planos/Processo
+   - 22.6 Orçamento em etapas       - 22.7 WhatsApp flutuante
+   - 22.8 Mobile
+========================================================= */
+
+/* 22.1 — Base das seções novas */
+.why,
+.audience,
+.portfolio {
+  position: relative;
+  padding: 120px 8%;
+}
+
+/* Fundos na sequência preto/grafite do BLOCO 20:
+   Sobre (grafite) → Por que (preto) → Serviços (preto grafite)
+   → Para quem (grafite) → Portfólio (preto grafite → preto)
+   → Processo (preto) */
+.why {
+  background:
+    var(--tech-grid),
+    radial-gradient(70% 50% at 85% 0%, rgba(212, 175, 55, 0.07), rgba(212, 175, 55, 0) 62%),
+    var(--ink-0);
+}
+
+.audience {
+  background:
+    var(--tech-grid),
+    radial-gradient(80% 55% at 15% 0%, rgba(212, 175, 55, 0.07), rgba(212, 175, 55, 0) 60%),
+    linear-gradient(180deg, var(--ink-2) 0%, var(--ink-3) 100%);
+}
+
+.portfolio {
+  background:
+    var(--tech-grid),
+    radial-gradient(70% 50% at 50% 0%, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 65%),
+    linear-gradient(180deg, var(--ink-1) 0%, var(--ink-0) 100%);
+}
+
+.section-lead {
+  max-width: 640px;
+  margin: 26px auto 0;
+  color: #9a9a9a;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* CTA discreto no fim das seções (texto + botão de contorno) */
+.section-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 60px;
+  text-align: center;
+}
+
+.section-cta p {
+  margin: 0;
+  color: #c4c4c4;
+  font-size: 17px;
+}
+
+.section-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 24px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 40px;
+  background: rgba(212, 175, 55, 0.04);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.section-cta-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000;
+}
+
+.section-cta-btn:focus-visible,
+.services-more:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+/* 22.2 — Por que ter um site: 4 cards (4 → 2 → 1 colunas) */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  max-width: 1240px;
+  margin: 64px auto 0;
+}
+
+.why-card,
+.audience-card {
+  position: relative;
+  padding: 32px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0) 55%),
+    linear-gradient(160deg, #121316 0%, #08090a 100%);
+  text-align: left;
+  transition: border-color 0.3s ease;
+}
+
+.why-card:hover,
+.audience-card:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.why-num,
+.audience-label,
+.plan-includes,
+.quote-count {
+  font-family: var(--mono);
+  color: var(--gold);
+  letter-spacing: 2.5px;
+}
+
+.why-num {
+  font-size: 13px;
+}
+
+.why-card h3,
+.audience-card h3 {
+  margin: 16px 0 10px;
+  color: #fff;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.why-card p,
+.audience-card p {
+  margin: 0;
+  color: #8f8f8f;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+/* 22.3 — Para quem: 5 cards (3 + 2 centralizados) */
+.audience-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+  max-width: 1180px;
+  margin: 64px auto 0;
+}
+
+.audience-card {
+  flex: 0 1 calc((100% - 44px) / 3);
+}
+
+.audience-label {
+  font-size: 11px;
+}
+
+/* 22.4 — Portfólio */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  max-width: 1180px;
+  margin: 64px auto 0;
+}
+
+/* Card de projeto (06/12/2026, referência: card "Brinn" do
+   figueiredoneto.com): fundo #0f0f0f sem borda chamativa, mockup do
+   MacBook em cima (imagem pronta, 4:3, fundo preto) e, embaixo,
+   título, descrição curta e dois balões. */
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  background: #0f0f0f;
+  text-align: left;
+  transition: box-shadow 0.4s ease;
+}
+
+.portfolio-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #000;
+}
+
+.portfolio-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-card:hover {
+    box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.75);
+  }
+
+  .portfolio-card:hover .portfolio-media img {
+    transform: scale(1.04);
+  }
+}
+
+.portfolio-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+}
+
+.portfolio-body h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.portfolio-body p {
+  margin: 0 0 22px;
+  color: #9a9a9a;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Balões (tags) no lugar do antigo botão "Ver projeto" */
+.portfolio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio-tags li {
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  color: #cfcfcf;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* 22.5 — Serviços, Planos e Processo */
+.services-more {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 48px auto 0;
+  padding: 10px 4px;
+  color: var(--gold-light);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.services-more:hover {
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.plan-includes {
+  display: block;
+  margin: 26px 0 16px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+/* O texto de apoio de Planos tinha max-width: 600px sem margem
+   automática e ficava encostado à esquerda no desktop. */
+.pricing-title p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pricing-note {
+  position: relative;
+  max-width: 680px;
+  margin: 52px auto 0;
+  color: #8a8a8a;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Etapas 5 e 6 (o 1º filho da timeline é a linha de progresso) */
+.process-step:nth-child(6) { transition-delay: 0.6s; }
+.process-step:nth-child(7) { transition-delay: 0.7s; }
+
+/* 22.6 — Orçamento em etapas (dentro do CTA final) */
+.quote {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 52px auto 0;
+  padding: 36px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(20, 21, 24, 0.92) 0%, rgba(8, 9, 10, 0.92) 100%);
+  text-align: left;
+}
+
+.quote [hidden] {
+  display: none !important;
+}
+
+.quote-progress {
+  display: flex;
+  gap: 6px;
+}
+
+.quote-progress span {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.3s ease;
+}
+
+.quote-progress span.is-done {
+  background: var(--gold);
+}
+
+.quote-step {
+  min-width: 0;
+  margin: 26px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.quote.is-enhanced .quote-step:not(.is-current) {
+  display: none;
+}
+
+.quote-step legend {
+  margin-bottom: 18px;
+  padding: 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.quote-step legend:focus {
+  outline: none;
+}
+
+.quote-count {
+  margin-right: 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.quote-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.quote-option {
+  position: relative;
+  display: block;
+}
+
+.quote-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quote-option span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  color: #d0d0d0;
+  font-size: 15px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.quote-option span::before {
+  content: "";
+  flex: 0 0 14px;
+  height: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.quote-option:hover span {
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.quote-option input:checked + span {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.1);
+  color: #fff;
+}
+
+.quote-option input:checked + span::before {
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow: inset 0 0 0 3px #0b0b0c;
+}
+
+.quote-option input:focus-visible + span {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.quote-field {
+  display: block;
+  margin: 24px 0 8px;
+  color: #bdbdbd;
+  font-size: 14px;
+}
+
+.quote textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.quote textarea::placeholder {
+  color: #6b6b6b;
+}
+
+.quote textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+.quote-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.quote-back,
+.quote-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 40px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.quote-next {
+  margin-left: auto;
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.quote-back:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.quote-next:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000;
+}
+
+.quote-back:focus-visible,
+.quote-next:focus-visible,
+.quote-submit:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.quote-submit {
+  margin-left: auto;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.quote-hint {
+  margin: 18px 0 0;
+  color: #7d7d7d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#contato .section-cta {
+  position: relative;
+  z-index: 1;
+  margin-top: 44px;
+}
+
+/* 22.7 — WhatsApp flutuante: só no celular. No desktop, a
+   "perspective" do body (8.0) faria o position: fixed rolar junto
+   com a página; no celular ela já é desligada. */
+.whatsapp-float {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .whatsapp-float {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #000;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  .whatsapp-float.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s;
+  }
+
+  .whatsapp-float svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* 22.8 — Tablet e celular */
+@media (max-width: 1100px) {
+  .why-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .audience-card {
+    flex-basis: calc((100% - 22px) / 2);
+  }
+}
+
+@media (max-width: 700px) {
+  .why,
+  .audience,
+  .portfolio {
+    padding: 90px 6%;
+  }
+
+  .section-lead {
+    font-size: 16px;
+  }
+
+  .why-grid,
+  .audience-grid,
+  .portfolio-grid {
+    gap: 14px;
+    margin-top: 44px;
+  }
+
+  .why-grid,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .audience-card {
+    flex-basis: 100%;
+  }
+
+  .why-card,
+  .audience-card {
+    padding: 24px 22px;
+  }
+
+  .why-card h3,
+  .audience-card h3 {
+    margin-top: 12px;
+    font-size: 19px;
+  }
+
+  .why-card p,
+  .audience-card p {
+    font-size: 15px;
+  }
+
+  .portfolio-body {
+    padding: 22px 20px 24px;
+  }
+
+  .portfolio-body h3 {
+    font-size: 21px;
+  }
+
+  .section-cta {
+    margin-top: 44px;
+  }
+
+  .section-cta p {
+    font-size: 16px;
+  }
+
+  .section-cta-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .pricing-note {
+    margin-top: 40px;
+    font-size: 14.5px;
+  }
+
+  .quote {
+    margin-top: 40px;
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .quote-step legend {
+    font-size: 18px;
+  }
+
+  .quote-options {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .quote-option span {
+    min-height: 48px;
+  }
+
+  .quote-nav {
+    flex-wrap: wrap;
+  }
+
+  .quote-submit {
+    flex: 1 1 100%;
+    order: -1;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-media img,
+  .whatsapp-float,
+  .whatsapp-float.is-visible {
+    transition: none;
+  }
+
+  .portfolio-card:hover .portfolio-media img {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   BLOCO 23 — RESULTADOS, CLIENTES, DEPOIMENTOS E MENU (06/12/2026)
+   Mesmo padrão aditivo: tokens --ink-*, --gold, --mono, cards com
+   raio 22px e borda rgba(255,255,255,.07), entrada por fade +
+   subida (curva cubic-bezier(.16,.84,.44,1) dos BLOCOS 3/7).
+   - 23.1 Meus resultados (Sobre mim)   - 23.2 Faixa de clientes
+   - 23.3 Depoimentos                   - 23.4 Processo sem luz
+   - 23.5 Menu (Projetos/Contato) e âncoras
+   - 23.6 Tablet e celular              - 23.7 prefers-reduced-motion
+========================================================= */
+
+/* 23.1 — Meus resultados. O estado inicial (escondido, linha em 0)
+   só existe com .is-armed, que o JS coloca quando a animação vai
+   rodar; sem JS ou com movimento reduzido, tudo já aparece pronto. */
+.results {
+  margin-top: 56px;
+  text-align: left;
+}
+
+.results-eyebrow,
+.results-label {
+  font-family: var(--mono);
+  text-transform: uppercase;
+}
+
+.results-eyebrow {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 22px;
+}
+
+.results-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+}
+
+/* Linha fina acima de cada número (se desenha ao entrar) */
+.results-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.55), rgba(255, 255, 255, 0.12) 45%);
+  transform-origin: left center;
+}
+
+.results-label {
+  color: #8f8f8f;
+  font-size: 12px;
+  letter-spacing: 2.5px;
+}
+
+.results-number {
+  display: inline-flex;
+  align-items: baseline;
+  color: #fff;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  transition: translate 0.3s ease;
+}
+
+.results-suffix {
+  color: var(--gold);
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.results-suffix.is-pending {
+  opacity: 0;
+}
+
+.results-cta {
+  margin-top: 44px;
+}
+
+/* Entrada escalonada: 120 ms entre o número e o link */
+.results-item { --results-delay: 0s; }
+.results-cta { --results-delay: 0.12s; }
+
+.results.is-armed .results-item,
+.results.is-armed .results-cta {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(.16, .84, .44, 1) var(--results-delay),
+    transform 0.7s cubic-bezier(.16, .84, .44, 1) var(--results-delay);
+}
+
+.results.is-armed .results-item::before {
+  transform: scaleX(0);
+  transition: transform 1.1s cubic-bezier(.16, .84, .44, 1) calc(var(--results-delay) + 0.15s);
+}
+
+.results.is-armed.is-inview .results-item,
+.results.is-armed.is-inview .results-cta {
+  opacity: 1;
+  transform: none;
+}
+
+.results.is-armed.is-inview .results-item::before {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .results-item:hover .results-number {
+    translate: 0 -4px;
+  }
+
+  .results-item:hover .results-suffix {
+    color: #f5d97b;
+  }
+}
+
+/* 23.2 — Faixa infinita de clientes: ocupa a largura toda da tela
+   (o excesso é recortado pelo overflow-x: clip da seção, 19.6). */
+.marquee {
+  margin: 96px calc(50% - 50vw) 0;
+  padding: 20px 0;
+  background: #0b0b0b;
+}
+
+.marquee__viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: nwsMarquee 30s linear infinite;
+}
+
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marquee__group li {
+  display: flex;
+  align-items: center;
+  color: #8a8a8a;
+  font-size: clamp(20px, 1.6vw, 22px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Separador: bolinha cinza-escura de 6 px depois de cada nome (também
+   depois do último, para a emenda entre os grupos ficar igual). */
+.marquee__group li::after {
+  content: "";
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin: 0 56px;
+  border-radius: 50%;
+  background: #3a3a3a;
+}
+
+@keyframes nwsMarquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* 23.3 — Depoimentos: grafite, entre Projetos (preto) e Processo (preto) */
+.testimonials {
+  position: relative;
+  padding: 120px 8%;
+  background:
+    var(--tech-grid),
+    radial-gradient(80% 55% at 85% 0%, rgba(212, 175, 55, 0.07), rgba(212, 175, 55, 0) 60%),
+    linear-gradient(180deg, var(--ink-2) 0%, var(--ink-3) 100%);
+}
+
+.testimonials-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  max-width: 1240px;
+  margin: 64px auto 0;
+}
+
+.testimonials-aside,
+.testimonial-card {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0) 55%),
+    linear-gradient(160deg, #121316 0%, #08090a 100%);
+  text-align: left;
+}
+
+.testimonials-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 2rem;
+}
+
+.testimonials-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.testimonials-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 14px;
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.testimonials-wordmark {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.testimonials-stat {
+  margin: 0;
+  color: #9a9a9a;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.testimonials-stat strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #fff;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 2rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  transition:
+    opacity 0.7s cubic-bezier(.16, .84, .44, 1) var(--card-delay, 0s),
+    transform 0.7s cubic-bezier(.16, .84, .44, 1) var(--card-delay, 0s),
+    translate 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Hover usa "translate" (separado do "transform" da entrada), para
+   não herdar o atraso escalonado. */
+.testimonial-card:hover {
+  translate: 0 -6px;
+  border-color: rgba(212, 175, 55, 0.6);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.reveal .testimonial-card {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal.active .testimonial-card {
+  opacity: 1;
+  transform: none;
+}
+
+.testimonial-card:nth-child(1) { --card-delay: 0.05s; }
+.testimonial-card:nth-child(2) { --card-delay: 0.17s; }
+.testimonial-card:nth-child(3) { --card-delay: 0.29s; }
+.testimonial-card:nth-child(4) { --card-delay: 0.41s; }
+
+.testimonial-quote-icon {
+  width: 42px;
+  height: auto;
+  color: var(--gold);
+  opacity: 0.32;
+}
+
+.testimonial-card blockquote {
+  margin: 22px 0 28px;
+}
+
+.testimonial-card blockquote p {
+  margin: 0;
+  color: #d2d2d2;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Iniciais agora; pronto para virar <img class="testimonial-avatar"> */
+.testimonial-avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #111;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  object-fit: cover;
+}
+
+.testimonial-person {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.testimonial-person strong {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.testimonial-person span {
+  color: #8a8a8a;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+/* 23.4 — Processo sem efeito de luz: as etapas viram cards iguais aos
+   de "Por que ter um site"/"Para quem" (mesma borda, fundo e hover).
+   Os brilhos (halo do fundo, filete "respirando", dourado metálico
+   animado no título, glow dos números e da linha de progresso e a
+   entrada em 3D) foram tirados nas regras de origem. */
+/* Título, texto e linha do tempo centralizados como nas outras seções;
+   o texto do card fica alinhado à esquerda, como nos outros cards. */
+.process-title p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.process-timeline {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.step-content {
+  flex: 1;
+  min-width: 0;
+  padding: 26px 30px 28px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0) 55%),
+    linear-gradient(160deg, #121316 0%, #08090a 100%);
+  transition: border-color 0.3s ease;
+}
+
+.process-step:hover .step-content {
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.step-content h3 {
+  margin: 14px 0 10px;
+}
+
+.step-content p {
+  max-width: none;
+  margin: 0;
+}
+
+/* 23.5 — Âncoras: o título não fica atrás do cabeçalho fixo. O valor
+   acompanha a altura do cabeçalho já rolado (vidro escuro). */
+:root {
+  --header-offset: 62px;
+}
+
+#sobre,
+#por-que,
+#servicos,
+#para-quem,
+#projetos,
+#depoimentos,
+#planos,
+#faq,
+#contato {
+  scroll-margin-top: var(--header-offset);
+}
+
+/* Com 6 itens, o menu de desktop fica mais justo entre 1025–1280px */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .nav {
+    gap: clamp(16px, 2.2vw, 45px);
+  }
+
+  .nav a {
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+}
+
+/* 23.6 — Tablet e celular */
+@media (max-width: 1100px) {
+  .testimonials-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .testimonials-aside {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+  }
+
+  .testimonials-stat strong {
+    display: inline;
+    margin: 0 10px 0 0;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+  }
+}
+
+/* Até 1024px os links ficam escritos direto na barra (sem botão
+   "MENU"): uma faixa que rola de lado quando não cabem. O esmaecimento
+   aparece só do lado em que ainda há links (classes do js/script.js). */
+@media (max-width: 1024px) {
+  /* Altura da barra com a faixa de links (44px + 6px em cima e embaixo + borda) */
+  :root {
+    --header-offset: 57px;
+  }
+
+  .header,
+  .header.is-scrolled {
+    justify-content: space-between;
+    gap: clamp(10px, 3vw, 24px);
+    padding: 6px clamp(12px, 3vw, 28px);
+  }
+
+  .nav {
+    --fade-l: 0px;
+    --fade-r: 0px;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: clamp(20px, 5vw, 34px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav.fade-left { --fade-l: 24px; }
+  .nav.fade-right { --fade-r: 32px; }
+
+  .nav a {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    color: #d0d0d0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    white-space: nowrap;
+  }
+
+  .nav a:hover {
+    transform: none;
+    color: #fff;
+  }
+
+  .nav a.active {
+    color: var(--gold-light);
+  }
+
+  .nav a::after {
+    left: 0;
+    width: 100%;
+    bottom: 9px;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --header-offset: 57px;
+  }
+
+  .results {
+    margin-top: 64px;
+  }
+
+  .results-cta {
+    margin-top: 36px;
+  }
+
+  .marquee {
+    margin-top: 64px;
+  }
+
+  .testimonials {
+    padding: 90px 6%;
+  }
+
+  .testimonials-layout {
+    margin-top: 44px;
+    gap: 14px;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .testimonials-aside,
+  .testimonial-card {
+    padding: 1.5rem;
+  }
+
+  .testimonial-card blockquote p {
+    font-size: 16px;
+  }
+
+  /* Card mais estreito no celular: padding menor e título que cabe
+     ("Desenvolvimento" estourava a largura do card). */
+  .step-content {
+    padding: 18px 16px 20px;
+  }
+
+  .step-content h3 {
+    font-size: clamp(16px, 5.2vw, 22px);
+  }
+}
+
+@media (max-width: 360px) {
+  .step-content {
+    padding: 16px 12px 18px;
+  }
+}
+
+/* 23.7 — prefers-reduced-motion: faixa parada e centralizada (só o
+   1º grupo), números já no valor final (o JS nem prepara a contagem),
+   cards sem deslocamento. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    width: auto;
+    justify-content: center;
+    animation: none;
+  }
+
+  .marquee__group {
+    flex-shrink: 1;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 10px;
+    padding: 0 6%;
+  }
+
+  .marquee__group li::after {
+    margin: 0 clamp(20px, 4vw, 56px);
+  }
+
+  .marquee__group--clone {
+    display: none;
+  }
+
+  .marquee__group li:last-child::after {
+    display: none;
+  }
+
+  .marquee__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .results-number,
+  .results-suffix,
+  .testimonial-card,
+  .step-content {
+    transition: none;
+  }
+
+  .results-item:hover .results-number,
+  .testimonial-card:hover {
+    translate: none;
+  }
+
+  .reveal .testimonial-card {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   BLOCO 24 — AJUSTES DE 06/12/2026 (2ª rodada)
+   - 24.1 Meus resultados no lugar das tags (Sobre mim)
+   - 24.2 "Começar meu projeto" como link de texto com seta ↗
+   - 24.3 Foto do Sobre mim num card preto, maior (4:5)
+   - 24.4 Menu no celular/tablet: links direto na barra (23.5)
+   - 24.5 Rótulo "CONTATO" na seção de contato
+   - 24.6 prefers-reduced-motion
+========================================================= */
+
+/* 24.1 — O texto do Sobre mim é centralizado: o bloco de
+   resultados (agora no lugar das tags) acompanha. */
+.about-text .results {
+  text-align: center;
+}
+
+.about-text .results-item {
+  align-items: center;
+}
+
+/* 24.2 — Link de texto: sem fundo nem borda, seta diagonal à
+   direita e uma linha fina embaixo de texto + seta. No hover a seta
+   anda 3 px na diagonal e a linha fica dourada. */
+.cta-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 14px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.cta-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  transition: background-color 0.3s ease;
+}
+
+.cta-link-arrow {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  transition: translate 0.3s ease;
+}
+
+.cta-link:hover::after,
+.cta-link:focus-visible::after {
+  background: var(--gold);
+}
+
+.cta-link:hover .cta-link-arrow,
+.cta-link:focus-visible .cta-link-arrow {
+  translate: 3px -3px;
+}
+
+.cta-link:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 6px;
+}
+
+/* 24.3 — Foto do Sobre mim num card preto (#0b0b0b), maior:
+   ~47% da largura no desktop, proporção 4:5, rosto no centro. A
+   moldura (borda e sombra dourada da 19.5) passa da foto para o card. */
+.about-image {
+  background: #0b0b0b;
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 25px;
+  box-shadow:
+    0 30px 60px -22px rgba(0, 0, 0, 0.85),
+    -14px 0 44px -20px rgba(212, 175, 55, 0.45);
+}
+
+.about-image img {
+  aspect-ratio: 4 / 5;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: none;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+
+@media (min-width: 1101px) {
+  .about-content {
+    gap: clamp(48px, 5vw, 80px);
+  }
+
+  .about-image {
+    flex: 0 0 47%;
+    width: 47%;
+  }
+
+  .about-text {
+    max-width: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .about-image {
+    width: 100%;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 700px) {
+  .about-image {
+    max-width: none;
+  }
+}
+
+/* 24.4b — Contador também no 150+ de Clientes (Depoimentos): o
+   "+" fica dourado, igual ao do Sobre mim (pedido de 07/12/2026).
+   Enquanto conta, o "+" fica invisível mas ocupa o lugar, então o
+   texto ao lado não pula. */
+.testimonials-stat .results-suffix {
+  color: var(--gold);
+}
+
+/* 24.5 — Rótulo "CONTATO": mesma fonte, cor e filete dos rótulos
+   das outras seções (7.3), centralizado como o título. */
+.cta-title > span:first-child {
+  color: var(--gold);
+}
+
+/* 24.6 — prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .cta-link::after,
+  .cta-link-arrow {
+    transition: none;
+  }
+
+  .cta-link:hover .cta-link-arrow,
+  .cta-link:focus-visible .cta-link-arrow {
+    translate: none;
+  }
+}
+
+/* =========================================================
+   BLOCO 25 — ENTRADA DAS SEÇÕES SEM DEMORA (06/12/2026)
+   - 25.1 A seção nunca fica escondida, só os elementos de dentro
+   - 25.2 Durações de 0,6–0,8 s e atraso máximo de 0,3 s
+   O gatilho mudou em js/script.js (entra assim que a borda passa
+   de 92% da tela) e a rolagem das âncoras ficou própria e curta.
+   Com prefers-reduced-motion o JS já marca tudo como visível e as
+   regras de movimento reduzido dos blocos anteriores tiram as
+   transições.
+========================================================= */
+
+/* 25.1 — Antes, cada seção inteira começava com opacity 0 e
+   recuada (translateY/scale/translateZ, BLOCOS 3, 8.5 e 8.9) até ter
+   15% dela na tela: a 3ª seção ("Por que ter um site") só aparecia
+   com 730 dos 900px da tela já ocupados por ela. Agora a seção fica
+   sempre visível e no lugar; a animação de entrada continua nos
+   títulos, textos e cards de dentro. O !important é necessário para
+   vencer as regras antigas de alta especificidade
+   (.reveal:not(.hero):not(.pricing)…, .footer.reveal:not(…)…). */
+body > section.reveal:not(.hero),
+.stack-intro > section.reveal:not(.hero),
+body > footer.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* 25.2 — Atrasos escalonados limitados a 0,3 s (eram até 0,56 s nos
+   cards de Serviços, 0,7 s nas etapas do Processo e 0,41 s nos
+   depoimentos) */
+.service-card:nth-child(1) { transition-delay: 0.05s; }
+.service-card:nth-child(2) { transition-delay: 0.13s; }
+.service-card:nth-child(3) { transition-delay: 0.21s; }
+.service-card:nth-child(4) { transition-delay: 0.29s; }
+
+.price-card:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+/* Etapas do Processo: o 1º filho da timeline é a linha de progresso */
+.process-step:nth-child(2) { transition-delay: 0.05s; }
+.process-step:nth-child(3) { transition-delay: 0.1s; }
+.process-step:nth-child(4) { transition-delay: 0.15s; }
+.process-step:nth-child(5) { transition-delay: 0.2s; }
+.process-step:nth-child(6) { transition-delay: 0.25s; }
+.process-step:nth-child(7) { transition-delay: 0.3s; }
+
+.testimonial-card:nth-child(1) { --card-delay: 0.05s; }
+.testimonial-card:nth-child(2) { --card-delay: 0.13s; }
+.testimonial-card:nth-child(3) { --card-delay: 0.21s; }
+.testimonial-card:nth-child(4) { --card-delay: 0.29s; }
+
+/* Durações acima de 0,8 s trazidas para 0,7–0,8 s */
+.reveal .about-image {
+  transition:
+    opacity 0.8s cubic-bezier(.16, .84, .44, 1),
+    filter 0.8s cubic-bezier(.16, .84, .44, 1),
+    transform 0.8s cubic-bezier(.16, .84, .44, 1);
+}
+
+.reveal .experience-box {
+  transition:
+    opacity 0.7s cubic-bezier(.16, .84, .44, 1) 0.25s,
+    transform 0.7s cubic-bezier(.16, .84, .44, 1) 0.25s;
+}
+
+.reveal .footer-container {
+  transition:
+    opacity 0.7s cubic-bezier(.16, .84, .44, 1) 0.1s,
+    transform 0.7s cubic-bezier(.16, .84, .44, 1) 0.1s;
+}
+
+.reveal .cta-btn {
+  transition:
+    opacity 0.7s cubic-bezier(.16, .84, .44, 1) 0.2s,
+    transform 0.7s cubic-bezier(.16, .84, .44, 1) 0.2s;
+}
+
+.reveal .about-title h2,
+.reveal .services-title h2,
+.reveal .process-title h2,
+.reveal .cases-title h2,
+.reveal .faq-title h2 {
+  transition: clip-path 0.7s cubic-bezier(.16, .84, .44, 1) 0.1s;
+}
+
+.services-title.reveal:not(.hero):not(.pricing):not(.service-card):not(.case-card):not(.price-card) {
+  transition:
+    opacity 0.7s cubic-bezier(.16, .84, .44, 1),
+    transform 0.7s cubic-bezier(.16, .84, .44, 1);
+}
+
+.section-deco,
+.closing-atmosphere {
+  transition: opacity 0.8s ease;
+}
+
+.results.is-armed .results-item::before {
+  transition: transform 0.8s cubic-bezier(.16, .84, .44, 1) calc(var(--results-delay) + 0.1s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .about-image,
+  .reveal .experience-box,
+  .reveal .footer-container,
+  .reveal .cta-btn,
+  .reveal .about-title h2,
+  .reveal .services-title h2,
+  .reveal .process-title h2,
+  .reveal .cases-title h2,
+  .reveal .faq-title h2,
+  .services-title.reveal:not(.hero):not(.pricing):not(.service-card):not(.case-card):not(.price-card),
+  .section-deco,
+  .closing-atmosphere,
+  .results.is-armed .results-item::before {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   BLOCO 26 — AJUSTES DE 07/12/2026
+   - 26.1 Menu sanduíche até 900px (painel em tela cheia)
+   - 26.2 Depoimentos: card 150+ em cima e fotos de perfil
+   - 26.3 Serviços: cards empilhando ao rolar (até 768px)
+   - 26.4 Projetos: card NunesWebStudio na largura toda, com
+          mockup notebook + celular montado em CSS
+   - 26.5 Fundos depois da remoção da seção "Como trabalho"
+          (Diferenciais)
+========================================================= */
+
+/* 26.1 — Menu sanduíche.
+   O botão só aparece até 900px; acima disso o menu continua igual.
+   O painel (#mobile-menu) fica fora do <header>: o vidro do
+   cabeçalho (backdrop-filter) e a "perspective" do body (8.0)
+   prenderiam um position: fixed. Por isso a perspective do body
+   também sai até 900px (no celular ela já saía até 700px). */
+.menu-toggle,
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body {
+    perspective: none;
+  }
+
+  .header,
+  .header.is-scrolled {
+    justify-content: space-between;
+  }
+
+  .header .nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: -2px;
+  }
+
+  .menu-toggle-lines {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 16px;
+  }
+
+  .menu-toggle-lines span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: center;
+    transition:
+      transform 0.3s cubic-bezier(.16, .84, .44, 1),
+      opacity 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  /* 3 linhas → X (as linhas ficam a 7px uma da outra) */
+  .menu-toggle[aria-expanded="true"] {
+    color: var(--gold-light);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Painel: fundo sólido (com transparência as seções em 3D
+     apareciam através dele, BLOCO 23), abaixo do cabeçalho
+     (z-index 100), então o X continua clicável. */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--header-offset) + 24px) 9% calc(40px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background:
+      var(--tech-grid),
+      radial-gradient(90% 55% at 100% 0%, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0) 60%),
+      linear-gradient(180deg, var(--ink-3) 0%, var(--ink-0) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu.is-open {
+    opacity: 1;
+  }
+
+  .mobile-menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mobile-menu-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f2f2f2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.4s cubic-bezier(.16, .84, .44, 1),
+      transform 0.4s cubic-bezier(.16, .84, .44, 1),
+      color 0.3s ease;
+  }
+
+  .mobile-menu.is-open .mobile-menu-nav a {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-menu.is-open .mobile-menu-nav a:nth-child(1) { transition-delay: 0.04s, 0.04s, 0s; }
+  .mobile-menu.is-open .mobile-menu-nav a:nth-child(2) { transition-delay: 0.08s, 0.08s, 0s; }
+  .mobile-menu.is-open .mobile-menu-nav a:nth-child(3) { transition-delay: 0.12s, 0.12s, 0s; }
+  .mobile-menu.is-open .mobile-menu-nav a:nth-child(4) { transition-delay: 0.16s, 0.16s, 0s; }
+  .mobile-menu.is-open .mobile-menu-nav a:nth-child(5) { transition-delay: 0.2s, 0.2s, 0s; }
+  .mobile-menu.is-open .mobile-menu-nav a:nth-child(6) { transition-delay: 0.24s, 0.24s, 0s; }
+
+  .mobile-menu-nav a:hover,
+  .mobile-menu-nav a:focus-visible,
+  .mobile-menu-nav a.active {
+    color: var(--gold-light);
+  }
+
+  .mobile-menu-nav a:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+  }
+
+  /* A página não rola por trás do painel aberto. O body não vira
+     contêiner de rolagem (o overflow passa para a janela), então o
+     sticky do cabeçalho/Hero continua funcionando. */
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  /* O WhatsApp flutuante some enquanto o menu está aberto */
+  body.menu-open .whatsapp-float {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* 26.2 — Depoimentos: o card "NunesWebStudio · 150+ projetos
+   entregues" fica em cima dos depoimentos, na largura do bloco, em
+   todas as telas (antes ficava à esquerda no desktop). */
+.testimonials-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+.testimonials-aside {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  padding: 1.75rem 2.25rem;
+}
+
+.testimonials-stat {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+
+.testimonials-stat strong {
+  display: inline;
+  margin: 0;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+/* Fotos de perfil no lugar das iniciais */
+img.testimonial-avatar {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 50%;
+  background: #1a1b1f;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 700px) {
+  .testimonials-aside {
+    padding: 1.5rem;
+  }
+
+  .testimonials-stat strong {
+    font-size: clamp(2rem, 10vw, 2.5rem);
+  }
+}
+
+/* 26.3 — Serviços: no celular (até 768px) cada card fica preso
+   (sticky) um pouco abaixo do anterior e o próximo sobe por cima,
+   formando uma pilha. O card de baixo diminui e escurece um pouco
+   conforme é coberto (--stack-p de 0 a 1, calculado em
+   js/script.js). Fundo do card já é sólido (20.1). Com movimento
+   reduzido, os cards ficam um embaixo do outro, normais. */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .services-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 28px;
+  }
+
+  .services .services-grid .service-card {
+    position: sticky;
+    top: calc(var(--header-offset) + 16px + var(--i, 0) * 14px);
+    background:
+      radial-gradient(120% 100% at 18% -12%, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0) 55%),
+      linear-gradient(160deg, #131313 0%, #080808 100%);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+    transform-origin: 50% 0;
+    scale: calc(1 - var(--stack-p, 0) * 0.05);
+    transition:
+      opacity 0.7s cubic-bezier(.16, .84, .44, 1),
+      transform 0.7s cubic-bezier(.16, .84, .44, 1),
+      border-color 0.3s ease;
+  }
+
+  /* Escurece por cima do conteúdo (o ::before/::after do card já
+     são usados pela linha e pelo brilho do canto). */
+  .reveal.active .services-grid .service-card {
+    filter: brightness(calc(1 - var(--stack-p, 0) * 0.35));
+  }
+}
+
+/* 26.4 — Projetos: card da NunesWebStudio com o MESMO tamanho dos
+   outros dois. No desktop (2 colunas) fica sozinho na 3ª linha,
+   centralizado; no celular é o 3º da lista. A imagem
+   (nuneswebstudio-mockup.webp) segue o estilo de
+   img/portfolio/card-site.png: MacBook e iPhone na mão. */
+@media (min-width: 701px) {
+  .portfolio-card--studio {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 28px) / 2);
+  }
+}
+
+/* 26.5 — Sem a seção "Como trabalho" (Diferenciais, que era grafite),
+   Processo (preto) passaria a encostar em Planos (preto). Planos vira
+   grafite, mantendo o halo atrás dos cards. Sequência: Projetos
+   (preto) → Depoimentos (grafite) → Processo (preto) → Planos
+   (grafite) → Dúvidas (grafite escuro descendo ao preto) → Contato
+   (preto). */
+.pricing {
+  background:
+    var(--tech-grid),
+    radial-gradient(75% 55% at 50% 45%, rgba(26, 27, 31, 0.9), rgba(26, 27, 31, 0) 70%),
+    linear-gradient(180deg, var(--ink-2) 0%, var(--ink-3) 100%);
+}
+
+/* prefers-reduced-motion do menu */
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle-lines span,
+  .mobile-menu,
+  .mobile-menu-nav a {
+    transition: none;
+  }
+
+  .mobile-menu-nav a {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   BLOCO 27 — CADA SEÇÃO NO SEU ESPAÇO (08/12/2026)
+   Auditoria em 17 tamanhos (360×740 até 3840×2160).
+========================================================= */
+
+/* 27.1 — Hero parado no lugar. O BLOCO 25.1 deixou todas as seções
+   fixas e visíveis, mas excluiu o Hero (:not(.hero)). Quando o Hero
+   saía da tela, o js/script.js tirava o .active e a regra base
+   ".reveal" (BLOCO de "ANIMAÇÃO AO ROLAR") devolvia
+   transform: translateY(40px): a caixa do Hero descia 40px para
+   dentro de "Sobre mim" e, ao voltar a rolar para cima, entrava
+   deslizando por baixo da 2ª seção. A animação de entrada continua
+   no .hero-text (".hero.reveal.active .hero-text"). */
+.stack-intro > section.hero.reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* 27.2 — Primeira tela completa: o Hero ocupa a altura da tela
+   menos o que vem antes dele (cabeçalho + selo "DESENVOLVIMENTO WEB
+   PREMIUM"), medido em --hero-top pelo js/script.js. É min-height
+   (nunca height): se o conteúdo for maior que a tela (celular
+   deitado, notebook de 720px), o Hero cresce e empurra "Sobre mim"
+   para baixo, sem vazar. Limitado a 900px para, em 1440p/4K, o
+   conteúdo não ficar perdido num vazio enorme. svh: no celular, a
+   barra de endereço que some/aparece não faz o Hero pular. */
+.stack-intro > .hero {
+  min-height: min(calc(100vh - var(--hero-top, 146px)), 900px);
+  min-height: min(calc(100svh - var(--hero-top, 146px)), 900px);
+  box-sizing: border-box;
+}
+
+/* 27.3 — Telas muito grandes: o conteúdo fica num container central
+   de no máximo 1360px (antes, em 2560px, a grade de "Sobre mim",
+   Serviços, Projetos etc. esticava até 2150px, e a foto passava de
+   1000px de largura). Só o recuo lateral muda: os fundos das seções
+   continuam de ponta a ponta. Abaixo de ~1700px, max() mantém o
+   recuo original de cada seção (8%/10%). */
+@media (min-width: 1700px) {
+  body > section:not(.hero),
+  .stack-intro > section:not(.hero) {
+    padding-left: max(8%, calc(50% - 680px));
+    padding-right: max(8%, calc(50% - 680px));
+  }
+}
+
+/* 27.4 — Faixa de clientes: agora com 8 grupos (4 por metade) para
+   não abrir buraco em 2560px/4K. A faixa ficou com o dobro do
+   comprimento, então a duração dobra para manter a mesma velocidade
+   de antes. */
+.marquee__track {
+  animation-duration: 60s;
+}
+
+/* =========================================================
+   BLOCO 28 — EMPILHAMENTO HERO → "SOBRE MIM" DE VOLTA (09/12/2026)
+   O Hero fica parado (sticky) e "Sobre mim" sobe POR CIMA dele,
+   como uma folha. Só sticky + z-index: nada de margin-top negativo
+   nem translate puxando a 2ª seção, então na posição inicial ela
+   continua inteira abaixo do Hero (o erro corrigido no BLOCO 27
+   não volta).
+   - Ancestrais do Hero: .stack-intro, body e html, sem transform e
+     sem overflow que crie rolagem própria (o "overflow-x: hidden"
+     do body é repassado à janela porque o html é visible; não usar
+     overflow em html/body, ver BLOCO 16/19.6).
+   - js/script.js mede --hero-stick (top do sticky) e --hero-cover
+     (0 → 1 enquanto "Sobre mim" cobre o Hero).
+========================================================= */
+
+/* 28.1 — Hero preso no topo, atrás de tudo. Altura mínima de uma
+   tela inteira (sem height fixa: se o conteúdo for maior, ele
+   cresce). --hero-stick é 0 quando o Hero cabe na tela; se ele for
+   mais alto que a tela (celular deitado), fica negativo e o Hero
+   rola até mostrar o fim do conteúdo antes de parar.
+   Substitui o min-height do 27.2. */
+.stack-intro > .hero {
+  position: -webkit-sticky;
+  position: sticky;
+  top: var(--hero-stick, 0px);
+  z-index: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* O Hero começa abaixo do cabeçalho e do selo (--hero-top), então a
+   parte de baixo dele fica fora da tela na posição inicial. A margem
+   sobe o conteúdo metade disso, para ele ficar no centro do que está
+   visível (sem a margem, ficaria ~70px abaixo do centro). */
+.stack-intro > .hero > .hero-text {
+  margin-bottom: var(--hero-top, 0px);
+}
+
+/* 28.2 — Escurece (opacity até .6) e diminui (scale até .96) enquanto
+   é coberto. O !important vence o 27.1 (mesmo seletor). Sem a
+   transição de 0,8 s do .reveal: o valor já vem do scroll quadro a
+   quadro, e a transição deixava o escurecimento atrasado. */
+.stack-intro > section.hero.reveal {
+  opacity: calc(1 - var(--hero-cover, 0) * 0.4) !important;
+  scale: calc(1 - var(--hero-cover, 0) * 0.04);
+  transition: none;
+}
+
+/* 28.3 — "Sobre mim": a folha que sobe. Fundo sólido (a última camada
+   do fundo do BLOCO 20 já é opaca; a cor de fundo é a garantia),
+   cantos arredondados em cima, sombra para cima e o fio dourado do
+   19.2 mantido. Seletor mais específico que o do 19.2. */
+.stack-intro > section.about.reveal:not(.hero):not(.pricing):not(.service-card):not(.case-card):not(.price-card) {
+  position: relative;
+  z-index: 1;
+  background-color: var(--ink-3);
+  border-radius: 28px 28px 0 0;
+  box-shadow:
+    0 -20px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(212, 175, 55, 0.28);
+}
+
+/* 28.4 — Seções seguintes no fluxo normal, acima do Hero (z-index 1;
+   o cabeçalho, 100, e a linha dourada fixa, 5, continuam por cima) */
+body > section,
+body > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* 28.5 — Movimento reduzido: só o sticky simples, sem escala nem
+   escurecimento (o JS também não calcula --hero-cover). */
+@media (prefers-reduced-motion: reduce) {
+  .stack-intro > section.hero.reveal {
+    opacity: 1 !important;
+    scale: none;
+  }
+}
+
+/* =========================================================
+   BLOCO 29 — SEM FAIXA ESCURA ACIMA DO HERO (09/12/2026)
+   A "barra preta" no topo (atrás do cabeçalho e do selo
+   "DESENVOLVIMENTO WEB PREMIUM") era o corte do brilho dourado
+   .atmo-aurora-1: ele fica de propósito 200px acima do Hero
+   (top: -200px, 2.x) para vazar para cima, mas o
+   "overflow: hidden" do .hero (BLOCO 12) e do .hero-atmosphere
+   (2.x) cortava o brilho na borda de cima do Hero. Acima dessa
+   linha ficava só o fundo liso do body, mais escuro, com uma
+   aresta reta. Era a "emenda" da pendência 3 do CONTEXTO-PROJETO.md.
+   Corrigido na origem (regras do .hero-atmosphere e do .hero do
+   BLOCO 12): o corte agora é só na horizontal (clip em x, para não
+   criar rolagem lateral) e o brilho continua para cima, sem emenda.
+========================================================= */
+
+/* O selo fica acima do brilho (sem isso, o Hero, que vem depois no
+   HTML, pintaria o brilho por cima do selo). */
+.premium-box {
+  z-index: 1;
+}
+
+/* ==========================================================
+   BLOCO 30 — WHATSAPP FLUTUANTE COM FOTO (10/12/2026)
+   Em vez do ícone, o botão dourado mostra o rosto do Saulo
+   (img/avatar-saulo.jpg, recorte de foto-saulo.jpg) com anel
+   dourado e um selo verde do WhatsApp no canto, como no
+   figueiredoneto.com. Continua só no celular (22.7).
+   ========================================================== */
+@media (max-width: 700px) {
+  .whatsapp-float {
+    width: 58px;
+    height: 58px;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.25);
+  }
+
+  .whatsapp-float-avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0b0b0b;
+  }
+
+  .whatsapp-float-badge {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    border: 2px solid #0b0b0b;
+  }
+
+  .whatsapp-float .whatsapp-float-badge svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* ==========================================================
+   BLOCO 31 — RODAPÉ NO ESTILO FIGUEIREDONETO + BOLINHA VERDE
+   (11/12/2026)
+   31.1 Botão flutuante: o selo do WhatsApp (BLOCO 30) virou uma
+        bolinha verde de "online", como no site de referência. O
+        rosto e o anel dourado continuam.
+   31.2 Rodapé: navegação grande à esquerda; à direita "Vamos
+        conversar" + e-mail e as colunas Social / Contato / Links
+        (Política de privacidade abre o PDF). Faixa com a marca
+        rolando e linha de copyright em duas pontas.
+   A classe .footer-container continua no wrapper para manter o
+   reveal do rodapé (19.7); aqui só desfazemos o grid antigo.
+   ========================================================== */
+
+/* 31.1 */
+@media (max-width: 700px) {
+  .whatsapp-float-status {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #22c55e;
+    border: 2px solid #0b0b0b;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
+  }
+}
+
+/* 31.2 */
+.footer .footer-container.foot-wrap {
+  display: block;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 0;
+  text-align: left;
+}
+
+.foot-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  padding-bottom: 64px;
+}
+
+.foot-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.foot-nav-link {
+  position: relative;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #f4f1e8;
+  text-decoration: none;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.foot-nav:hover .foot-nav-link { opacity: 0.3; }
+.foot-nav:hover .foot-nav-link:hover { opacity: 1; color: var(--gold-light); }
+
+.foot-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+  transition: width 0.3s ease;
+}
+
+.foot-nav-link:hover::after,
+.foot-nav-link:focus-visible::after { width: 100%; }
+
+.foot-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.foot-label {
+  display: block;
+  margin: 0 0 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.foot-email {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 500;
+  color: #f4f1e8;
+  text-decoration: none;
+  word-break: break-word;
+  transition: color 0.3s ease;
+}
+
+.foot-email:hover { color: var(--gold-light); }
+
+.foot-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.foot-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.foot-link {
+  display: inline-block;
+  padding: 5px 0;
+  font-size: 0.9rem;
+  color: #9a978f;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.foot-link:hover { color: #f4f1e8; }
+
+/* Faixa com a marca rolando */
+.foot-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 0;
+  border-top: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.foot-marquee::before,
+.foot-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 120px;
+  pointer-events: none;
+}
+
+.foot-marquee::before { left: 0; background: linear-gradient(90deg, var(--ink-black, #050505), transparent); }
+.foot-marquee::after { right: 0; background: linear-gradient(270deg, var(--ink-black, #050505), transparent); }
+
+.foot-marquee-track {
+  display: flex;
+  gap: 80px;
+  width: max-content;
+  animation: foot-marquee 30s linear infinite;
+}
+
+.foot-marquee-track span {
+  flex-shrink: 0;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.10), rgba(233, 207, 122, 0.32), rgba(212, 175, 55, 0.10));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes foot-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.footer .footer-bottom.foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.footer .foot-bottom p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #77746c;
+}
+
+@media (max-width: 900px) {
+  .foot-top {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  .foot-columns {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 28px;
+  }
+
+  .footer .footer-bottom.foot-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foot-marquee-track { animation: none; }
+}
+
+/* 31.3 (11/12/2026) — Etiqueta "WhatsApp" ao lado do botão
+   flutuante, como no figueiredoneto.com: pílula escura à esquerda
+   da foto, centralizada na altura. */
+@media (max-width: 700px) {
+  .whatsapp-float-label {
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 7px 14px;
+    border-radius: 100px;
+    background: #0b0b0b;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #f4f1e8;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
   }
 }
