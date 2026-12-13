@@ -6,8 +6,11 @@
   <title>NunesWebStudio | Landing Pages, Sites e Sistemas Web sob Medida</title>
   <meta name="description" content="NunesWebStudio desenvolve landing pages, sites corporativos, lojas virtuais e sistemas web personalizados, com design premium em preto e dourado, foco em clareza, performance e credibilidade digital.">
 
+  <link rel="canonical" href="https://nuneswebstudio.com.br/">
+
   <meta property="og:title" content="NunesWebStudio | Desenvolvimento Web Premium">
   <meta property="og:description" content="Landing pages, sites corporativos, lojas virtuais e sistemas web personalizados, com design premium e foco em conversão.">
+  <meta property="og:url" content="https://nuneswebstudio.com.br/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="foto-saulo.jpg">
@@ -30,6 +33,7 @@
   </script>
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="paginas.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -44,10 +48,16 @@
 
     <nav class="nav" id="site-nav" aria-label="Navegação principal">
       <a href="#inicio">INÍCIO</a>
-      <a href="#sobre">SOBRE</a>
-      <a href="#servicos">SERVIÇOS</a>
-      <a href="#projetos">PROJETOS</a>
-      <a href="#planos">PLANOS</a>
+      <div class="nav-item">
+        <a href="#servicos">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-sub">
+          <a href="criacao-de-sites.html">Criação de Sites</a>
+          <a href="landing-pages.html">Landing Pages</a>
+          <a href="lojas-virtuais.html">Lojas Virtuais</a>
+        </div>
+      </div>
+      <a href="portfolio.html">PORTFÓLIO</a>
+      <a href="como-funciona.html">COMO FUNCIONA</a>
       <a href="#contato">CONTATO</a>
     </nav>
 
@@ -69,10 +79,14 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="mobile-menu-nav" aria-label="Menu">
       <a href="#inicio">Início</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#planos">Planos</a>
+      <a href="#servicos" class="mobile-menu-parent">Serviços</a>
+      <div class="mobile-menu-sub">
+        <a href="criacao-de-sites.html">Criação de Sites</a>
+        <a href="landing-pages.html">Landing Pages</a>
+        <a href="lojas-virtuais.html">Lojas Virtuais</a>
+      </div>
+      <a href="portfolio.html">Portfólio</a>
+      <a href="como-funciona.html">Como Funciona</a>
       <a href="#contato">Contato</a>
     </nav>
   </div>
@@ -1080,10 +1094,9 @@
       <div class="foot-top">
         <nav class="foot-nav" aria-label="Rodapé">
           <a href="#inicio" class="foot-nav-link">Início</a>
-          <a href="#sobre" class="foot-nav-link">Sobre</a>
           <a href="#servicos" class="foot-nav-link">Serviços</a>
-          <a href="#projetos" class="foot-nav-link">Projetos</a>
-          <a href="#planos" class="foot-nav-link">Planos</a>
+          <a href="portfolio.html" class="foot-nav-link">Portfólio</a>
+          <a href="como-funciona.html" class="foot-nav-link">Como Funciona</a>
           <a href="#contato" class="foot-nav-link">Contato</a>
         </nav>
 
@@ -1095,8 +1108,22 @@
 
           <div class="foot-columns">
             <div class="foot-col">
-              <p class="foot-label">Social</p>
-              <a href="https://www.instagram.com/nuneswebstudio/?hl=pt-br" target="_blank" rel="noopener" class="foot-link">Instagram</a>
+              <p class="foot-label">Serviços</p>
+              <a href="criacao-de-sites.html" class="foot-link">Criação de Sites</a>
+              <a href="landing-pages.html" class="foot-link">Landing Pages</a>
+              <a href="lojas-virtuais.html" class="foot-link">Lojas Virtuais</a>
+            </div>
+            <div class="foot-col">
+              <p class="foot-label">Segmentos</p>
+              <a href="sites-para-medicos.html" class="foot-link">Médicos e Clínicas</a>
+              <a href="sites-para-advogados.html" class="foot-link">Advogados</a>
+              <a href="sites-para-imobiliarias.html" class="foot-link">Imobiliárias</a>
+            </div>
+            <div class="foot-col">
+              <p class="foot-label">Links</p>
+              <a href="portfolio.html" class="foot-link">Portfólio</a>
+              <a href="como-funciona.html" class="foot-link">Como funciona</a>
+              <a href="politica-de-privacidade.pdf" target="_blank" rel="noopener" class="foot-link">Política de privacidade</a>
             </div>
             <div class="foot-col">
               <p class="foot-label">Contato</p>
@@ -1104,8 +1131,8 @@
               <a href="https://wa.me/5579998365235" target="_blank" rel="noopener" class="foot-link">WhatsApp</a>
             </div>
             <div class="foot-col">
-              <p class="foot-label">Links</p>
-              <a href="politica-de-privacidade.pdf" target="_blank" rel="noopener" class="foot-link">Política de privacidade</a>
+              <p class="foot-label">Social</p>
+              <a href="https://www.instagram.com/nuneswebstudio/?hl=pt-br" target="_blank" rel="noopener" class="foot-link">Instagram</a>
             </div>
           </div>
         </div>

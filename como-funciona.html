@@ -9,6 +9,8 @@
     <title>Como Funciona | NunesWebStudio</title>
     <meta name="description" content="Entenda o processo de desenvolvimento da NunesWebStudio: entendimento, estrutura e design, desenvolvimento e publicação do seu projeto.">
 
+    <link rel="canonical" href="https://nuneswebstudio.com.br/como-funciona.html">
+
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
@@ -17,7 +19,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
     <link rel="stylesheet" href="como-funciona.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="paginas.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Ícones -->
     <link rel="stylesheet"
@@ -31,11 +34,20 @@
 
 <header class="header">
 
-  <!-- Mesma ordem e mesmas âncoras do menu da página principal -->
-  <nav class="nav" aria-label="Navegação principal">
-    <a href="index.html#inicio">INÍCIO</a>
-    <a href="index.html#servicos">SERVIÇOS</a>
-    <a href="index.html#planos">PLANOS</a>
+  <!-- Mesmo menu de todas as páginas (13/12/2026) -->
+  <nav class="nav" id="site-nav" aria-label="Navegação principal">
+    <a href="/">INÍCIO</a>
+    <div class="nav-item">
+      <a href="/#servicos">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="nav-sub">
+        <a href="criacao-de-sites.html">Criação de Sites</a>
+        <a href="landing-pages.html">Landing Pages</a>
+        <a href="lojas-virtuais.html">Lojas Virtuais</a>
+      </div>
+    </div>
+    <a href="portfolio.html">PORTFÓLIO</a>
+    <a href="como-funciona.html" class="active" aria-current="page">COMO FUNCIONA</a>
+    <a href="/#contato">CONTATO</a>
   </nav>
 
   <div class="lang-switch" role="group" aria-label="Idioma / Language">
@@ -44,7 +56,30 @@
     <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
   </div>
 
+  <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+    <span class="menu-toggle-lines" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
 </header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <nav class="mobile-menu-nav" aria-label="Menu">
+    <a href="/">Início</a>
+    <a href="/#servicos" class="mobile-menu-parent">Serviços</a>
+    <div class="mobile-menu-sub">
+      <a href="criacao-de-sites.html">Criação de Sites</a>
+      <a href="landing-pages.html">Landing Pages</a>
+      <a href="lojas-virtuais.html">Lojas Virtuais</a>
+    </div>
+    <a href="portfolio.html">Portfólio</a>
+    <a href="como-funciona.html" class="active" aria-current="page">Como Funciona</a>
+    <a href="/#contato">Contato</a>
+  </nav>
+</div>
 
 <!-- ================= PROCESSO ================= -->
 <!-- Estrutura compacta: identificação → título → texto → etapas -->
@@ -313,7 +348,79 @@ Solicitar orçamento
 
 </section>
 
+<!-- ================= RODAPÉ ================= -->
+<!-- Mesmo rodapé das outras páginas. Os estilos ficam no bloco final
+     de como-funciona.css (esta página não usa o style.css). -->
+
+<footer class="footer">
+
+  <div class="footer-container foot-wrap">
+
+    <div class="foot-top">
+      <nav class="foot-nav" aria-label="Rodapé">
+        <a href="/" class="foot-nav-link">Início</a>
+        <a href="/#servicos" class="foot-nav-link">Serviços</a>
+        <a href="portfolio.html" class="foot-nav-link">Portfólio</a>
+        <a href="como-funciona.html" class="foot-nav-link">Como Funciona</a>
+        <a href="/#contato" class="foot-nav-link">Contato</a>
+      </nav>
+
+      <div class="foot-info">
+        <div class="foot-chat">
+          <span class="foot-label">Vamos conversar</span>
+          <a href="mailto:contatonuneswebstudio@gmail.com" class="foot-email">contatonuneswebstudio@gmail.com</a>
+        </div>
+
+        <div class="foot-columns">
+          <div class="foot-col">
+            <p class="foot-label">Serviços</p>
+            <a href="criacao-de-sites.html" class="foot-link">Criação de Sites</a>
+            <a href="landing-pages.html" class="foot-link">Landing Pages</a>
+            <a href="lojas-virtuais.html" class="foot-link">Lojas Virtuais</a>
+          </div>
+          <div class="foot-col">
+            <p class="foot-label">Segmentos</p>
+            <a href="sites-para-medicos.html" class="foot-link">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html" class="foot-link">Advogados</a>
+            <a href="sites-para-imobiliarias.html" class="foot-link">Imobiliárias</a>
+          </div>
+          <div class="foot-col">
+            <p class="foot-label">Links</p>
+            <a href="portfolio.html" class="foot-link">Portfólio</a>
+            <a href="como-funciona.html" class="foot-link">Como funciona</a>
+            <a href="politica-de-privacidade.pdf" target="_blank" rel="noopener" class="foot-link">Política de privacidade</a>
+          </div>
+          <div class="foot-col">
+            <p class="foot-label">Contato</p>
+            <a href="mailto:contatonuneswebstudio@gmail.com" class="foot-link">E-mail</a>
+            <a href="https://wa.me/5579998365235" target="_blank" rel="noopener" class="foot-link">WhatsApp</a>
+          </div>
+          <div class="foot-col">
+            <p class="foot-label">Social</p>
+            <a href="https://www.instagram.com/nuneswebstudio/?hl=pt-br" target="_blank" rel="noopener" class="foot-link">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-marquee" aria-hidden="true">
+      <div class="foot-marquee-track">
+        <span>NunesWebStudio</span><span>NunesWebStudio</span><span>NunesWebStudio</span><span>NunesWebStudio</span>
+        <span>NunesWebStudio</span><span>NunesWebStudio</span><span>NunesWebStudio</span><span>NunesWebStudio</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom foot-bottom">
+    <p>© 2026 NunesWebStudio. Todos os direitos reservados.</p>
+    <p>Design por Saulo Nunes.</p>
+  </div>
+</footer>
+
 <script src="js/i18n.js"></script>
+<!-- Menu sanduíche, submenu e cabeçalho ao rolar (mesmo script do index) -->
+<script src="js/script.js"></script>
 
 <!-- Cards que aparecem/desaparecem conforme a rolagem (nos dois sentidos) -->
 <script>

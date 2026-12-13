@@ -1,0 +1,494 @@
+/* =========================================================
+   PAGINAS.CSS — páginas de serviço, nicho e portfólio
+   (13/12/2026)
+
+   Carregado DEPOIS do style.css em todas as páginas que usam o
+   style.css (index.html e as páginas novas) e também em
+   como-funciona.html (só o menu com submenu e o rodapé, ver o
+   bloco final de como-funciona.css).
+
+   O visual vem do style.css: cabeçalho, menu sanduíche, rodapé,
+   botões, .cases-title, .why-card, .audience-card, .faq-*,
+   .portfolio-card, .section-cta e .cta. Aqui ficam só os estilos
+   que não existiam:
+   P.1 Menu: item "Serviços" com submenu
+   P.2 Menu sanduíche: subitens de "Serviços"
+   P.3 Rodapé: colunas de páginas
+   P.4 Abertura das páginas (.page-hero) + trilha (breadcrumb)
+   P.5 Seções das páginas (fundos, "O que está incluído",
+       "Veja também", link para o processo)
+   P.6 Celular
+========================================================= */
+
+/* P.1 — Submenu de "Serviços" (desktop, acima de 900px).
+   Abre com o mouse (hover) e com o teclado (focus-within), sem JS.
+   A faixa transparente (::before) liga o link ao painel, para o
+   submenu não fechar no caminho do mouse. */
+.nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-caret {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 7px;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+.nav-item:hover .nav-caret,
+.nav-item:focus-within .nav-caret {
+  transform: rotate(180deg);
+}
+
+.nav-sub {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 230px;
+  padding: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 14px;
+  background: rgba(10, 11, 12, 0.97);
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.nav-sub::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+
+.nav-item:hover .nav-sub,
+.nav-item:focus-within .nav-sub {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+}
+
+.nav .nav-sub a {
+  display: block;
+  min-height: 0;
+  padding: 11px 14px;
+  border-radius: 9px;
+  color: #cfcfcf;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.nav .nav-sub a::after {
+  display: none;
+}
+
+.nav .nav-sub a:hover,
+.nav .nav-sub a:focus-visible {
+  background: rgba(212, 175, 55, 0.08);
+  color: #fff;
+  transform: none;
+}
+
+.nav .nav-sub a.active {
+  color: var(--gold-light);
+}
+
+/* De 901 a 1024px o style.css transforma o menu numa faixa que rola
+   de lado (overflow), o que cortaria o submenu. Com 5 itens o menu
+   cabe inteiro nessa largura, então a faixa volta a ser uma linha
+   comum. */
+@media (min-width: 901px) and (max-width: 1024px) {
+  .header .nav {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    justify-content: center;
+  }
+
+  .nav .nav-sub a {
+    min-height: 0;
+    font-size: 13px;
+  }
+}
+
+/* P.2 — Menu sanduíche: subitens de "Serviços", menores e recuados */
+@media (max-width: 900px) {
+  .mobile-menu-sub {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0 8px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mobile-menu-nav .mobile-menu-sub a {
+    min-height: 44px;
+    padding: 4px 0;
+    border-bottom: 0;
+    color: #bdbdbd;
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .mobile-menu-nav .mobile-menu-sub a:hover,
+  .mobile-menu-nav .mobile-menu-sub a:focus-visible,
+  .mobile-menu-nav .mobile-menu-sub a.active {
+    color: var(--gold-light);
+  }
+
+  .mobile-menu-nav .mobile-menu-sub a::before {
+    content: "";
+    width: 10px;
+    height: 1px;
+    margin-right: 12px;
+    background: var(--gold);
+  }
+
+  /* O <a> de "Serviços" logo acima perde a linha de baixo: a linha
+     fica depois dos subitens. */
+  .mobile-menu-nav .mobile-menu-parent {
+    border-bottom: 0;
+  }
+}
+
+/* P.3 — Rodapé: mais colunas (Serviços, Segmentos, Páginas, Contato,
+   Social). 3 colunas no desktop, 2 no celular (style.css 31.2). */
+.foot-columns {
+  row-gap: 32px;
+}
+
+/* P.4 — Abertura das páginas internas */
+.page-hero {
+  position: relative;
+  padding: 110px 8% 120px;
+  text-align: center;
+  background:
+    var(--tech-grid),
+    radial-gradient(70% 60% at 50% 0%, rgba(212, 175, 55, 0.10), rgba(212, 175, 55, 0) 65%),
+    linear-gradient(180deg, var(--ink-3) 0%, var(--ink-0) 100%);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 10px;
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #6f6f6f;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: rgba(212, 175, 55, 0.5);
+}
+
+.breadcrumb a {
+  color: #9a9a9a;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.breadcrumb a:hover {
+  color: var(--gold-light);
+}
+
+.breadcrumb [aria-current] {
+  color: #d0d0d0;
+}
+
+.page-eyebrow {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.page-hero h1 {
+  max-width: 1000px;
+  margin: 18px auto 0;
+  color: #fff;
+  font-size: clamp(2.5rem, 6.2vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.page-hero h1 span {
+  color: var(--gold);
+}
+
+.page-hero .title-line {
+  margin: 30px auto 0;
+}
+
+.page-lead {
+  max-width: 720px;
+  margin: 28px auto 0;
+  color: #a8a8a8;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.page-hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 44px;
+}
+
+/* P.5 — Seções: alternam preto e grafite, como no index */
+.page-section {
+  position: relative;
+  padding: 120px 8%;
+  text-align: center;
+}
+
+.page-section--dark {
+  background:
+    var(--tech-grid),
+    radial-gradient(70% 50% at 85% 0%, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0) 62%),
+    var(--ink-0);
+}
+
+.page-section--graphite {
+  background:
+    var(--tech-grid),
+    radial-gradient(80% 55% at 15% 0%, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0) 60%),
+    linear-gradient(180deg, var(--ink-2) 0%, var(--ink-3) 100%);
+}
+
+/* Grade de 3 cards (Para quem é) */
+.page-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1180px;
+  margin: 64px auto 0;
+}
+
+/* O que está incluído: lista com marcador dourado, 2 colunas */
+.include-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 40px;
+  max-width: 1080px;
+  margin: 64px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.include-item {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 4px 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.include-check {
+  grid-row: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 50%;
+  color: var(--gold-light);
+}
+
+.include-check svg {
+  width: 14px;
+  height: 14px;
+}
+
+.include-item h3 {
+  margin: 4px 0 0;
+  color: #fff;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.include-item p {
+  margin: 0;
+  color: #8f8f8f;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+/* Como funciona (resumo): 4 cards .why-card + link para a página */
+.page-steps {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.page-more {
+  margin-top: 48px;
+}
+
+/* Perguntas frequentes: respostas mais longas que as do index
+   (no celular passavam do limite de 200px do style.css) */
+.page-faq .faq-item.active .faq-answer {
+  max-height: 640px;
+}
+
+.page-faq .faq-container {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* Veja também: cards que são links */
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1180px;
+  margin: 64px auto 0;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0) 55%),
+    linear-gradient(160deg, #121316 0%, #08090a 100%);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.related-card:hover,
+.related-card:focus-visible {
+  border-color: rgba(212, 175, 55, 0.4);
+  transform: translateY(-2px);
+}
+
+.related-card:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.related-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+}
+
+.related-card h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.related-card p {
+  margin: 0;
+  color: #8f8f8f;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.related-go {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--gold-light);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Portfólio: texto de apoio abaixo dos cards */
+.page-note {
+  max-width: 640px;
+  margin: 40px auto 0;
+  color: #8f8f8f;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* CTA final das páginas: o botão é um .btn (style.css) */
+.page-cta .cta-btn {
+  display: inline-flex;
+}
+
+/* P.6 — Tablet e celular */
+@media (max-width: 1100px) {
+  .page-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .page-cards,
+  .related-grid {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+
+  .include-grid {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 700px) {
+  .page-hero {
+    padding: 64px 6% 80px;
+  }
+
+  .breadcrumb ol {
+    margin-bottom: 28px;
+    font-size: 11px;
+  }
+
+  .page-lead {
+    font-size: 16px;
+  }
+
+  .page-section {
+    padding: 80px 6%;
+  }
+
+  .page-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .page-cards,
+  .related-grid,
+  .include-grid {
+    margin-top: 44px;
+  }
+
+  .include-item {
+    padding: 20px 0;
+  }
+}

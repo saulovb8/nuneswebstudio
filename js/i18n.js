@@ -316,7 +316,21 @@
     "Vamos conversar": "Let's talk",
     "E-mail": "Email",
     "Política de privacidade": "Privacy policy",
-    "Design e desenvolvimento por NunesWebStudio": "Design and development by NunesWebStudio"
+    "Design e desenvolvimento por NunesWebStudio": "Design and development by NunesWebStudio",
+
+    /* 13/12/2026 — menu e rodapé com as páginas de serviços e
+       segmentos. O conteúdo dessas páginas ainda está só em PT. */
+    "PORTFÓLIO": "PORTFOLIO",
+    "COMO FUNCIONA": "HOW IT WORKS",
+    "Portfólio": "Portfolio",
+    "Como Funciona": "How It Works",
+    "Como funciona": "How it works",
+    "Criação de Sites": "Website Design",
+    "Lojas Virtuais": "Online Stores",
+    "Segmentos": "Industries",
+    "Médicos e Clínicas": "Doctors and Clinics",
+    "Advogados": "Lawyers",
+    "Imobiliárias": "Real Estate"
   };
 
   /* Dicionário inverso (EN → PT), montado a partir do de cima. */
