@@ -307,15 +307,25 @@
     "Por segmento": "By industry",
     "Ver todos os segmentos": "See all industries",
     "Todos os segmentos": "All industries",
-    "Site institucional completo": "Complete company website",
-    "Página para anúncios e captação": "Page for ads and lead capture",
-    "Venda online com pagamento": "Online sales with checkout",
-    "Criação de Sites": "Website Design",
     "Lojas Virtuais": "Online Stores",
     "Segmentos": "Industries",
     "Médicos e Clínicas": "Doctors and Clinics",
     "Advogados": "Lawyers",
-    "Imobiliárias": "Real Estate"
+    "Imobiliárias": "Real Estate",
+
+    /* 13/12/2026 — submenu de Serviços com 4 cards (imagem, título e
+       legenda) e o nome novo dos serviços no menu e no rodapé. */
+    "Sites Institucionais": "Company Websites",
+    "Sistemas Web": "Web Systems",
+    "Para empresas que precisam passar confiança": "For companies that need to convey trust",
+    "Uma página, um objetivo": "One page, one goal",
+    "Painéis e sistemas sob medida": "Custom dashboards and systems",
+    "Do produto bem apresentado ao pagamento": "From a well-presented product to checkout",
+    "Ver todos": "See all",
+    "Site da Odonto Prime aberto em um notebook e em um celular": "Odonto Prime website on a laptop and a phone",
+    "Exemplo de landing page de um escritório de advocacia, em um notebook e em um celular": "Sample landing page for a law firm, on a laptop and a phone",
+    "Exemplo de painel administrativo com receita, pedidos e clientes, em um notebook": "Sample admin dashboard with revenue, orders and customers, on a laptop",
+    "Exemplo de loja virtual em dois celulares: vitrine e página do produto": "Sample online store on two phones: storefront and product page"
   };
 
   /* Dicionário inverso (EN → PT), montado a partir do de cima. */

@@ -8059,3 +8059,88 @@ body > footer {
     pointer-events: none;
   }
 }
+
+/* =========================================================
+   BLOCO 32 — BOTÕES SEM TREMER NO HOVER (13/12/2026)
+   Causa: no hover o botão saía do lugar, e o mouse perdia o hover.
+   - .btn / .btn-secondary: "transform: translateY(-8px)" (bloco dos
+     BOTÕES) + animação infinita "float" (-6px a -11px) + translateZ
+     de 18px com a perspective do body (BLOCO 8.8, que deixa o botão
+     maior e deslocado). Com o mouse perto da borda de baixo, o botão
+     subia, o mouse ficava fora dele, o hover acabava, ele descia, o
+     hover voltava... e o botão ficava nesse vai e vem.
+   - .hero-actions .btn-secondary (18.3) e .price-btn: subiam 2–3 px
+     (mesmo problema, mais fraco, na beirada de baixo).
+   - .nav a: subia 1 px no hover.
+   - "transition: .35s" (= all) nas regras antigas: animava tudo, e o
+     BLOCO 8.8 ainda trocava por "translate" só, então a cor e o fundo
+     mudavam de uma vez.
+   Correção: o botão fica parado e com o mesmo tamanho. O hover continua
+   com o fundo dourado, a sombra/brilho, a faixa de luz que atravessa
+   (::before/::after, por dentro, com overflow: hidden) e a seta, que é
+   um elemento de dentro e pode andar.
+========================================================= */
+.btn,
+.btn-secondary {
+  translate: none;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.btn:hover,
+.btn:focus-visible,
+.btn:active,
+.btn-secondary:hover,
+.btn-secondary:focus-visible,
+.btn-secondary:active,
+.hero-actions .btn-secondary:hover,
+.hero-actions .btn-secondary:focus-visible,
+.price-btn:hover,
+.price-btn:focus-visible,
+.nav a:hover,
+.nav a:active {
+  transform: none;
+  translate: none;
+  animation: none;
+}
+
+/* .hero-actions .btn-secondary (18.3) tinha a lista própria, com
+   transform; fica só com o que não mexe no tamanho nem no lugar. */
+.hero-actions .btn-secondary {
+  transition: color 0.3s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+/* A seta do botão secundário continua andando, por dentro do botão. */
+.btn-secondary .btn-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.btn-secondary:hover .btn-arrow,
+.btn-secondary:focus-visible .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Botão do contato final: a entrada ao rolar (14.3/23) anima
+   transform e opacity; depois de visível, o hover só troca
+   cor, fundo e sombra. */
+.reveal.active .cta-btn {
+  transition:
+    opacity 0.7s cubic-bezier(.16, .84, .44, 1) 0.2s,
+    transform 0.7s cubic-bezier(.16, .84, .44, 1) 0.2s,
+    background-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-secondary .btn-arrow,
+  .btn-secondary:hover .btn-arrow,
+  .btn-secondary:focus-visible .btn-arrow {
+    transition: none;
+    transform: none;
+  }
+}

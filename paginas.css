@@ -6,7 +6,7 @@
    páginas novas. O visual básico vem do style.css (cabeçalho,
    menu sanduíche, rodapé, botões, FAQ, .cta, .cta-link,
    .portfolio-tags). Aqui ficam só os estilos que não existiam:
-   P.1 Menu: "Serviços" com submenu em duas colunas
+   P.1 Menu: "Serviços" com painel de 4 cards + segmentos
    P.2 Menu sanduíche: "Serviços" em acordeão
    P.3 Rodapé: colunas de páginas
    P.4 Abertura das páginas (.page-hero) + trilha (breadcrumb)
@@ -19,12 +19,20 @@
    P.8 Tablet e celular
 ========================================================= */
 
-/* P.1 — Submenu de "Serviços" (desktop, acima de 900px).
-   Abre com o mouse (hover) e com o teclado (focus-within), sem JS.
-   A faixa transparente (::before) liga o link ao painel, para o
-   submenu não fechar no caminho do mouse. */
+/* P.1 — Submenu de "Serviços" (desktop, acima de 900px), no modelo
+   do figueiredoneto.com: painel claro embaixo do menu, com 4 cards de
+   serviço (imagem 4:3, título e legenda) e, embaixo, uma linha com os
+   segmentos e "Ver todos".
+   - Abre com o mouse (hover) e com o teclado (focus-within), sem JS.
+   - O painel se posiciona pelo .header (sticky), não pelo item: assim
+     fica centralizado na tela e nunca sai pela lateral.
+   - A faixa transparente (::before) cobre o espaço entre o menu e o
+     painel, para ele não fechar no caminho do mouse. Ao sair, o painel
+     ainda fica "pegável" por 0,2s (visibility com atraso).
+   - No hover nada muda de tamanho nem de lugar: só a imagem cresce
+     por dentro do card (overflow: hidden) e o título fica dourado. */
 .nav-item {
-  position: relative;
+  position: static;
   display: inline-flex;
   align-items: center;
 }
@@ -45,23 +53,22 @@
 
 .nav-sub {
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% + 8px);
   left: 50%;
   z-index: 5;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 8px;
-  width: 520px;
-  padding: 18px;
-  border: 1px solid rgba(212, 175, 55, 0.18);
+  width: min(940px, calc(100vw - 48px));
+  padding: 24px 24px 20px;
   border-radius: 16px;
-  background: rgba(10, 11, 12, 0.98);
-  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.75);
+  background: #f7f5f0;
+  box-shadow:
+    0 30px 60px -18px rgba(0, 0, 0, 0.55),
+    0 2px 10px rgba(0, 0, 0, 0.18);
+  color: #1b1b1b;
   text-align: left;
   opacity: 0;
   visibility: hidden;
-  transform: translate(-50%, 8px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
 }
 
 .nav-sub::before {
@@ -69,8 +76,8 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: -16px;
-  height: 16px;
+  top: -30px;
+  height: 30px;
 }
 
 .nav-item:hover .nav-sub,
@@ -78,83 +85,140 @@
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
 }
 
-.nav-mega-col {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.nav-mega-col--seg {
-  padding-left: 18px;
-  border-left: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.nav-mega-label {
-  margin: 0 0 8px;
-  padding: 0 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
+/* Os links do painel não herdam o visual dos links do menu
+   (.nav a: cinza, maiúsculas espaçadas, sublinhado dourado). */
 .nav .nav-sub a {
   display: block;
-  min-height: 0;
-  padding: 9px 12px;
-  border-radius: 9px;
-  color: #d6d6d6;
+  padding: 0;
+  color: inherit;
   font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.2px;
+  letter-spacing: 0;
   line-height: 1.35;
   text-transform: none;
-  white-space: nowrap;
+  text-decoration: none;
+  white-space: normal; /* o style.css (18.1) põe nowrap em .nav a */
+  transform: none;
+  transition: color 0.25s ease;
 }
 
 .nav .nav-sub a::after {
   display: none;
 }
 
-/* O style.css pinta todo "header span" de dourado; aqui o nome do
-   serviço segue a cor do link, igual aos segmentos. */
-.nav-mega-name {
-  display: block;
-  color: inherit;
+.nav .nav-sub a:focus-visible {
+  outline: 2px solid #9a7b1f;
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
-.nav-mega-desc {
+/* Linha de cima: 4 cards */
+.nav-mega-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* O style.css pinta todo "header span" de dourado: aqui cada span
+   do card tem a sua própria cor. */
+.nav-sub .nav-card-media {
   display: block;
-  margin-top: 2px;
-  color: #7f7f7f;
-  font-size: 12px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0d0d0e;
+}
+
+.nav-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(.16, .84, .44, 1);
+}
+
+.nav-sub .nav-card-title {
+  display: block;
+  margin-top: 12px;
+  color: #1b1b1b;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.nav-sub .nav-card-desc {
+  display: block;
+  margin-top: 3px;
+  color: #77736b;
+  font-size: 12.5px;
   font-weight: 400;
+  line-height: 1.4;
 }
 
-.nav .nav-sub a.nav-mega-all {
-  margin-top: auto;
-  color: var(--gold-light);
-  font-size: 13px;
+.nav-card:hover .nav-card-media img,
+.nav-card:focus-visible .nav-card-media img {
+  transform: scale(1.05);
+}
+
+.nav-card:hover .nav-card-title,
+.nav-card:focus-visible .nav-card-title,
+.nav-card.active .nav-card-title {
+  color: #9a7b1f;
+}
+
+/* Linha de baixo: segmentos */
+.nav-mega-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+}
+
+.nav-sub .nav-mega-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #8a857b;
+}
+
+.nav .nav-sub .nav-seg-link {
+  color: #2b2b2b;
+  font-weight: 500;
+}
+
+.nav .nav-sub .nav-mega-all {
+  margin-left: auto;
+  color: #1b1b1b;
+  font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgba(212, 175, 55, 0.45);
+  text-decoration-color: rgba(154, 123, 31, 0.55);
   text-underline-offset: 4px;
 }
 
-.nav .nav-sub a:hover,
-.nav .nav-sub a:focus-visible {
-  background: rgba(212, 175, 55, 0.08);
-  color: #fff;
-  transform: none;
+.nav .nav-sub .nav-seg-link:hover,
+.nav .nav-sub .nav-mega-all:hover,
+.nav .nav-sub a.active {
+  color: #9a7b1f;
 }
 
-.nav .nav-sub a.active,
-.nav .nav-sub a.active .nav-mega-name {
-  color: var(--gold-light);
+@media (prefers-reduced-motion: reduce) {
+  .nav-sub,
+  .nav-item:hover .nav-sub,
+  .nav-item:focus-within .nav-sub {
+    transition: none;
+  }
+
+  .nav-card-media img {
+    transition: none;
+  }
 }
 
 /* De 901 a 1024px o style.css transforma o menu numa faixa que rola
@@ -169,8 +233,16 @@
     justify-content: center;
   }
 
-  .nav .nav-sub a {
-    min-height: 0;
+  .nav-sub {
+    padding: 20px 20px 18px;
+  }
+
+  .nav-mega-cards {
+    gap: 14px;
+  }
+
+  .nav-sub .nav-card-title {
+    font-size: 14px;
   }
 }
 
@@ -291,10 +363,17 @@
     letter-spacing: 0;
   }
 
-  .mobile-menu-nav .mobile-menu-sub a:hover,
   .mobile-menu-nav .mobile-menu-sub a:focus-visible,
   .mobile-menu-nav .mobile-menu-sub a.active {
     color: var(--gold-light);
+  }
+
+  /* Só com mouse: no toque o hover "gruda" no item que fica embaixo
+     do dedo depois que a lista abre e o painel se reposiciona. */
+  @media (hover: hover) {
+    .mobile-menu-nav .mobile-menu-sub a:hover {
+      color: var(--gold-light);
+    }
   }
 
   .mobile-menu-label {
@@ -420,6 +499,32 @@
   justify-content: center;
   gap: 16px;
   margin-top: 44px;
+}
+
+/* Imagem do serviço na abertura (a mesma do card do submenu). Nas
+   ilustrações (landing page, sistema, loja) a legenda avisa que é um
+   projeto de demonstração. */
+.page-hero-media {
+  max-width: 720px;
+  margin: 64px auto 0;
+}
+
+.page-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 22px;
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.85);
+}
+
+.page-hero-media figcaption {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6f6f6f;
 }
 
 /* P.5 — Seções do modelo: alternam preto e grafite */
@@ -806,13 +911,14 @@
   background: linear-gradient(160deg, #121316 0%, #08090a 100%);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  /* Sem subir no hover: o card não sai de baixo do mouse (não treme).
+     O destaque fica na borda dourada e no zoom da imagem por dentro. */
+  transition: border-color 0.3s ease;
 }
 
 .proj-card:hover,
 .proj-card:focus-visible {
   border-color: rgba(212, 175, 55, 0.4);
-  transform: translateY(-3px);
 }
 
 .proj-card:focus-visible {
@@ -1317,5 +1423,16 @@
 
   .project-row + .project-row {
     padding-top: 64px;
+  }
+}
+
+/* Imagem da abertura no celular: menos espaço acima e cantos menores */
+@media (max-width: 700px) {
+  .page-hero-media {
+    margin-top: 44px;
+  }
+
+  .page-hero-media img {
+    border-radius: 16px;
   }
 }

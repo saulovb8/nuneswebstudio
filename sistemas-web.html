@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistemas Web Sob Medida | NunesWebStudio</title>
+  <meta name="description" content="Sistemas web sob medida: painéis administrativos, áreas de cliente, agendamentos, controle de pedidos e integrações para a rotina da sua empresa.">
+
+  <link rel="canonical" href="https://nuneswebstudio.com.br/sistemas-web.html">
+
+  <meta property="og:title" content="Sistemas Web Sob Medida | NunesWebStudio">
+  <meta property="og:description" content="Sistemas web sob medida: painéis administrativos, áreas de cliente, agendamentos, controle de pedidos e integrações para a rotina da sua empresa.">
+  <meta property="og:url" content="https://nuneswebstudio.com.br/sistemas-web.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="NunesWebStudio">
+  <meta property="og:image" content="https://nuneswebstudio.com.br/foto-saulo.jpg">
+
+  <!-- Favicon (aba do navegador e resultados do Google) -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Trilha da página para o Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://nuneswebstudio.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://nuneswebstudio.com.br/#servicos" },
+      { "@type": "ListItem", "position": 3, "name": "Sistemas Web", "item": "https://nuneswebstudio.com.br/sistemas-web.html" }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="paginas.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="page-inner">
+
+  <header class="header">
+
+    <nav class="nav" id="site-nav" aria-label="Navegação principal">
+      <a href="/">INÍCIO</a>
+      <div class="nav-item">
+        <a href="/#servicos" class="active">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-sub nav-mega">
+          <div class="nav-mega-cards">
+            <a href="sites-institucionais.html" class="nav-card">
+              <span class="nav-card-media"><img src="img/servicos/servico-sites-institucionais.webp" alt="Site da Odonto Prime aberto em um notebook e em um celular" width="800" height="600" loading="lazy" decoding="async"></span>
+              <span class="nav-card-title">Sites Institucionais</span>
+              <span class="nav-card-desc">Para empresas que precisam passar confiança</span>
+            </a>
+            <a href="landing-pages.html" class="nav-card">
+              <span class="nav-card-media"><img src="img/servicos/servico-landing-pages.webp" alt="Exemplo de landing page de um escritório de advocacia, em um notebook e em um celular" width="800" height="600" loading="lazy" decoding="async"></span>
+              <span class="nav-card-title">Landing Pages</span>
+              <span class="nav-card-desc">Uma página, um objetivo</span>
+            </a>
+            <a href="sistemas-web.html" class="nav-card active" aria-current="page">
+              <span class="nav-card-media"><img src="img/servicos/servico-sistemas-web.webp" alt="Exemplo de painel administrativo com receita, pedidos e clientes, em um notebook" width="800" height="600" loading="lazy" decoding="async"></span>
+              <span class="nav-card-title">Sistemas Web</span>
+              <span class="nav-card-desc">Painéis e sistemas sob medida</span>
+            </a>
+            <a href="lojas-virtuais.html" class="nav-card">
+              <span class="nav-card-media"><img src="img/servicos/servico-ecommerce.webp" alt="Exemplo de loja virtual em dois celulares: vitrine e página do produto" width="800" height="600" loading="lazy" decoding="async"></span>
+              <span class="nav-card-title">E-commerce</span>
+              <span class="nav-card-desc">Do produto bem apresentado ao pagamento</span>
+            </a>
+          </div>
+          <div class="nav-mega-foot">
+            <span class="nav-mega-label">Por segmento</span>
+            <a href="sites-para-medicos.html" class="nav-seg-link">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html" class="nav-seg-link">Advogados</a>
+            <a href="sites-para-imobiliarias.html" class="nav-seg-link">Imobiliárias</a>
+            <a href="segmentos.html" class="nav-mega-all">Ver todos</a>
+          </div>
+        </div>
+        </div>
+      <a href="projetos.html">PROJETOS</a>
+      <a href="/#contato">CONTATO</a>
+    </nav>
+
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+      <span class="menu-toggle-lines" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-menu-nav" aria-label="Menu">
+      <a href="/">Início</a>
+      <button type="button" class="mobile-menu-acc active" aria-expanded="false" aria-controls="mobile-menu-servicos">Serviços<svg class="mobile-menu-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mobile-menu-sub" id="mobile-menu-servicos">
+        <div class="mobile-menu-sub-inner">
+          <div class="mobile-menu-sub-list">
+            <a href="sites-institucionais.html">Sites Institucionais</a>
+            <a href="landing-pages.html">Landing Pages</a>
+            <a href="sistemas-web.html" class="active" aria-current="page">Sistemas Web</a>
+            <a href="lojas-virtuais.html">E-commerce</a>
+            <span class="mobile-menu-label">Por segmento</span>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html">Ver todos os segmentos</a>
+          </div>
+        </div>
+      </div>
+      <a href="projetos.html">Projetos</a>
+      <a href="/#contato">Contato</a>
+    </nav>
+  </div>
+
+  <section class="page-hero reveal">
+
+    <nav class="breadcrumb" aria-label="Você está aqui">
+      <ol><li><a href="/">Início</a></li><li><a href="/#servicos">Serviços</a></li><li aria-current="page">Sistemas Web</li></ol>
+    </nav>
+
+    <span class="page-eyebrow">SISTEMAS WEB</span>
+    <h1 class="page-h1 page-h1--long">Sistemas web sob medida para <span>organizar a rotina da sua empresa.</span></h1>
+    <div class="title-line"></div>
+    <p class="page-lead">Planilhas soltas, pedidos no WhatsApp e agenda no caderno funcionam até certo ponto. Um sistema web reúne essas informações num só lugar, acessível pelo navegador.</p>
+
+    <div class="hero-actions">
+      <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sistemas%20web%20e%20quero%20conversar%20sobre%20um%20sistema%20para%20a%20minha%20empresa." target="_blank" rel="noopener" class="btn">
+        Começar meu projeto
+      </a>
+
+      <a href="projetos.html" class="btn-secondary">
+        Ver projetos <span class="btn-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <figure class="page-hero-media">
+      <img src="img/servicos/servico-sistemas-web.webp" alt="Exemplo de painel administrativo com receita, pedidos e clientes, em um notebook" width="800" height="600" decoding="async">
+      <figcaption>Projeto de demonstração</figcaption>
+    </figure>
+  </section>
+
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-split">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(02)</span> POR QUE IMPORTA</span>
+        <h2>Por que um sistema <span>sob medida.</span></h2>
+      </div>
+      <p class="sec-intro">Ferramentas prontas resolvem o caso geral. Quando o processo da empresa é próprio, o sistema precisa seguir esse processo, e não o contrário.</p>
+    </div>
+
+      <ol class="num-list reveal">
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">01</span>
+          <div>
+            <h3>Informação num só lugar</h3>
+            <p>Pedidos, clientes e agendamentos registrados no mesmo sistema, sem procurar em planilhas e conversas.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">02</span>
+          <div>
+            <h3>Acesso pelo navegador</h3>
+            <p>Funciona no computador, no tablet e no celular, sem instalar programa.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">03</span>
+          <div>
+            <h3>Cada pessoa vê o que precisa</h3>
+            <p>Perfis de acesso para equipe, gestores e clientes, cada um com as suas permissões.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">04</span>
+          <div>
+            <h3>Menos trabalho repetido</h3>
+            <p>Tarefas manuais, como copiar dados de um lugar para outro, podem ser automatizadas.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">05</span>
+          <div>
+            <h3>Cresce com a empresa</h3>
+            <p>Novas telas e funções entram aos poucos, conforme a necessidade aparece.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(03)</span> PARA QUEM É</span>
+        <h2>Feito para a <span>sua operação.</span></h2>
+      </div>
+      <p class="sec-intro">Cada sistema parte de uma rotina real da empresa. Estes são alguns tipos de projeto que podem ser feitos sob medida.</p>
+    </div>
+
+    <div class="area-grid reveal">
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M9 9v11"/></svg></span>
+        <h3>Painéis administrativos</h3>
+        <p>Uma tela para acompanhar cadastros, pedidos, números e o andamento do trabalho.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></span>
+        <h3>Áreas de cliente</h3>
+        <p>Um espaço com login onde o cliente consulta documentos, pedidos ou o histórico de atendimento.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2"/></svg></span>
+        <h3>Agendamentos</h3>
+        <p>Agenda online com horários disponíveis, confirmação e controle de remarcações.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3.5l8 4v9l-8 4-8-4zM4 7.5l8 4 8-4M12 11.5v9"/></svg></span>
+        <h3>Controle de pedidos</h3>
+        <p>Do pedido à entrega, com o status de cada etapa visível para a equipe.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6.5a3.5 3.5 0 0 0 0 7H9M15 7h2.5a3.5 3.5 0 0 1 0 7H15M8.5 10.5h7"/></svg></span>
+        <h3>Integrações</h3>
+        <p>Conexão com ferramentas que a empresa já usa, como meios de pagamento e planilhas, quando elas permitem.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8M3 20h18"/></svg></span>
+        <h3>Cadastros e relatórios</h3>
+        <p>Clientes, produtos e serviços organizados, com filtros e relatórios para consulta.</p>
+      </article>
+    </div>
+
+    <p class="area-more">Tem outra ideia de sistema? <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sistemas%20web%20e%20quero%20conversar%20sobre%20um%20sistema%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Me conte pelo WhatsApp</a></p>
+  </section>
+
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(04)</span> ERROS COMUNS</span>
+        <h2>Por que tantos sistemas <span>não são usados.</span></h2>
+      </div>
+      <p class="sec-intro">Um sistema só ajuda se a equipe usa no dia a dia. Muitos projetos param no meio do caminho por motivos parecidos.</p>
+    </div>
+
+    <div class="fail-grid reveal">
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Começar pelas telas</h3>
+        <p>Desenhar telas antes de entender o processo leva a um sistema que não encaixa na rotina.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Tudo de uma vez</h3>
+        <p>Projetos grandes demais demoram e custam caro antes de resolver qualquer problema.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Difícil de usar</h3>
+        <p>Telas confusas fazem a equipe voltar para a planilha.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Não funciona no celular</h3>
+        <p>Quem trabalha na rua ou no atendimento não consegue usar.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Sem controle de acesso</h3>
+        <p>Todo mundo vê e altera tudo, sem saber quem mudou o quê.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Sem cópia dos dados</h3>
+        <p>Sem cópias de segurança, um erro pode apagar informações importantes.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Sem documentação</h3>
+        <p>Ninguém sabe como o sistema funciona por dentro, e qualquer ajuste vira um problema.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Lento com o tempo</h3>
+        <p>O sistema fica pesado conforme os dados crescem, porque não foi pensado para isso.</p>
+      </article>
+    </div>
+
+    <p class="fail-close reveal">O sistema certo é o que a equipe abre todo dia. <strong>Por isso o projeto começa pela rotina, e não pela tecnologia.</strong></p>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(05)</span> O QUE VOCÊ RECEBE</span>
+        <h2>O que você <span>recebe.</span></h2>
+      </div>
+      <p class="sec-intro">Um sistema web feito para o seu processo, pronto para a equipe usar.</p>
+    </div>
+
+    <ul class="include-grid reveal">
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Levantamento do processo</h3>
+        <p>Antes de qualquer tela, o fluxo de trabalho é mapeado com você.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Telas sob medida</h3>
+        <p>Interface pensada para quem vai usar, com o visual da sua marca.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Login e perfis de acesso</h3>
+        <p>Cada usuário entra com a sua conta e vê só o que precisa.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Funciona em qualquer tela</h3>
+        <p>Computador, tablet e celular, direto no navegador.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Banco de dados organizado</h3>
+        <p>Informações estruturadas para consultas, filtros e relatórios.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Integrações</h3>
+        <p>Conexão com outras ferramentas, quando elas oferecem essa possibilidade.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Boas práticas de segurança</h3>
+        <p>Senhas protegidas, conexão segura (HTTPS) e rotina de cópias de segurança definida no projeto.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Entrega em etapas</h3>
+        <p>O sistema vai ao ar por partes, começando pelo que resolve o maior problema.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(06)</span> QUEM FAZ</span>
+        <h2>Com quem você <span>vai trabalhar.</span></h2>
+      </div>
+    </div>
+
+    <div class="who reveal">
+      <div class="who-photo">
+        <img src="foto-saulo.jpg" alt="Saulo Nunes, desenvolvedor web da NunesWebStudio" width="1080" height="1440" loading="lazy" decoding="async">
+      </div>
+
+      <div class="who-text">
+        <p class="who-name">Saulo Nunes <span>Fundador da NunesWebStudio</span></p>
+
+        <p>
+          Sou Saulo Nunes, desenvolvedor web e fundador da NunesWebStudio.
+          Transformo ideias e negócios em experiências digitais profissionais,
+          criadas para transmitir confiança, valorizar a marca e gerar novas oportunidades.
+        </p>
+
+        <p>
+          Desenvolvo sites corporativos, landing pages, E-commerce e sistemas web
+          personalizados para empresas que entendem que sua presença digital precisa
+          fazer mais do que simplesmente existir — ela precisa representar o nível
+          do negócio.
+        </p>
+
+        <p>
+          Cada projeto combina design premium, copy estratégica e desenvolvimento
+          cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos
+          de cada empresa.
+        </p>
+
+        <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sistemas%20web%20e%20quero%20conversar%20sobre%20um%20sistema%20para%20a%20minha%20empresa." target="_blank" rel="noopener" class="cta-link">
+          <span>Conversar no WhatsApp</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(07)</span> PROJETOS</span>
+        <h2>Alguns projetos <span>que entreguei.</span></h2>
+      </div>
+      <p class="sec-intro">Projetos reais desenvolvidos pela NunesWebStudio. Cada um partiu do público e do objetivo daquele negócio.</p>
+    </div>
+
+    <!-- PREENCHER: quando houver um sistema web entregue, colocar aqui como primeiro card -->
+    <div class="proj-grid reveal">
+      <a href="projetos.html#odonto-prime" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/odonto-prime-mockup.webp" alt="Site da Odonto Prime exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Odonto Prime</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#helena-duarte" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/helena-duarte-mockup.webp" alt="Site da Dra. Helena Duarte exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Dra. Helena Duarte</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#nuneswebstudio" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/nuneswebstudio-mockup.webp" alt="Site da NunesWebStudio exibido em um MacBook e em um iPhone" width="1440" height="1080" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Identidade visual · Site institucional</span>
+          <span class="proj-name">NunesWebStudio</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+    </div>
+
+    <a href="projetos.html" class="cta-link page-more">
+      <span>Ver todos os projetos</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(08)</span> PROCESSO</span>
+        <h2>Do briefing <span>ao ar.</span></h2>
+      </div>
+      <p class="sec-intro">Todo sistema passa pelas mesmas etapas, e você acompanha e aprova cada uma delas.</p>
+    </div>
+
+    <ol class="steps-grid reveal">
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">01</span>
+        <h3>Conversa inicial</h3>
+        <p>Uma conversa pelo WhatsApp ou por chamada para entender a rotina da empresa e o problema que o sistema precisa resolver.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">02</span>
+        <h3>Levantamento</h3>
+        <p>Mapeamos juntos o processo atual: quem faz o quê, quais informações circulam e onde estão os gargalos.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">03</span>
+        <h3>Escopo e prioridades</h3>
+        <p>Defino as telas e as funções da primeira versão e o que fica para depois. Você revisa e aprova.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">04</span>
+        <h3>Design das telas</h3>
+        <p>O layout das telas principais é criado para a sua marca. Você vê e aprova antes da programação.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">05</span>
+        <h3>Desenvolvimento e testes</h3>
+        <p>O sistema é programado e testado com dados de exemplo, no computador, no tablet e no celular.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">06</span>
+        <h3>Publicação</h3>
+        <p>O sistema vai ao ar, a equipe recebe orientação de uso e os próximos ajustes são combinados.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="faq-section page-faq page-section--graphite reveal">
+    <div class="faq-title">
+      <span>FAQ</span>
+      <h2>Perguntas <br><span>frequentes.</span></h2>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="faq-container">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+          Quanto custa um sistema web?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-1">
+          <p>
+            Depende das telas, das funções e das integrações. O valor é definido depois do levantamento e entra na proposta.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+          Quanto tempo leva para ficar pronto?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-2">
+          <p>
+            O prazo depende do tamanho do projeto e é combinado na proposta. Sistemas maiores podem ser entregues em etapas, começando pelo mais importante.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+          Preciso instalar alguma coisa?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-3">
+          <p>
+            Não. O sistema funciona no navegador, no computador, no tablet e no celular.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+          O sistema pode se conectar com outras ferramentas?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-4">
+          <p>
+            Muitas vezes, sim. Meios de pagamento, planilhas e outros sistemas podem ser integrados quando oferecem essa possibilidade. Isso é avaliado no levantamento.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+          Qual a diferença entre um sistema e um site?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-5">
+          <p>
+            O <a href="sites-institucionais.html">site</a> apresenta a empresa para quem ainda não é cliente. O sistema é uma ferramenta de trabalho: tem login, guarda informações e organiza tarefas do dia a dia.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+          Posso adicionar funções depois?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-6">
+          <p>
+            Pode. O sistema é pensado para crescer, e novas funções podem ser incluídas depois da entrega, combinadas à parte.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta page-cta reveal">
+
+    <div class="section-deco cta-deco" aria-hidden="true">
+      <span class="cta-glow"></span>
+      <span class="cta-line cta-line-1"></span>
+      <span class="cta-line cta-line-2"></span>
+      <span class="tech-ring cta-ring"></span>
+    </div>
+
+    <div class="cta-title">
+      <span>CONTATO</span>
+
+      <h2>
+        Sua rotina organizada <br>
+        <span>num sistema feito para ela.</span>
+      </h2>
+
+      <div class="title-line"></div>
+
+      <p>
+        Conte como funciona a sua operação hoje e o que você quer resolver. Eu retorno com uma proposta personalizada.
+      </p>
+    </div>
+
+    <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sistemas%20web%20e%20quero%20conversar%20sobre%20um%20sistema%20para%20a%20minha%20empresa." target="_blank" rel="noopener" class="btn cta-btn">
+      Conversar no WhatsApp
+    </a>
+
+    <p class="cta-related">
+      Veja também:
+      <a href="sites-institucionais.html">Sites Institucionais</a>
+      <span aria-hidden="true">·</span>
+      <a href="landing-pages.html">Landing Pages</a>
+      <span aria-hidden="true">·</span>
+      <a href="lojas-virtuais.html">E-commerce</a>
+      <span aria-hidden="true">·</span>
+      <a href="/">Página inicial</a>
+    </p>
+
+  </section>
+
+  <footer class="footer reveal">
+
+    <div class="closing-atmosphere" aria-hidden="true">
+      <span class="closing-glow"></span>
+      <span class="closing-line closing-line-1"></span>
+      <span class="closing-line closing-line-2"></span>
+      <span class="tech-grid-line tech-grid-line-h" style="top:0"></span>
+    </div>
+
+    <div class="footer-container foot-wrap">
+
+      <div class="foot-top">
+        <nav class="foot-nav" aria-label="Rodapé">
+          <a href="/" class="foot-nav-link">Início</a>
+          <a href="/#servicos" class="foot-nav-link">Serviços</a>
+          <a href="projetos.html" class="foot-nav-link">Projetos</a>
+          <a href="/#contato" class="foot-nav-link">Contato</a>
+        </nav>
+
+        <div class="foot-info">
+          <div class="foot-chat">
+            <span class="foot-label">Vamos conversar</span>
+            <a href="mailto:contatonuneswebstudio@gmail.com" class="foot-email">contatonuneswebstudio@gmail.com</a>
+          </div>
+
+          <div class="foot-columns">
+            <div class="foot-col">
+              <p class="foot-label">Serviços</p>
+              <a href="sites-institucionais.html" class="foot-link">Sites Institucionais</a>
+              <a href="landing-pages.html" class="foot-link">Landing Pages</a>
+              <a href="sistemas-web.html" class="foot-link">Sistemas Web</a>
+              <a href="lojas-virtuais.html" class="foot-link">E-commerce</a>
+            </div>
+            <div class="foot-col">
+              <p class="foot-label">Segmentos</p>
+              <a href="sites-para-medicos.html" class="foot-link">Médicos e Clínicas</a>
+              <a href="sites-para-advogados.html" class="foot-link">Advogados</a>
+              <a href="sites-para-imobiliarias.html" class="foot-link">Imobiliárias</a>
+              <a href="segmentos.html" class="foot-link">Todos os segmentos</a>
+            </div>
+            <div class="foot-col">
+              <p class="foot-label">Links</p>
+              <a href="projetos.html" class="foot-link">Projetos</a>
+              <a href="politica-de-privacidade.pdf" target="_blank" rel="noopener" class="foot-link">Política de privacidade</a>
+            </div>
+            <div class="foot-col">
+              <p class="foot-label">Contato</p>
+              <a href="mailto:contatonuneswebstudio@gmail.com" class="foot-link">E-mail</a>
+              <a href="https://wa.me/5579998365235" target="_blank" rel="noopener" class="foot-link">WhatsApp</a>
+            </div>
+            <div class="foot-col">
+              <p class="foot-label">Social</p>
+              <a href="https://www.instagram.com/nuneswebstudio/?hl=pt-br" target="_blank" rel="noopener" class="foot-link">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-marquee" aria-hidden="true">
+        <div class="foot-marquee-track">
+          <span>NunesWebStudio</span><span>NunesWebStudio</span><span>NunesWebStudio</span><span>NunesWebStudio</span>
+          <span>NunesWebStudio</span><span>NunesWebStudio</span><span>NunesWebStudio</span><span>NunesWebStudio</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom foot-bottom">
+      <p>© 2026 NunesWebStudio. Todos os direitos reservados.</p>
+      <p>Design por Saulo Nunes.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20NunesWebStudio%20e%20quero%20conversar%20sobre%20um%20projeto."
+     target="_blank" rel="noopener" class="whatsapp-float" aria-label="Conversar no WhatsApp">
+    <img class="whatsapp-float-avatar" src="img/avatar-saulo.jpg" alt="" width="160" height="160" decoding="async">
+    <span class="whatsapp-float-status" aria-hidden="true"></span>
+    <span class="whatsapp-float-label" aria-hidden="true">WhatsApp</span>
+  </a>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/script.js"></script>
+
+  <!-- GSAP + ScrollTrigger (mesmas animações dos títulos do index;
+       se não carregar, a página funciona normalmente) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
+  <script src="js/cinematic.js"></script>
+
+</body>
+</html>
