@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sites para Médicos e Clínicas | NunesWebStudio</title>
   <meta name="description" content="Sites para médicos, dentistas e clínicas com especialidades, localização e agendamento pelo WhatsApp, feitos com atenção às regras do CFM e do CFO.">
+
   <link rel="canonical" href="https://nuneswebstudio.com.br/sites-para-medicos.html">
 
   <meta property="og:title" content="Sites para Médicos e Clínicas | NunesWebStudio">
@@ -22,30 +23,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <!-- Trilha da página nos resultados do Google -->
+  <!-- Trilha da página para o Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Início",
-        "item": "https://nuneswebstudio.com.br/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Segmentos",
-        "item": "https://nuneswebstudio.com.br/#para-quem"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Médicos e Clínicas",
-        "item": "https://nuneswebstudio.com.br/sites-para-medicos.html"
-      }
+      { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://nuneswebstudio.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "Segmentos", "item": "https://nuneswebstudio.com.br/segmentos.html" },
+      { "@type": "ListItem", "position": 3, "name": "Médicos e Clínicas", "item": "https://nuneswebstudio.com.br/sites-para-medicos.html" }
     ]
   }
   </script>
@@ -61,15 +47,24 @@
     <nav class="nav" id="site-nav" aria-label="Navegação principal">
       <a href="/">INÍCIO</a>
       <div class="nav-item">
-        <a href="/#servicos">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-sub">
-          <a href="criacao-de-sites.html">Criação de Sites</a>
-          <a href="landing-pages.html">Landing Pages</a>
-          <a href="lojas-virtuais.html">Lojas Virtuais</a>
+        <a href="/#servicos" class="active">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-sub nav-mega">
+          <div class="nav-mega-col">
+            <p class="nav-mega-label">Serviços</p>
+            <a href="criacao-de-sites.html"><span class="nav-mega-name">Criação de Sites</span><span class="nav-mega-desc">Site institucional completo</span></a>
+            <a href="landing-pages.html"><span class="nav-mega-name">Landing Pages</span><span class="nav-mega-desc">Página para anúncios e captação</span></a>
+            <a href="lojas-virtuais.html"><span class="nav-mega-name">Lojas Virtuais</span><span class="nav-mega-desc">Venda online com pagamento</span></a>
+          </div>
+          <div class="nav-mega-col nav-mega-col--seg">
+            <p class="nav-mega-label">Segmentos</p>
+            <a href="sites-para-medicos.html" class="active" aria-current="page">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html" class="nav-mega-all">Ver todos os segmentos</a>
+          </div>
         </div>
       </div>
-      <a href="portfolio.html">PORTFÓLIO</a>
-      <a href="como-funciona.html">COMO FUNCIONA</a>
+      <a href="projetos.html">PROJETOS</a>
       <a href="/#contato">CONTATO</a>
     </nav>
 
@@ -91,14 +86,22 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="mobile-menu-nav" aria-label="Menu">
       <a href="/">Início</a>
-      <a href="/#servicos" class="mobile-menu-parent">Serviços</a>
-      <div class="mobile-menu-sub">
-        <a href="criacao-de-sites.html">Criação de Sites</a>
-        <a href="landing-pages.html">Landing Pages</a>
-        <a href="lojas-virtuais.html">Lojas Virtuais</a>
+      <button type="button" class="mobile-menu-acc active" aria-expanded="false" aria-controls="mobile-menu-servicos">Serviços<svg class="mobile-menu-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mobile-menu-sub" id="mobile-menu-servicos">
+        <div class="mobile-menu-sub-inner">
+          <div class="mobile-menu-sub-list">
+            <a href="criacao-de-sites.html">Criação de Sites</a>
+            <a href="landing-pages.html">Landing Pages</a>
+            <a href="lojas-virtuais.html">Lojas Virtuais</a>
+            <span class="mobile-menu-label">Por segmento</span>
+            <a href="sites-para-medicos.html" class="active" aria-current="page">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html">Ver todos os segmentos</a>
+          </div>
+        </div>
       </div>
-      <a href="portfolio.html">Portfólio</a>
-      <a href="como-funciona.html">Como Funciona</a>
+      <a href="projetos.html">Projetos</a>
       <a href="/#contato">Contato</a>
     </nav>
   </div>
@@ -106,177 +109,361 @@
   <section class="page-hero reveal">
 
     <nav class="breadcrumb" aria-label="Você está aqui">
-      <ol><li><a href="/">Início</a></li><li><a href="/#para-quem">Segmentos</a></li><li aria-current="page">Médicos e Clínicas</li></ol>
+      <ol><li><a href="/">Início</a></li><li><a href="segmentos.html">Segmentos</a></li><li aria-current="page">Médicos e Clínicas</li></ol>
     </nav>
 
-    <span class="page-eyebrow">SEGMENTO · SAÚDE</span>
-    <h1>Criação de Sites para <span>Médicos e Clínicas</span></h1>
+    <span class="page-eyebrow">SITES PARA MÉDICOS E CLÍNICAS</span>
+    <h1 class="page-h1 page-h1--long">Crio sites para médicos, dentistas e clínicas que querem <span>passar segurança antes da primeira consulta.</span></h1>
     <div class="title-line"></div>
-    <p class="page-lead">O paciente pesquisa antes de marcar uma consulta. Um site claro mostra quem é o profissional, quais especialidades atende, onde fica o consultório e como agendar, com a sobriedade que a área da saúde pede.</p>
+    <p class="page-lead">O paciente pesquisa o profissional antes de marcar. O site apresenta a sua especialidade, a sua formação e o caminho até o agendamento, dentro das regras do CFM e do CFO.</p>
 
     <div class="hero-actions">
-      <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20m%C3%A9dicos%20e%20cl%C3%ADnicas%20e%20quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20consult%C3%B3rio." target="_blank" rel="noopener" class="btn">
-        Solicitar orçamento
+      <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20m%C3%A9dicos%20e%20cl%C3%ADnicas%20e%20quero%20conversar%20sobre%20um%20site." target="_blank" rel="noopener" class="btn">
+        Começar meu projeto
       </a>
-      <a href="portfolio.html" class="btn-secondary">
-        Ver projetos da área <span class="btn-arrow" aria-hidden="true">→</span>
+
+      <a href="projetos.html" class="btn-secondary">
+        Ver projetos <span class="btn-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>PARA QUEM É</span>
-      <h2>Para consultórios <br> <span>e clínicas.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Muitos consultórios ainda dependem do boca a boca e de um perfil nas redes sociais. Quando o paciente procura o nome do médico ou da clínica, é no site que ele confirma formação, endereço e forma de atendimento.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-split">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(02)</span> POR QUE IMPORTA</span>
+        <h2>Por que sua presença <span>digital importa.</span></h2>
+      </div>
+      <p class="sec-intro">Na saúde, a escolha do profissional passa pela confiança. Um site bem feito responde às dúvidas do paciente antes mesmo da primeira mensagem.</p>
     </div>
 
-    <div class="page-cards">
-      <article class="audience-card">
-        <span class="audience-label">MÉDICOS</span>
-        <h3>Médicos de consultório</h3>
-        <p>Apresentação do profissional com nome, CRM, registro de especialista (RQE), formação e as condições que atende, em linguagem que o paciente entende.</p>
-      </article>
+      <ol class="num-list reveal">
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">01</span>
+          <div>
+            <h3>O paciente pesquisa antes de agendar</h3>
+            <p>Mesmo com indicação, muita gente procura o nome do profissional na internet. O site é a resposta organizada que essa pessoa encontra.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">02</span>
+          <div>
+            <h3>Especialidade explicada com clareza</h3>
+            <p>O paciente entende o que você trata e quais procedimentos realiza, em linguagem simples e sem sensacionalismo.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">03</span>
+          <div>
+            <h3>Agendamento sem atrito</h3>
+            <p>Botão de WhatsApp, telefone, endereço e mapa sempre à vista, para marcar a consulta sem procurar.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">04</span>
+          <div>
+            <h3>Registro profissional visível</h3>
+            <p>Nome, CRM ou CRO e RQE, quando houver, aparecem como pedem os conselhos, e isso transmite segurança.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">05</span>
+          <div>
+            <h3>Informação de qualidade</h3>
+            <p>Conteúdo educativo sobre a sua área ajuda o paciente a entender o tratamento e mostra o seu cuidado com a informação.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-      <article class="audience-card">
-        <span class="audience-label">DENTISTAS</span>
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(03)</span> ESPECIALIDADES</span>
+        <h2>Feito para a <span>sua especialidade.</span></h2>
+      </div>
+      <p class="sec-intro">Cada especialidade recebe pacientes com dúvidas diferentes. A estrutura do site parte de quem você atende.</p>
+    </div>
+
+    <div class="area-grid reveal">
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></span>
+        <h3>Consultório médico</h3>
+        <p>Para o médico que atende sozinho: perfil, especialidade, convênios e agendamento num site direto.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5l8-2v17M12 9h8v11M7 8h2M7 12h2M7 16h2M15 13h2M15 16h2M3 20h18"/></svg></span>
+        <h3>Clínica com vários profissionais</h3>
+        <p>Cada especialidade e cada profissional com a sua página, sob a mesma identidade da clínica.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5c-2.6 0-4.3 1.9-4.3 4.6 0 2.6 1.4 4 1.9 6.4.6 2.9 1 6 2.5 6 1.6 0 1.6-3.7 2.6-5.6.6-1.1 2-1.1 2.6 0 1 1.9 1 5.6 2.6 5.6 1.5 0 1.9-3.1 2.5-6 .5-2.4 1.9-3.8 1.9-6.4 0-2.7-1.7-4.6-4.3-4.6-1.7 0-2.5.8-4 .8s-2.3-.8-4-.8z"/></svg></span>
         <h3>Dentistas e clínicas odontológicas</h3>
-        <p>Tratamentos explicados de forma informativa, com o número do CRO, a equipe e a estrutura do consultório.</p>
+        <p>Tratamentos explicados de forma clara, com atenção às regras do CFO para imagens e publicidade.</p>
       </article>
-
-      <article class="audience-card">
-        <span class="audience-label">CLÍNICAS</span>
-        <h3>Clínicas com várias especialidades</h3>
-        <p>Páginas por especialidade e por profissional, com o diretor técnico identificado e um caminho simples até o agendamento.</p>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></svg></span>
+        <h3>Dermatologia</h3>
+        <p>Procedimentos apresentados com informação e sobriedade, sem apelo a resultados nem imagens de antes e depois.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <h3>Pediatria e ginecologia</h3>
+        <p>Áreas com retornos frequentes ganham um caminho rápido para marcar e remarcar consultas.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-4 3 8 2-4h7"/></svg></span>
+        <h3>Outros profissionais da saúde</h3>
+        <p>Psicólogos, fisioterapeutas e nutricionistas também precisam de um site claro, dentro das regras da profissão.</p>
       </article>
     </div>
+
+    <p class="area-more">Sua especialidade não está aqui? <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20m%C3%A9dicos%20e%20cl%C3%ADnicas%20e%20quero%20conversar%20sobre%20um%20site." target="_blank" rel="noopener">Me conte pelo WhatsApp</a></p>
   </section>
 
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>CUIDADOS DA ÁREA</span>
-      <h2>Publicidade <br> <span>com responsabilidade.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Sites da área da saúde seguem as regras de publicidade do CFM, para médicos, e do CFO, para dentistas. O conteúdo é planejado para informar o paciente, e a revisão final das informações é sempre do profissional responsável.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(04)</span> ERROS COMUNS</span>
+        <h2>Por que tantos sites <span>da área da saúde falham.</span></h2>
+      </div>
+      <p class="sec-intro">O paciente chega ao site com uma dúvida e pouco tempo. Se a resposta não aparece logo, ele volta para a busca.</p>
     </div>
 
-    <div class="why-grid page-cards">
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">01</span>
-        <h3>Sem promessa de resultado</h3>
-        <p>Nada de “o melhor”, “garantido” ou “sem dor”. Os textos explicam o que é cada tratamento e para quem ele é indicado.</p>
+    <div class="fail-grid reveal">
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Especialidade escondida</h3>
+        <p>O visitante não descobre logo de início o que o profissional trata.</p>
       </article>
-
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">02</span>
-        <h3>Sem antes e depois</h3>
-        <p>As imagens mostram o profissional, a equipe e o consultório, e não resultados de pacientes.</p>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Sem versão para celular</h3>
+        <p>Botões pequenos e textos cortados no aparelho em que o paciente mais pesquisa.</p>
       </article>
-
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">03</span>
-        <h3>Identificação clara</h3>
-        <p>Nome e número de registro de cada profissional visíveis e, nas clínicas, o diretor técnico identificado.</p>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Carregamento lento</h3>
+        <p>Fotos pesadas atrasam a página e o paciente desiste.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Agendamento difícil</h3>
+        <p>Telefone só no rodapé ou formulários longos para marcar uma consulta.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Registro ausente</h3>
+        <p>CRM ou CRO fora da página, ao contrário do que pedem os conselhos.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Promessa de resultado</h3>
+        <p>Frases como “resultado garantido”, que as regras de publicidade não permitem.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Endereço incompleto</h3>
+        <p>Sem mapa, sem ponto de referência e sem horário de atendimento.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Texto técnico demais</h3>
+        <p>Termos médicos sem explicação afastam o paciente.</p>
       </article>
     </div>
+
+    <p class="fail-close reveal">O paciente decide em poucos segundos se confia no que vê. <strong>Clareza e cuidado fazem ele ficar.</strong></p>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>INCLUÍDO</span>
-      <h2>O que <br> <span>está incluído.</span></h2>
-      <div class="title-line"></div>
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(05)</span> O QUE VOCÊ RECEBE</span>
+        <h2>O que você <span>recebe.</span></h2>
+      </div>
+      <p class="sec-intro">Um site completo para o consultório ou a clínica, pronto para informar e facilitar o agendamento.</p>
     </div>
 
-    <ul class="include-grid">
+    <ul class="include-grid reveal">
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Páginas de especialidades</h3>
-        <p>Cada especialidade ou tratamento com uma explicação clara e informativa, sem promessa de resultado.</p>
+        <h3>Design sob medida</h3>
+        <p>Visual acolhedor e profissional, criado a partir da identidade do consultório ou da clínica.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Dados do profissional</h3>
-        <p>Nome, número no conselho (CRM ou CRO) e, quando houver, o registro de especialista.</p>
+        <h3>Páginas de especialidades</h3>
+        <p>Cada área e tratamento explicados em linguagem simples, com informação e sem sensacionalismo.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Perfil dos profissionais</h3>
+        <p>Foto, formação, CRM ou CRO e RQE, quando houver, de cada profissional.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Agendamento pelo WhatsApp</h3>
-        <p>Botão em todas as páginas, com mensagem pronta para o paciente pedir um horário.</p>
+        <p>Botão em todas as páginas, com mensagem inicial pronta para o paciente.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Localização e horários</h3>
-        <p>Endereço com mapa, horários de atendimento e convênios aceitos, quando for o caso.</p>
+        <p>Endereço, mapa, convênios e horários de atendimento fáceis de encontrar.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Leitura fácil no celular</h3>
-        <p>Letras legíveis e botões grandes, pensados para pacientes de todas as idades.</p>
+        <h3>Versão para celular</h3>
+        <p>Todas as telas revisadas no celular, no tablet e no computador.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>SEO local básico</h3>
-        <p>Títulos e descrições pensados para buscas como especialidade e cidade, ligados ao perfil da empresa no Google.</p>
+        <h3>Estrutura para o Google</h3>
+        <p>Títulos e descrições pensados para quem procura a sua especialidade na sua cidade.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Cuidado com a privacidade</h3>
-        <p>Formulários que não pedem dados de saúde e link para a política de privacidade.</p>
-      </li>
-      <li class="include-item">
-        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Design acolhedor</h3>
-        <p>Visual sóbrio, com a identidade do consultório e fotos reais do espaço e da equipe.</p>
+        <h3>Conteúdo aprovado por você</h3>
+        <p>Como profissional responsável, você revisa e aprova todo o texto antes da publicação.</p>
       </li>
     </ul>
   </section>
 
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>COMO FUNCIONA</span>
-      <h2>Como <br> <span>funciona.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">O conteúdo é organizado com você, e nada vai ao ar sem a sua revisão.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(06)</span> QUEM FAZ</span>
+        <h2>Com quem você <span>vai trabalhar.</span></h2>
+      </div>
     </div>
 
-    <div class="why-grid page-steps">
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 01</span>
-        <h3>Conversa sobre o consultório</h3>
-        <p>Especialidades, público atendido, convênios e como o agendamento funciona hoje.</p>
-      </article>
+    <div class="who reveal">
+      <div class="who-photo">
+        <img src="foto-saulo.jpg" alt="Saulo Nunes, desenvolvedor web da NunesWebStudio" width="1080" height="1440" loading="lazy" decoding="async">
+      </div>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 02</span>
-        <h3>Conteúdo informativo</h3>
-        <p>Organizamos os textos de cada especialidade com linguagem clara, dentro das regras do conselho.</p>
-      </article>
+      <div class="who-text">
+        <p class="who-name">Saulo Nunes <span>Fundador da NunesWebStudio</span></p>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 03</span>
-        <h3>Design e desenvolvimento</h3>
-        <p>Visual sóbrio e acolhedor, testado no celular e no computador.</p>
-      </article>
+        <p>
+          Sou Saulo Nunes, desenvolvedor web e fundador da NunesWebStudio.
+          Transformo ideias e negócios em experiências digitais profissionais,
+          criadas para transmitir confiança, valorizar a marca e gerar novas oportunidades.
+        </p>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 04</span>
-        <h3>Revisão do profissional</h3>
-        <p>Você confere todas as informações antes de o site ir ao ar.</p>
-      </article>
+        <p>
+          Desenvolvo sites corporativos, landing pages, E-commerce e sistemas web
+          personalizados para empresas que entendem que sua presença digital precisa
+          fazer mais do que simplesmente existir — ela precisa representar o nível
+          do negócio.
+        </p>
+
+        <p>
+          Cada projeto combina design premium, copy estratégica e desenvolvimento
+          cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos
+          de cada empresa.
+        </p>
+
+        <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20m%C3%A9dicos%20e%20cl%C3%ADnicas%20e%20quero%20conversar%20sobre%20um%20site." target="_blank" rel="noopener" class="cta-link">
+          <span>Conversar no WhatsApp</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(07)</span> PROJETOS</span>
+        <h2>Alguns projetos <span>que entreguei.</span></h2>
+      </div>
+      <p class="sec-intro">Projetos reais da área da saúde e do próprio estúdio, desenvolvidos pela NunesWebStudio.</p>
     </div>
 
-    <a href="como-funciona.html" class="cta-link page-more">
-      <span>Ver o processo completo</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="proj-grid reveal">
+      <a href="projetos.html#odonto-prime" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/odonto-prime-mockup.webp" alt="Site da Odonto Prime exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Odonto Prime</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#helena-duarte" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/helena-duarte-mockup.webp" alt="Site da Dra. Helena Duarte exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Dra. Helena Duarte</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#nuneswebstudio" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/nuneswebstudio-mockup.webp" alt="Site da NunesWebStudio exibido em um MacBook e em um iPhone" width="1440" height="1080" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Identidade visual · Site institucional</span>
+          <span class="proj-name">NunesWebStudio</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+    </div>
+
+    <a href="projetos.html" class="cta-link page-more">
+      <span>Ver todos os projetos</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </section>
 
-  <section class="faq-section page-faq reveal">
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(08)</span> PROCESSO</span>
+        <h2>Do briefing <span>ao ar.</span></h2>
+      </div>
+      <p class="sec-intro">O processo é o mesmo de qualquer site, com um cuidado a mais: você revisa todo o conteúdo antes da publicação, como responsável pelas informações.</p>
+    </div>
+
+    <ol class="steps-grid reveal">
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">01</span>
+        <h3>Conversa inicial</h3>
+        <p>Uma conversa pelo WhatsApp ou por chamada para entender o seu negócio, o que você precisa e se o projeto faz sentido para os dois lados.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">02</span>
+        <h3>Briefing</h3>
+        <p>Você responde a um roteiro de perguntas sobre público, serviços, diferenciais e referências. É a base de todas as decisões do projeto.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">03</span>
+        <h3>Estrutura e texto</h3>
+        <p>Defino as seções, a ordem das informações e os textos de cada parte, no tom certo para quem vai visitar a página. Você revisa e aprova.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">04</span>
+        <h3>Design</h3>
+        <p>O visual é criado sob medida para a sua marca. Você vê o layout antes do desenvolvimento e aprova ou pede ajustes.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">05</span>
+        <h3>Desenvolvimento</h3>
+        <p>A página é programada, revisada no celular, no tablet e no computador e otimizada para abrir rápido.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">06</span>
+        <h3>Publicação</h3>
+        <p>O site vai ao ar no seu domínio, com a base para o Google configurada e as orientações para os próximos passos.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="faq-section page-faq page-section--graphite reveal">
     <div class="faq-title">
       <span>FAQ</span>
       <h2>Perguntas <br><span>frequentes.</span></h2>
@@ -287,93 +474,83 @@
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
-          O site segue as regras do CFM e do CFO?
+          O site segue as regras de publicidade do CFM e do CFO?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-1">
           <p>
-            O site é planejado para seguir as normas de publicidade dos conselhos: sem promessa de resultado, sem antes e depois e com a identificação do profissional. Como a responsabilidade pela publicidade é do profissional, você revisa e aprova todo o conteúdo antes da publicação.
+            Sim. O projeto é feito com atenção à Resolução CFM nº 2.336/2023, que trata da publicidade médica, e ao Código de Ética Odontológica, no caso dos dentistas. Isso significa linguagem informativa, registro profissional visível e nenhuma promessa de resultado. Como responsável técnico, você revisa e aprova o conteúdo antes da publicação.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
-          Dá para ter agendamento online?
+          Posso mostrar fotos de antes e depois?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-2">
           <p>
-            O caminho mais simples é o WhatsApp com mensagem pronta. Se o consultório já usa um sistema de agendamento, o site pode ter um botão que leva direto até ele.
+            Nos sites que eu desenvolvo, não usamos imagens de antes e depois. As regras dos conselhos sobre esse tipo de imagem são restritas, e o site transmite confiança pela informação clara, pela sua formação e pela apresentação do consultório.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
-          Posso publicar artigos sobre saúde no site?
+          Meu CRM ou CRO precisa aparecer no site?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-3">
           <p>
-            Sim, e é uma boa forma de informar pacientes e aparecer em mais buscas. Os textos devem ter caráter educativo e ser revisados pelo profissional antes da publicação.
+            Sim. Nome, número de registro e, para médicos especialistas, o RQE devem estar visíveis. Eles ficam numa área de destaque, sem atrapalhar o visual.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
-          O site atende clínicas com vários profissionais?
+          Dá para ter agendamento online?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-4">
           <p>
-            Sim. O site pode ter uma página para cada profissional e para cada especialidade, com os dados de registro de cada um e o responsável técnico da clínica.
+            O caminho mais simples é o WhatsApp, com mensagem inicial pronta. Se você já usa um sistema de agendamento, eu avalio no briefing se ele pode ser ligado ao site.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+          O site serve para uma clínica com várias especialidades?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-5">
+          <p>
+            Sim. Cada especialidade e cada profissional ganham a sua página, com a identidade da clínica em todas elas.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+          Posso publicar conteúdos sobre saúde no site?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-6">
+          <p>
+            Pode, e é uma boa forma de ajudar o paciente. Os textos devem ser educativos, sem autopromoção exagerada, e a estrutura do site pode ser preparada para isso desde o início.
           </p>
         </div>
       </div>
 
     </div>
-  </section>
-
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>VEJA TAMBÉM</span>
-      <h2>Outras <br> <span>páginas.</span></h2>
-      <div class="title-line"></div>
-    </div>
-
-    <div class="related-grid">
-      <a href="criacao-de-sites.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Criação de Sites</h3>
-        <p>Site institucional para apresentar sua empresa, seus serviços e seus canais de contato.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-
-      <a href="landing-pages.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Landing Pages</h3>
-        <p>Página com um único objetivo, feita para receber o tráfego de anúncios e gerar contatos.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-
-      <a href="portfolio.html" class="related-card">
-        <span class="related-label">TRABALHOS</span>
-        <h3>Portfólio</h3>
-        <p>Veja projetos desenvolvidos pela NunesWebStudio para diferentes negócios.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-    </div>
-
-    <a href="/" class="cta-link page-more">
-      <span>Voltar para a página inicial</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
   </section>
 
   <section class="cta page-cta reveal">
@@ -389,20 +566,31 @@
       <span>CONTATO</span>
 
       <h2>
-        Vamos apresentar <br>
-        <span>o seu consultório?</span>
+        Vamos apresentar o seu <br>
+        <span>trabalho com cuidado.</span>
       </h2>
 
       <div class="title-line"></div>
 
       <p>
-        Conte sobre a sua especialidade e como você atende. Eu retorno com uma proposta de site pensada para a área da saúde.
+        Conte qual é a sua especialidade e como você atende hoje. Eu retorno com uma proposta de site para o seu consultório ou a sua clínica.
       </p>
     </div>
 
-    <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20m%C3%A9dicos%20e%20cl%C3%ADnicas%20e%20quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20consult%C3%B3rio." target="_blank" rel="noopener" class="btn cta-btn">
+    <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20m%C3%A9dicos%20e%20cl%C3%ADnicas%20e%20quero%20conversar%20sobre%20um%20site." target="_blank" rel="noopener" class="btn cta-btn">
       Conversar no WhatsApp
     </a>
+
+    <p class="cta-related">
+      Veja também:
+      <a href="criacao-de-sites.html">Criação de Sites</a>
+      <span aria-hidden="true">·</span>
+      <a href="landing-pages.html">Landing Pages</a>
+      <span aria-hidden="true">·</span>
+      <a href="segmentos.html">Todos os segmentos</a>
+      <span aria-hidden="true">·</span>
+      <a href="/">Página inicial</a>
+    </p>
 
   </section>
 
@@ -421,8 +609,7 @@
         <nav class="foot-nav" aria-label="Rodapé">
           <a href="/" class="foot-nav-link">Início</a>
           <a href="/#servicos" class="foot-nav-link">Serviços</a>
-          <a href="portfolio.html" class="foot-nav-link">Portfólio</a>
-          <a href="como-funciona.html" class="foot-nav-link">Como Funciona</a>
+          <a href="projetos.html" class="foot-nav-link">Projetos</a>
           <a href="/#contato" class="foot-nav-link">Contato</a>
         </nav>
 
@@ -444,11 +631,11 @@
               <a href="sites-para-medicos.html" class="foot-link">Médicos e Clínicas</a>
               <a href="sites-para-advogados.html" class="foot-link">Advogados</a>
               <a href="sites-para-imobiliarias.html" class="foot-link">Imobiliárias</a>
+              <a href="segmentos.html" class="foot-link">Todos os segmentos</a>
             </div>
             <div class="foot-col">
               <p class="foot-label">Links</p>
-              <a href="portfolio.html" class="foot-link">Portfólio</a>
-              <a href="como-funciona.html" class="foot-link">Como funciona</a>
+              <a href="projetos.html" class="foot-link">Projetos</a>
               <a href="politica-de-privacidade.pdf" target="_blank" rel="noopener" class="foot-link">Política de privacidade</a>
             </div>
             <div class="foot-col">

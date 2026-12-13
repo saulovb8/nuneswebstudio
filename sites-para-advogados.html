@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sites para Advogados | NunesWebStudio</title>
   <meta name="description" content="Sites para advogados e escritórios de advocacia com áreas de atuação, perfil dos sócios e contato direto, em linguagem sóbria e dentro das regras da OAB.">
+
   <link rel="canonical" href="https://nuneswebstudio.com.br/sites-para-advogados.html">
 
   <meta property="og:title" content="Sites para Advogados | NunesWebStudio">
@@ -22,30 +23,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <!-- Trilha da página nos resultados do Google -->
+  <!-- Trilha da página para o Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Início",
-        "item": "https://nuneswebstudio.com.br/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Segmentos",
-        "item": "https://nuneswebstudio.com.br/#para-quem"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Advogados",
-        "item": "https://nuneswebstudio.com.br/sites-para-advogados.html"
-      }
+      { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://nuneswebstudio.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "Segmentos", "item": "https://nuneswebstudio.com.br/segmentos.html" },
+      { "@type": "ListItem", "position": 3, "name": "Advogados", "item": "https://nuneswebstudio.com.br/sites-para-advogados.html" }
     ]
   }
   </script>
@@ -61,15 +47,24 @@
     <nav class="nav" id="site-nav" aria-label="Navegação principal">
       <a href="/">INÍCIO</a>
       <div class="nav-item">
-        <a href="/#servicos">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-sub">
-          <a href="criacao-de-sites.html">Criação de Sites</a>
-          <a href="landing-pages.html">Landing Pages</a>
-          <a href="lojas-virtuais.html">Lojas Virtuais</a>
+        <a href="/#servicos" class="active">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-sub nav-mega">
+          <div class="nav-mega-col">
+            <p class="nav-mega-label">Serviços</p>
+            <a href="criacao-de-sites.html"><span class="nav-mega-name">Criação de Sites</span><span class="nav-mega-desc">Site institucional completo</span></a>
+            <a href="landing-pages.html"><span class="nav-mega-name">Landing Pages</span><span class="nav-mega-desc">Página para anúncios e captação</span></a>
+            <a href="lojas-virtuais.html"><span class="nav-mega-name">Lojas Virtuais</span><span class="nav-mega-desc">Venda online com pagamento</span></a>
+          </div>
+          <div class="nav-mega-col nav-mega-col--seg">
+            <p class="nav-mega-label">Segmentos</p>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html" class="active" aria-current="page">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html" class="nav-mega-all">Ver todos os segmentos</a>
+          </div>
         </div>
       </div>
-      <a href="portfolio.html">PORTFÓLIO</a>
-      <a href="como-funciona.html">COMO FUNCIONA</a>
+      <a href="projetos.html">PROJETOS</a>
       <a href="/#contato">CONTATO</a>
     </nav>
 
@@ -91,14 +86,22 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="mobile-menu-nav" aria-label="Menu">
       <a href="/">Início</a>
-      <a href="/#servicos" class="mobile-menu-parent">Serviços</a>
-      <div class="mobile-menu-sub">
-        <a href="criacao-de-sites.html">Criação de Sites</a>
-        <a href="landing-pages.html">Landing Pages</a>
-        <a href="lojas-virtuais.html">Lojas Virtuais</a>
+      <button type="button" class="mobile-menu-acc active" aria-expanded="false" aria-controls="mobile-menu-servicos">Serviços<svg class="mobile-menu-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mobile-menu-sub" id="mobile-menu-servicos">
+        <div class="mobile-menu-sub-inner">
+          <div class="mobile-menu-sub-list">
+            <a href="criacao-de-sites.html">Criação de Sites</a>
+            <a href="landing-pages.html">Landing Pages</a>
+            <a href="lojas-virtuais.html">Lojas Virtuais</a>
+            <span class="mobile-menu-label">Por segmento</span>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html" class="active" aria-current="page">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html">Ver todos os segmentos</a>
+          </div>
+        </div>
       </div>
-      <a href="portfolio.html">Portfólio</a>
-      <a href="como-funciona.html">Como Funciona</a>
+      <a href="projetos.html">Projetos</a>
       <a href="/#contato">Contato</a>
     </nav>
   </div>
@@ -106,177 +109,361 @@
   <section class="page-hero reveal">
 
     <nav class="breadcrumb" aria-label="Você está aqui">
-      <ol><li><a href="/">Início</a></li><li><a href="/#para-quem">Segmentos</a></li><li aria-current="page">Advogados</li></ol>
+      <ol><li><a href="/">Início</a></li><li><a href="segmentos.html">Segmentos</a></li><li aria-current="page">Advogados</li></ol>
     </nav>
 
-    <span class="page-eyebrow">SEGMENTO · ADVOCACIA</span>
-    <h1>Criação de Sites para <span>Advogados</span></h1>
+    <span class="page-eyebrow">SITES PARA ADVOGADOS</span>
+    <h1 class="page-h1 page-h1--long">Crio sites para advogados que precisam passar <span>confiança antes do primeiro contato.</span></h1>
     <div class="title-line"></div>
-    <p class="page-lead">Quem procura um advogado quer entender rápido se o escritório atua no seu tipo de caso e como falar com ele. Um site sóbrio, organizado e informativo responde a isso sem fugir das regras da OAB.</p>
+    <p class="page-lead">Quem procura um advogado quase sempre pesquisa antes de ligar. O site mostra a sua atuação com clareza e sobriedade, dentro das regras da OAB, e deixa curto o caminho até a conversa.</p>
 
     <div class="hero-actions">
       <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20advogados%20e%20quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20escrit%C3%B3rio." target="_blank" rel="noopener" class="btn">
-        Solicitar orçamento
+        Começar meu projeto
       </a>
-      <a href="portfolio.html" class="btn-secondary">
-        Ver portfólio <span class="btn-arrow" aria-hidden="true">→</span>
+
+      <a href="projetos.html" class="btn-secondary">
+        Ver projetos <span class="btn-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>PARA QUEM É</span>
-      <h2>Para advogados <br> <span>e escritórios.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">A indicação continua importante na advocacia, mas quem recebe uma indicação costuma pesquisar o nome antes de ligar. Um site próprio mostra formação, áreas de atuação e forma de contato com seriedade.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-split">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(02)</span> POR QUE IMPORTA</span>
+        <h2>Por que sua presença <span>digital importa.</span></h2>
+      </div>
+      <p class="sec-intro">Na advocacia, a confiança vem antes da contratação. O site costuma ser o primeiro contato do cliente com o seu trabalho, e ele precisa estar à altura.</p>
     </div>
 
-    <div class="page-cards">
-      <article class="audience-card">
-        <span class="audience-label">AUTÔNOMOS</span>
-        <h3>Advogados que atuam sozinhos</h3>
-        <p>Uma presença profissional com nome, número de inscrição na OAB, áreas de atuação e um canal direto de contato.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-label">ESCRITÓRIOS</span>
-        <h3>Escritórios com mais de um sócio</h3>
-        <p>Página do escritório, perfil de cada advogado e áreas de atuação organizadas por especialidade.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-label">CONTEÚDO</span>
-        <h3>Quem quer publicar conteúdo jurídico</h3>
-        <p>Espaço para artigos informativos que explicam direitos e ajudam o escritório a ser encontrado nas buscas.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>CUIDADOS DA ÁREA</span>
-      <h2>Dentro das <br> <span>regras da OAB.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Na advocacia, a publicidade tem caráter informativo, conforme o Código de Ética e as normas da OAB. O site é planejado com esse cuidado, e a revisão final do conteúdo é sempre do advogado responsável.</p>
-    </div>
-
-    <div class="why-grid page-cards">
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">01</span>
-        <h3>Sem captação de clientela</h3>
-        <p>Nada de promoções, preços em destaque ou chamadas como “ganhe sua causa”. O texto informa, não oferece.</p>
-      </article>
-
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">02</span>
-        <h3>Sem promessa de resultado</h3>
-        <p>Nenhuma menção a causas ganhas, valores obtidos ou garantia de sucesso no processo.</p>
-      </article>
-
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">03</span>
-        <h3>Linguagem sóbria</h3>
-        <p>Visual discreto e textos objetivos, com o nome e o número de inscrição na OAB de cada advogado.</p>
-      </article>
+      <ol class="num-list reveal">
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">01</span>
+          <div>
+            <h3>Seu nome é pesquisado</h3>
+            <p>Indicações continuam importantes, mas quem recebe o seu nome vai procurá-lo no Google antes de ligar. O site é o que essa pessoa encontra.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">02</span>
+          <div>
+            <h3>Cada área de atuação explicada</h3>
+            <p>O visitante entende se você atende o caso dele sem precisar perguntar. Isso economiza o seu tempo e organiza os contatos.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">03</span>
+          <div>
+            <h3>Informação, não propaganda</h3>
+            <p>Conteúdo informativo é permitido pela OAB. Textos que explicam direitos e procedimentos mostram conhecimento sem mercantilizar a profissão.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">04</span>
+          <div>
+            <h3>Credenciais à vista</h3>
+            <p>Nome, número de inscrição na OAB, formação e trajetória ficam visíveis, como as regras pedem e como o cliente espera.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">05</span>
+          <div>
+            <h3>Contato discreto e direto</h3>
+            <p>WhatsApp, telefone e endereço do escritório sempre à mão, para o primeiro contato acontecer sem esforço.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>INCLUÍDO</span>
-      <h2>O que <br> <span>está incluído.</span></h2>
-      <div class="title-line"></div>
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(03)</span> ÁREAS DE ATUAÇÃO</span>
+        <h2>Feito para a sua <span>área de atuação.</span></h2>
+      </div>
+      <p class="sec-intro">Cada área do Direito tem um público diferente e uma forma própria de falar com ele. A estrutura e o texto do site acompanham a sua.</p>
     </div>
 
-    <ul class="include-grid">
+    <div class="area-grid reveal">
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17M7.5 20.5h9M5 7h14M5 7l-2.8 6a2.8 2.8 0 0 0 5.6 0L5 7zM19 7l-2.8 6a2.8 2.8 0 0 0 5.6 0L19 7z"/></svg></span>
+        <h3>Advogado trabalhista</h3>
+        <p>Para quem atende trabalhadores ou empresas: linguagem direta, direitos mais procurados explicados e contato fácil.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.6c-.5-1-1.5-1.6-2.6-1.6-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2.1-.6-2.6-1.6M12 6.5V8M12 16v1.5"/></svg></span>
+        <h3>Advogado tributarista</h3>
+        <p>Público empresarial, que espera precisão. Serviços explicados com clareza técnica, sem excesso de jargão.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></span>
+        <h3>Direito de família</h3>
+        <p>Assuntos delicados pedem um tom acolhedor e discreto, e um primeiro contato reservado.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M8.5 7V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5V7M3.5 12.5h17"/></svg></span>
+        <h3>Direito empresarial</h3>
+        <p>Contratos, societário e consultoria preventiva apresentados como um acompanhamento contínuo.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5l8-2v17M12 9h8v11M7 8h2M7 12h2M7 16h2M15 13h2M15 16h2M3 20h18"/></svg></span>
+        <h3>Escritório de advocacia</h3>
+        <p>Várias áreas e vários sócios: cada área com a sua página e cada advogado com o seu perfil.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></span>
+        <h3>Advogado em início de carreira</h3>
+        <p>Um site enxuto, que apresenta você e a sua atuação com seriedade desde os primeiros clientes.</p>
+      </article>
+    </div>
+
+    <p class="area-more">Sua área não está aqui? <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20advogados%20e%20quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20escrit%C3%B3rio." target="_blank" rel="noopener">Me conte pelo WhatsApp</a></p>
+  </section>
+
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(04)</span> ERROS COMUNS</span>
+        <h2>Por que tantos sites <span>de advocacia falham.</span></h2>
+      </div>
+      <p class="sec-intro">Quase sempre o problema não é o visual. É a falta de clareza: o visitante não entende o que o escritório faz e vai embora antes de entrar em contato.</p>
+    </div>
+
+    <div class="fail-grid reveal">
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Título genérico</h3>
+        <p>Frases como “excelência jurídica” não dizem a área nem a cidade de atuação.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Áreas misturadas</h3>
+        <p>Todas as áreas numa lista só, sem explicar o que cada uma resolve.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Sem versão para celular</h3>
+        <p>Texto pequeno e botões difíceis de tocar justamente onde o cliente mais pesquisa.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Carregamento lento</h3>
+        <p>Imagens pesadas fazem o visitante desistir antes de a página abrir.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>OAB escondida</h3>
+        <p>Número de inscrição ausente ou difícil de achar.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Promessa de resultado</h3>
+        <p>Frases que prometem ganhar a causa, proibidas pelas regras de publicidade da OAB.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Contato escondido</h3>
+        <p>WhatsApp e telefone só no rodapé, depois de muita rolagem.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Linguagem difícil</h3>
+        <p>Termos técnicos demais para quem só quer saber se tem um caso.</p>
+      </article>
+    </div>
+
+    <p class="fail-close reveal">O cliente decide em poucos segundos se continua na página. <strong>Clareza é o que faz ele ficar.</strong></p>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(05)</span> O QUE VOCÊ RECEBE</span>
+        <h2>O que você <span>recebe.</span></h2>
+      </div>
+      <p class="sec-intro">Um site completo para o escritório, pronto para ser encontrado e para receber contatos.</p>
+    </div>
+
+    <ul class="include-grid reveal">
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Áreas de atuação</h3>
-        <p>Uma seção ou página para cada área, explicando em linguagem simples os assuntos que o escritório atende.</p>
+        <h3>Design sob medida</h3>
+        <p>Visual sóbrio, criado a partir da identidade do escritório, sem modelo pronto.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Página para cada área de atuação</h3>
+        <p>Texto informativo sobre o que cada área resolve e para quem.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Perfil dos advogados</h3>
-        <p>Formação, número de inscrição na OAB e áreas de atuação de cada profissional.</p>
+        <p>Foto, formação, trajetória e número de inscrição na OAB de cada profissional.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Contato direto</h3>
-        <p>WhatsApp, e-mail e telefone em destaque, com uma mensagem inicial neutra.</p>
-      </li>
-      <li class="include-item">
-        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Endereço e atendimento</h3>
-        <p>Localização do escritório, horários e a informação se o atendimento também é online.</p>
-      </li>
-      <li class="include-item">
-        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Blog jurídico opcional</h3>
-        <p>Estrutura para publicar artigos informativos, que ajudam o escritório a aparecer em mais buscas.</p>
+        <h3>WhatsApp e contato direto</h3>
+        <p>Botões de contato visíveis em todas as páginas, com mensagem inicial pronta.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Versão para celular</h3>
-        <p>O site funciona bem no celular, onde muitas pessoas fazem a primeira pesquisa.</p>
+        <p>Todas as telas revisadas no celular, no tablet e no computador.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>SEO básico</h3>
-        <p>Título e descrição em cada página, para o Google entender cada área de atuação.</p>
+        <h3>Estrutura para o Google</h3>
+        <p>Títulos, descrições e organização das páginas preparados para a busca.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Design sóbrio</h3>
-        <p>Visual discreto e com a identidade do escritório, pensado para transmitir seriedade.</p>
+        <h3>Velocidade</h3>
+        <p>Imagens otimizadas e código leve para a página abrir rápido.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Textos aprovados por você</h3>
+        <p>A redação é feita junto com você, que dá a palavra final sobre o conteúdo.</p>
       </li>
     </ul>
   </section>
 
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>COMO FUNCIONA</span>
-      <h2>Como <br> <span>funciona.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Cada texto é escrito com os cuidados da advocacia e aprovado por você.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(06)</span> QUEM FAZ</span>
+        <h2>Com quem você <span>vai trabalhar.</span></h2>
+      </div>
     </div>
 
-    <div class="why-grid page-steps">
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 01</span>
-        <h3>Conversa sobre o escritório</h3>
-        <p>Áreas de atuação, público e como o primeiro contato acontece hoje.</p>
-      </article>
+    <div class="who reveal">
+      <div class="who-photo">
+        <img src="foto-saulo.jpg" alt="Saulo Nunes, desenvolvedor web da NunesWebStudio" width="1080" height="1440" loading="lazy" decoding="async">
+      </div>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 02</span>
-        <h3>Textos informativos</h3>
-        <p>As áreas de atuação são descritas de forma clara, sem linguagem de venda.</p>
-      </article>
+      <div class="who-text">
+        <p class="who-name">Saulo Nunes <span>Fundador da NunesWebStudio</span></p>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 03</span>
-        <h3>Design e desenvolvimento</h3>
-        <p>Visual discreto, com a identidade do escritório, testado no celular e no computador.</p>
-      </article>
+        <p>
+          Sou Saulo Nunes, desenvolvedor web e fundador da NunesWebStudio.
+          Transformo ideias e negócios em experiências digitais profissionais,
+          criadas para transmitir confiança, valorizar a marca e gerar novas oportunidades.
+        </p>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 04</span>
-        <h3>Revisão e publicação</h3>
-        <p>Você confere cada texto antes de o site ir ao ar no domínio do escritório.</p>
-      </article>
+        <p>
+          Desenvolvo sites corporativos, landing pages, E-commerce e sistemas web
+          personalizados para empresas que entendem que sua presença digital precisa
+          fazer mais do que simplesmente existir — ela precisa representar o nível
+          do negócio.
+        </p>
+
+        <p>
+          Cada projeto combina design premium, copy estratégica e desenvolvimento
+          cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos
+          de cada empresa.
+        </p>
+
+        <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20advogados%20e%20quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20escrit%C3%B3rio." target="_blank" rel="noopener" class="cta-link">
+          <span>Conversar no WhatsApp</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(07)</span> PROJETOS</span>
+        <h2>Alguns projetos <span>que entreguei.</span></h2>
+      </div>
+      <p class="sec-intro">Projetos reais desenvolvidos pela NunesWebStudio. Nenhum deles é da advocacia ainda, mas todos mostram o padrão de design e de cuidado de cada entrega.</p>
     </div>
 
-    <a href="como-funciona.html" class="cta-link page-more">
-      <span>Ver o processo completo</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="proj-grid reveal">
+      <a href="projetos.html#odonto-prime" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/odonto-prime-mockup.webp" alt="Site da Odonto Prime exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Odonto Prime</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#helena-duarte" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/helena-duarte-mockup.webp" alt="Site da Dra. Helena Duarte exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Dra. Helena Duarte</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#nuneswebstudio" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/nuneswebstudio-mockup.webp" alt="Site da NunesWebStudio exibido em um MacBook e em um iPhone" width="1440" height="1080" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Identidade visual · Site institucional</span>
+          <span class="proj-name">NunesWebStudio</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+    </div>
+
+    <a href="projetos.html" class="cta-link page-more">
+      <span>Ver todos os projetos</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </section>
 
-  <section class="faq-section page-faq reveal">
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(08)</span> PROCESSO</span>
+        <h2>Do briefing <span>ao ar.</span></h2>
+      </div>
+      <p class="sec-intro">Todo site passa pelas mesmas etapas. Na advocacia, a etapa de texto recebe atenção especial: você revisa e aprova tudo antes da publicação.</p>
+    </div>
+
+    <ol class="steps-grid reveal">
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">01</span>
+        <h3>Conversa inicial</h3>
+        <p>Uma conversa pelo WhatsApp ou por chamada para entender o seu negócio, o que você precisa e se o projeto faz sentido para os dois lados.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">02</span>
+        <h3>Briefing</h3>
+        <p>Você responde a um roteiro de perguntas sobre público, serviços, diferenciais e referências. É a base de todas as decisões do projeto.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">03</span>
+        <h3>Estrutura e texto</h3>
+        <p>Defino as seções, a ordem das informações e os textos de cada parte, no tom certo para quem vai visitar a página. Você revisa e aprova.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">04</span>
+        <h3>Design</h3>
+        <p>O visual é criado sob medida para a sua marca. Você vê o layout antes do desenvolvimento e aprova ou pede ajustes.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">05</span>
+        <h3>Desenvolvimento</h3>
+        <p>A página é programada, revisada no celular, no tablet e no computador e otimizada para abrir rápido.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">06</span>
+        <h3>Publicação</h3>
+        <p>O site vai ao ar no seu domínio, com a base para o Google configurada e as orientações para os próximos passos.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="faq-section page-faq page-section--graphite reveal">
     <div class="faq-title">
       <span>FAQ</span>
       <h2>Perguntas <br><span>frequentes.</span></h2>
@@ -287,93 +474,83 @@
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
-          Advogado pode ter site?
+          O site segue as regras de publicidade da OAB?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-1">
           <p>
-            Pode. As normas da OAB permitem a publicidade de caráter informativo, inclusive em sites, desde que sem captação de clientela, sem mercantilização e sem promessa de resultado.
+            Sim. O projeto é pensado dentro do Provimento 205/2021 e do Código de Ética e Disciplina da OAB: conteúdo informativo, linguagem sóbria, sem promessa de resultado e com a sua inscrição visível. Como profissional responsável, você revisa e aprova todo o conteúdo antes da publicação.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
-          Posso divulgar os honorários no site?
+          Posso divulgar valores de honorários no site?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-2">
           <p>
-            Não. As regras de publicidade da OAB não permitem anunciar preços, gratuidade ou formas de pagamento. Por isso o site não mostra honorários; o assunto fica para o atendimento.
+            Não. As regras de publicidade da advocacia não permitem divulgar valores de honorários como forma de atrair clientes. O site apresenta a sua atuação e convida para o contato, e os valores ficam para a conversa com o cliente.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
-          O site pode ter um blog?
+          Posso falar sobre casos que ganhei?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-3">
           <p>
-            Sim. Artigos que explicam direitos e procedimentos são permitidos quando têm caráter informativo, e ajudam o escritório a ser encontrado por quem pesquisa o assunto.
+            Não como propaganda. Usar casos concretos e resultados para atrair clientes não é permitido. O que funciona bem é explicar, de forma geral, os tipos de situação em que você atua.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
-          Quem é responsável pelo conteúdo do site?
+          O site serve para um escritório com vários sócios?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-4">
           <p>
-            A responsabilidade pela publicidade é do advogado ou da sociedade de advogados. Eu cuido da estrutura, do design e da redação com os cuidados da área, e você aprova cada texto antes da publicação.
+            Sim. Cada sócio pode ter o seu perfil e cada área de atuação a sua página, com a identidade do escritório em todas elas.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+          Posso publicar artigos no site?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-5">
+          <p>
+            Pode. Artigos informativos são uma forma permitida de mostrar conhecimento e ajudam o site a ser encontrado no Google. A estrutura pode ser preparada para isso desde o início.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+          O que eu preciso ter em mãos para começar?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-6">
+          <p>
+            O número de inscrição na OAB, as áreas em que você atua, uma foto profissional e, se tiver, o logotipo do escritório. O resto é levantado no briefing.
           </p>
         </div>
       </div>
 
     </div>
-  </section>
-
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>VEJA TAMBÉM</span>
-      <h2>Outras <br> <span>páginas.</span></h2>
-      <div class="title-line"></div>
-    </div>
-
-    <div class="related-grid">
-      <a href="criacao-de-sites.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Criação de Sites</h3>
-        <p>Site institucional para apresentar sua empresa, seus serviços e seus canais de contato.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-
-      <a href="sites-para-medicos.html" class="related-card">
-        <span class="related-label">SEGMENTO</span>
-        <h3>Sites para Médicos e Clínicas</h3>
-        <p>Para médicos, dentistas e clínicas, dentro das regras do CFM e do CFO.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-
-      <a href="portfolio.html" class="related-card">
-        <span class="related-label">TRABALHOS</span>
-        <h3>Portfólio</h3>
-        <p>Veja projetos desenvolvidos pela NunesWebStudio para diferentes negócios.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-    </div>
-
-    <a href="/" class="cta-link page-more">
-      <span>Voltar para a página inicial</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
   </section>
 
   <section class="cta page-cta reveal">
@@ -389,20 +566,31 @@
       <span>CONTATO</span>
 
       <h2>
-        Vamos apresentar <br>
-        <span>o seu escritório?</span>
+        Seu escritório com a <br>
+        <span>apresentação que merece.</span>
       </h2>
 
       <div class="title-line"></div>
 
       <p>
-        Conte quais áreas você atende e como o escritório trabalha. Eu retorno com uma proposta de site para advocacia.
+        Conte como é a sua atuação e quem você atende. Eu retorno com uma proposta de site para o seu escritório.
       </p>
     </div>
 
     <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20advogados%20e%20quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20escrit%C3%B3rio." target="_blank" rel="noopener" class="btn cta-btn">
       Conversar no WhatsApp
     </a>
+
+    <p class="cta-related">
+      Veja também:
+      <a href="sites-para-medicos.html">Sites para Médicos e Clínicas</a>
+      <span aria-hidden="true">·</span>
+      <a href="sites-para-imobiliarias.html">Sites para Imobiliárias</a>
+      <span aria-hidden="true">·</span>
+      <a href="segmentos.html">Todos os segmentos</a>
+      <span aria-hidden="true">·</span>
+      <a href="/">Página inicial</a>
+    </p>
 
   </section>
 
@@ -421,8 +609,7 @@
         <nav class="foot-nav" aria-label="Rodapé">
           <a href="/" class="foot-nav-link">Início</a>
           <a href="/#servicos" class="foot-nav-link">Serviços</a>
-          <a href="portfolio.html" class="foot-nav-link">Portfólio</a>
-          <a href="como-funciona.html" class="foot-nav-link">Como Funciona</a>
+          <a href="projetos.html" class="foot-nav-link">Projetos</a>
           <a href="/#contato" class="foot-nav-link">Contato</a>
         </nav>
 
@@ -444,11 +631,11 @@
               <a href="sites-para-medicos.html" class="foot-link">Médicos e Clínicas</a>
               <a href="sites-para-advogados.html" class="foot-link">Advogados</a>
               <a href="sites-para-imobiliarias.html" class="foot-link">Imobiliárias</a>
+              <a href="segmentos.html" class="foot-link">Todos os segmentos</a>
             </div>
             <div class="foot-col">
               <p class="foot-label">Links</p>
-              <a href="portfolio.html" class="foot-link">Portfólio</a>
-              <a href="como-funciona.html" class="foot-link">Como funciona</a>
+              <a href="projetos.html" class="foot-link">Projetos</a>
               <a href="politica-de-privacidade.pdf" target="_blank" rel="noopener" class="foot-link">Política de privacidade</a>
             </div>
             <div class="foot-col">

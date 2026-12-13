@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sites para Imobiliárias | NunesWebStudio</title>
   <meta name="description" content="Sites para imobiliárias e corretores com vitrine de imóveis, filtros de busca, galeria de fotos e contato pelo WhatsApp direto na página de cada imóvel.">
+
   <link rel="canonical" href="https://nuneswebstudio.com.br/sites-para-imobiliarias.html">
 
   <meta property="og:title" content="Sites para Imobiliárias | NunesWebStudio">
@@ -22,30 +23,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <!-- Trilha da página nos resultados do Google -->
+  <!-- Trilha da página para o Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Início",
-        "item": "https://nuneswebstudio.com.br/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Segmentos",
-        "item": "https://nuneswebstudio.com.br/#para-quem"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Imobiliárias",
-        "item": "https://nuneswebstudio.com.br/sites-para-imobiliarias.html"
-      }
+      { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://nuneswebstudio.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "Segmentos", "item": "https://nuneswebstudio.com.br/segmentos.html" },
+      { "@type": "ListItem", "position": 3, "name": "Imobiliárias", "item": "https://nuneswebstudio.com.br/sites-para-imobiliarias.html" }
     ]
   }
   </script>
@@ -61,15 +47,24 @@
     <nav class="nav" id="site-nav" aria-label="Navegação principal">
       <a href="/">INÍCIO</a>
       <div class="nav-item">
-        <a href="/#servicos">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-sub">
-          <a href="criacao-de-sites.html">Criação de Sites</a>
-          <a href="landing-pages.html">Landing Pages</a>
-          <a href="lojas-virtuais.html">Lojas Virtuais</a>
+        <a href="/#servicos" class="active">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-sub nav-mega">
+          <div class="nav-mega-col">
+            <p class="nav-mega-label">Serviços</p>
+            <a href="criacao-de-sites.html"><span class="nav-mega-name">Criação de Sites</span><span class="nav-mega-desc">Site institucional completo</span></a>
+            <a href="landing-pages.html"><span class="nav-mega-name">Landing Pages</span><span class="nav-mega-desc">Página para anúncios e captação</span></a>
+            <a href="lojas-virtuais.html"><span class="nav-mega-name">Lojas Virtuais</span><span class="nav-mega-desc">Venda online com pagamento</span></a>
+          </div>
+          <div class="nav-mega-col nav-mega-col--seg">
+            <p class="nav-mega-label">Segmentos</p>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html" class="active" aria-current="page">Imobiliárias</a>
+            <a href="segmentos.html" class="nav-mega-all">Ver todos os segmentos</a>
+          </div>
         </div>
       </div>
-      <a href="portfolio.html">PORTFÓLIO</a>
-      <a href="como-funciona.html">COMO FUNCIONA</a>
+      <a href="projetos.html">PROJETOS</a>
       <a href="/#contato">CONTATO</a>
     </nav>
 
@@ -91,14 +86,22 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="mobile-menu-nav" aria-label="Menu">
       <a href="/">Início</a>
-      <a href="/#servicos" class="mobile-menu-parent">Serviços</a>
-      <div class="mobile-menu-sub">
-        <a href="criacao-de-sites.html">Criação de Sites</a>
-        <a href="landing-pages.html">Landing Pages</a>
-        <a href="lojas-virtuais.html">Lojas Virtuais</a>
+      <button type="button" class="mobile-menu-acc active" aria-expanded="false" aria-controls="mobile-menu-servicos">Serviços<svg class="mobile-menu-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mobile-menu-sub" id="mobile-menu-servicos">
+        <div class="mobile-menu-sub-inner">
+          <div class="mobile-menu-sub-list">
+            <a href="criacao-de-sites.html">Criação de Sites</a>
+            <a href="landing-pages.html">Landing Pages</a>
+            <a href="lojas-virtuais.html">Lojas Virtuais</a>
+            <span class="mobile-menu-label">Por segmento</span>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html" class="active" aria-current="page">Imobiliárias</a>
+            <a href="segmentos.html">Ver todos os segmentos</a>
+          </div>
+        </div>
       </div>
-      <a href="portfolio.html">Portfólio</a>
-      <a href="como-funciona.html">Como Funciona</a>
+      <a href="projetos.html">Projetos</a>
       <a href="/#contato">Contato</a>
     </nav>
   </div>
@@ -106,177 +109,361 @@
   <section class="page-hero reveal">
 
     <nav class="breadcrumb" aria-label="Você está aqui">
-      <ol><li><a href="/">Início</a></li><li><a href="/#para-quem">Segmentos</a></li><li aria-current="page">Imobiliárias</li></ol>
+      <ol><li><a href="/">Início</a></li><li><a href="segmentos.html">Segmentos</a></li><li aria-current="page">Imobiliárias</li></ol>
     </nav>
 
-    <span class="page-eyebrow">SEGMENTO · MERCADO IMOBILIÁRIO</span>
-    <h1>Criação de Sites para <span>Imobiliárias</span></h1>
+    <span class="page-eyebrow">SITES PARA IMOBILIÁRIAS</span>
+    <h1 class="page-h1 page-h1--long">Crio sites para imobiliárias e corretores que querem <span>uma vitrine própria de imóveis.</span></h1>
     <div class="title-line"></div>
-    <p class="page-lead">Um site próprio coloca os seus imóveis em uma vitrine com a sua marca, onde o cliente filtra, vê as fotos e chama o corretor sobre o imóvel certo, sem dividir a tela com outras imobiliárias.</p>
+    <p class="page-lead">Nos portais, o seu imóvel aparece ao lado do concorrente. No seu site, o cliente vê só a sua carteira, com fotos, filtros e contato direto por imóvel.</p>
 
     <div class="hero-actions">
       <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20imobili%C3%A1rias%20e%20quero%20conversar%20sobre%20um%20site%20para%20os%20meus%20im%C3%B3veis." target="_blank" rel="noopener" class="btn">
-        Solicitar orçamento
+        Começar meu projeto
       </a>
-      <a href="portfolio.html" class="btn-secondary">
-        Ver portfólio <span class="btn-arrow" aria-hidden="true">→</span>
+
+      <a href="projetos.html" class="btn-secondary">
+        Ver projetos <span class="btn-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>PARA QUEM É</span>
-      <h2>Para imobiliárias <br> <span>e corretores.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Os portais de anúncios ajudam a ser visto, mas lá o seu imóvel aparece ao lado dos de outras imobiliárias. No site próprio, o cliente navega só pela sua carteira e fala direto com a sua equipe.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-split">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(02)</span> POR QUE IMPORTA</span>
+        <h2>Por que sua presença <span>digital importa.</span></h2>
+      </div>
+      <p class="sec-intro">Quem procura imóvel compara muito antes de visitar. Um site próprio coloca a sua carteira e a sua marca no centro dessa comparação.</p>
     </div>
 
-    <div class="page-cards">
-      <article class="audience-card">
-        <span class="audience-label">IMOBILIÁRIAS</span>
-        <h3>Imobiliárias de venda e locação</h3>
-        <p>Vitrine completa, com os imóveis separados por finalidade, tipo e bairro.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-label">CORRETORES</span>
-        <h3>Corretores autônomos</h3>
-        <p>Um site enxuto com a sua carteira de imóveis, o seu CRECI e um contato direto.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-label">LANÇAMENTOS</span>
-        <h3>Lançamentos e empreendimentos</h3>
-        <p>Página dedicada a um empreendimento, com plantas, localização e cadastro de interessados.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>CUIDADOS DA ÁREA</span>
-      <h2>Detalhes que <br> <span>fazem diferença.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Num site de imóveis, a confiança vem de informações corretas e atualizadas. Alguns cuidados entram no projeto desde o início.</p>
-    </div>
-
-    <div class="why-grid page-cards">
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">01</span>
-        <h3>CRECI visível</h3>
-        <p>O número de inscrição no CRECI da imobiliária ou do corretor aparece no site e nos anúncios.</p>
-      </article>
-
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">02</span>
-        <h3>Carteira sempre atualizada</h3>
-        <p>Imóvel vendido ou alugado precisa sair da vitrine rápido, sem depender de terceiros para isso.</p>
-      </article>
-
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">03</span>
-        <h3>Fotos leves</h3>
-        <p>Galerias com muitas fotos são otimizadas para não deixar o site lento no celular.</p>
-      </article>
+      <ol class="num-list reveal">
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">01</span>
+          <div>
+            <h3>Uma vitrine que é sua</h3>
+            <p>No portal, o anúncio divide a tela com outras imobiliárias. No seu site, o cliente vê só os seus imóveis.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">02</span>
+          <div>
+            <h3>Contato que chega para você</h3>
+            <p>Cada imóvel tem o seu botão de WhatsApp, com o código do imóvel já na mensagem.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">03</span>
+          <div>
+            <h3>Marca em destaque</h3>
+            <p>O site reforça o nome da imobiliária a cada visita, coisa que o portal não faz.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">04</span>
+          <div>
+            <h3>Um link para cada imóvel</h3>
+            <p>Cada imóvel tem um endereço próprio, que pode ser usado em anúncios, no Instagram e no WhatsApp.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">05</span>
+          <div>
+            <h3>Credibilidade com o CRECI</h3>
+            <p>O número do CRECI e os dados da imobiliária visíveis mostram que há um negócio registrado por trás.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>INCLUÍDO</span>
-      <h2>O que <br> <span>está incluído.</span></h2>
-      <div class="title-line"></div>
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(03)</span> PARA QUEM É</span>
+        <h2>Feito para o <span>seu tipo de negócio.</span></h2>
+      </div>
+      <p class="sec-intro">Uma imobiliária com uma carteira grande e um corretor que trabalha sozinho precisam de sites diferentes. O projeto parte do tamanho e do foco da sua carteira.</p>
     </div>
 
-    <ul class="include-grid">
+    <div class="area-grid reveal">
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5l8-2v17M12 9h8v11M7 8h2M7 12h2M7 16h2M15 13h2M15 16h2M3 20h18"/></svg></span>
+        <h3>Imobiliária</h3>
+        <p>Venda e locação, filtros completos e uma forma simples de cadastrar e retirar imóveis.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></span>
+        <h3>Corretor autônomo</h3>
+        <p>Um site enxuto com a sua carteira, o seu CRECI e o seu contato em destaque.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20.5V10l5-3.5L15 10v10.5M3.5 20.5h17M8 13h4M8 16.5h4M18 3.5v17M15 6h6"/></svg></span>
+        <h3>Lançamentos</h3>
+        <p>Uma página para cada empreendimento, com plantas, diferenciais e contato de interesse.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4"/><path d="M10.8 12.7 19.5 4M16 7.5l2.5 2.5M13.8 9.7l2 2"/></svg></span>
+        <h3>Locação</h3>
+        <p>Valores, condições e disponibilidade organizados para quem procura alugar.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-6.5-5.8-6.5-10.5a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10.5-6.5 10.5z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+        <h3>Terrenos e imóveis rurais</h3>
+        <p>Localização, metragem e acesso explicados com mapa e fotos da área.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5v17h16.5M8.5 16v-4M12.5 16V8.5M16.5 16v-6"/></svg></span>
+        <h3>Administração de imóveis</h3>
+        <p>Uma página para apresentar o serviço de administração aos proprietários.</p>
+      </article>
+    </div>
+
+    <p class="area-more">Trabalha com outro tipo de imóvel? <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20imobili%C3%A1rias%20e%20quero%20conversar%20sobre%20um%20site%20para%20os%20meus%20im%C3%B3veis." target="_blank" rel="noopener">Me conte pelo WhatsApp</a></p>
+  </section>
+
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(04)</span> ERROS COMUNS</span>
+        <h2>Por que tantos sites <span>de imobiliária falham.</span></h2>
+      </div>
+      <p class="sec-intro">O cliente chega procurando um imóvel específico. Se não encontra rápido, volta para o portal.</p>
+    </div>
+
+    <div class="fail-grid reveal">
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Busca sem filtros</h3>
+        <p>Sem filtrar por bairro, tipo e faixa de preço, o cliente desiste de procurar.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Imóveis desatualizados</h3>
+        <p>Imóvel vendido continua no ar e o cliente perde a confiança.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Fotos ruins ou poucas</h3>
+        <p>Imagens escuras, pequenas ou fora de ordem não mostram o imóvel.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Sem versão para celular</h3>
+        <p>Galeria difícil de navegar no aparelho em que o cliente mais procura.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Carregamento lento</h3>
+        <p>Muitas fotos sem otimização deixam a página pesada.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Contato genérico</h3>
+        <p>Um formulário único, que não diz qual imóvel interessou ao cliente.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>CRECI escondido</h3>
+        <p>Registro da imobiliária ou do corretor ausente ou difícil de achar.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Informações pela metade</h3>
+        <p>Sem metragem, vagas, condomínio ou localização, o cliente precisa perguntar tudo.</p>
+      </article>
+    </div>
+
+    <p class="fail-close reveal">O cliente compara vários imóveis em poucos minutos. <strong>Quem informa melhor sai na frente.</strong></p>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(05)</span> O QUE VOCÊ RECEBE</span>
+        <h2>O que você <span>recebe.</span></h2>
+      </div>
+      <p class="sec-intro">Um site completo para a imobiliária, pronto para mostrar a carteira e receber contatos por imóvel.</p>
+    </div>
+
+    <ul class="include-grid reveal">
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Vitrine de imóveis</h3>
-        <p>Cards com foto, preço, bairro, metragem e número de quartos, para o cliente comparar rápido.</p>
+        <h3>Design sob medida</h3>
+        <p>Visual criado a partir da identidade da imobiliária, sem modelo pronto.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Filtros de busca</h3>
-        <p>Busca por finalidade (venda ou locação), tipo de imóvel, bairro e faixa de preço.</p>
+        <h3>Vitrine com filtros</h3>
+        <p>Busca por tipo, bairro, faixa de preço, quartos e finalidade, venda ou locação.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Página de cada imóvel</h3>
-        <p>Galeria de fotos, descrição, características, mapa da região e código do imóvel.</p>
+        <h3>Página para cada imóvel</h3>
+        <p>Galeria de fotos, descrição, características e localização no mapa.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>WhatsApp por imóvel</h3>
-        <p>O botão abre a conversa já com o código do imóvel, e o corretor sabe na hora do que se trata.</p>
+        <p>Botão de contato com o código do imóvel já na mensagem.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Cadastro de imóveis</h3>
-        <p>Uma forma simples de incluir, editar e retirar imóveis da vitrine.</p>
+        <p>Uma forma simples de incluir, editar e retirar imóveis, com orientação na entrega.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>CRECI e dados da imobiliária</h3>
+        <p>Registro, endereço e canais de atendimento visíveis em todas as páginas.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Versão para celular</h3>
-        <p>Fotos e filtros pensados para quem procura imóvel pelo celular.</p>
+        <p>Galerias e filtros pensados para o toque.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>SEO básico</h3>
-        <p>Páginas de imóveis com título e descrição próprios, para aparecerem em buscas por tipo de imóvel e bairro.</p>
-      </li>
-      <li class="include-item">
-        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Design com a sua marca</h3>
-        <p>Visual alinhado à identidade da imobiliária, do topo do site até a página de cada imóvel.</p>
+        <h3>Estrutura para o Google</h3>
+        <p>Cada imóvel com título e descrição próprios, preparados para a busca.</p>
       </li>
     </ul>
   </section>
 
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>COMO FUNCIONA</span>
-      <h2>Como <br> <span>funciona.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">O site é planejado a partir da sua carteira e de como os seus clientes procuram imóveis.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(06)</span> QUEM FAZ</span>
+        <h2>Com quem você <span>vai trabalhar.</span></h2>
+      </div>
     </div>
 
-    <div class="why-grid page-steps">
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 01</span>
-        <h3>Conversa sobre a carteira</h3>
-        <p>Tipos de imóvel, regiões atendidas e como os clientes chegam até você hoje.</p>
-      </article>
+    <div class="who reveal">
+      <div class="who-photo">
+        <img src="foto-saulo.jpg" alt="Saulo Nunes, desenvolvedor web da NunesWebStudio" width="1080" height="1440" loading="lazy" decoding="async">
+      </div>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 02</span>
-        <h3>Estrutura da vitrine</h3>
-        <p>Definimos os filtros, os campos de cada imóvel e páginas especiais, como lançamentos.</p>
-      </article>
+      <div class="who-text">
+        <p class="who-name">Saulo Nunes <span>Fundador da NunesWebStudio</span></p>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 03</span>
-        <h3>Design e cadastro</h3>
-        <p>O site ganha a identidade da imobiliária e os primeiros imóveis são cadastrados.</p>
-      </article>
+        <p>
+          Sou Saulo Nunes, desenvolvedor web e fundador da NunesWebStudio.
+          Transformo ideias e negócios em experiências digitais profissionais,
+          criadas para transmitir confiança, valorizar a marca e gerar novas oportunidades.
+        </p>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 04</span>
-        <h3>Treinamento e publicação</h3>
-        <p>Você aprende a cadastrar novos imóveis e o site vai ao ar no seu domínio.</p>
-      </article>
+        <p>
+          Desenvolvo sites corporativos, landing pages, E-commerce e sistemas web
+          personalizados para empresas que entendem que sua presença digital precisa
+          fazer mais do que simplesmente existir — ela precisa representar o nível
+          do negócio.
+        </p>
+
+        <p>
+          Cada projeto combina design premium, copy estratégica e desenvolvimento
+          cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos
+          de cada empresa.
+        </p>
+
+        <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20sites%20para%20imobili%C3%A1rias%20e%20quero%20conversar%20sobre%20um%20site%20para%20os%20meus%20im%C3%B3veis." target="_blank" rel="noopener" class="cta-link">
+          <span>Conversar no WhatsApp</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(07)</span> PROJETOS</span>
+        <h2>Alguns projetos <span>que entreguei.</span></h2>
+      </div>
+      <p class="sec-intro">Projetos reais desenvolvidos pela NunesWebStudio. Todos mostram o padrão de design, de velocidade e de cuidado de cada entrega.</p>
     </div>
 
-    <a href="como-funciona.html" class="cta-link page-more">
-      <span>Ver o processo completo</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="proj-grid reveal">
+      <a href="projetos.html#odonto-prime" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/odonto-prime-mockup.webp" alt="Site da Odonto Prime exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Odonto Prime</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#helena-duarte" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/helena-duarte-mockup.webp" alt="Site da Dra. Helena Duarte exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Dra. Helena Duarte</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#nuneswebstudio" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/nuneswebstudio-mockup.webp" alt="Site da NunesWebStudio exibido em um MacBook e em um iPhone" width="1440" height="1080" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Identidade visual · Site institucional</span>
+          <span class="proj-name">NunesWebStudio</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+    </div>
+
+    <a href="projetos.html" class="cta-link page-more">
+      <span>Ver todos os projetos</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </section>
 
-  <section class="faq-section page-faq reveal">
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(08)</span> PROCESSO</span>
+        <h2>Do briefing <span>ao ar.</span></h2>
+      </div>
+      <p class="sec-intro">O processo é o mesmo de qualquer site, com uma etapa a mais na entrega: você aprende a cadastrar os seus imóveis.</p>
+    </div>
+
+    <ol class="steps-grid reveal">
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">01</span>
+        <h3>Conversa inicial</h3>
+        <p>Uma conversa pelo WhatsApp ou por chamada para entender o seu negócio, o que você precisa e se o projeto faz sentido para os dois lados.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">02</span>
+        <h3>Briefing</h3>
+        <p>Você responde a um roteiro de perguntas sobre público, serviços, diferenciais e referências. É a base de todas as decisões do projeto.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">03</span>
+        <h3>Estrutura e texto</h3>
+        <p>Defino as seções, a ordem das informações e os textos de cada parte, no tom certo para quem vai visitar a página. Você revisa e aprova.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">04</span>
+        <h3>Design</h3>
+        <p>O visual é criado sob medida para a sua marca. Você vê o layout antes do desenvolvimento e aprova ou pede ajustes.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">05</span>
+        <h3>Desenvolvimento</h3>
+        <p>A página é programada, revisada no celular, no tablet e no computador e otimizada para abrir rápido.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">06</span>
+        <h3>Publicação</h3>
+        <p>O site vai ao ar no seu domínio, com a base para o Google configurada e as orientações para os próximos passos.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="faq-section page-faq page-section--graphite reveal">
     <div class="faq-title">
       <span>FAQ</span>
       <h2>Perguntas <br><span>frequentes.</span></h2>
@@ -313,11 +500,24 @@
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
-          O site comporta muitos imóveis?
+          O número do CRECI precisa aparecer?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-3">
+          <p>
+            Sim. As regras do Conselho Federal de Corretores de Imóveis pedem o número do CRECI na publicidade de imóveis. Ele fica visível no site, junto com os dados da imobiliária ou do corretor.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+          O site comporta muitos imóveis?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-4">
           <p>
             O site é planejado para o tamanho da sua carteira. Se você trabalha com muitos imóveis, o cadastro e os filtros são pensados para isso desde o início.
           </p>
@@ -325,55 +525,32 @@
       </div>
 
       <div class="faq-item">
-        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
           Serve para corretor autônomo?
           <span aria-hidden="true">+</span>
         </button>
 
-        <div class="faq-answer" id="faq-answer-4">
+        <div class="faq-answer" id="faq-answer-5">
           <p>
             Sim. Para quem trabalha sozinho, um site mais enxuto, com a carteira de imóveis e o CRECI em destaque, já resolve bem.
           </p>
         </div>
       </div>
 
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+          Posso ter uma página só para um lançamento?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-6">
+          <p>
+            Sim. Um lançamento pode ganhar uma página própria, com plantas, diferenciais, localização e contato direto, que também serve para anúncios.
+          </p>
+        </div>
+      </div>
+
     </div>
-  </section>
-
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>VEJA TAMBÉM</span>
-      <h2>Outras <br> <span>páginas.</span></h2>
-      <div class="title-line"></div>
-    </div>
-
-    <div class="related-grid">
-      <a href="criacao-de-sites.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Criação de Sites</h3>
-        <p>Site institucional para apresentar sua empresa, seus serviços e seus canais de contato.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-
-      <a href="landing-pages.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Landing Pages</h3>
-        <p>Página com um único objetivo, feita para receber o tráfego de anúncios e gerar contatos.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-
-      <a href="portfolio.html" class="related-card">
-        <span class="related-label">TRABALHOS</span>
-        <h3>Portfólio</h3>
-        <p>Veja projetos desenvolvidos pela NunesWebStudio para diferentes negócios.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-    </div>
-
-    <a href="/" class="cta-link page-more">
-      <span>Voltar para a página inicial</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
   </section>
 
   <section class="cta page-cta reveal">
@@ -404,6 +581,17 @@
       Conversar no WhatsApp
     </a>
 
+    <p class="cta-related">
+      Veja também:
+      <a href="criacao-de-sites.html">Criação de Sites</a>
+      <span aria-hidden="true">·</span>
+      <a href="landing-pages.html">Landing Pages</a>
+      <span aria-hidden="true">·</span>
+      <a href="segmentos.html">Todos os segmentos</a>
+      <span aria-hidden="true">·</span>
+      <a href="/">Página inicial</a>
+    </p>
+
   </section>
 
   <footer class="footer reveal">
@@ -421,8 +609,7 @@
         <nav class="foot-nav" aria-label="Rodapé">
           <a href="/" class="foot-nav-link">Início</a>
           <a href="/#servicos" class="foot-nav-link">Serviços</a>
-          <a href="portfolio.html" class="foot-nav-link">Portfólio</a>
-          <a href="como-funciona.html" class="foot-nav-link">Como Funciona</a>
+          <a href="projetos.html" class="foot-nav-link">Projetos</a>
           <a href="/#contato" class="foot-nav-link">Contato</a>
         </nav>
 
@@ -444,11 +631,11 @@
               <a href="sites-para-medicos.html" class="foot-link">Médicos e Clínicas</a>
               <a href="sites-para-advogados.html" class="foot-link">Advogados</a>
               <a href="sites-para-imobiliarias.html" class="foot-link">Imobiliárias</a>
+              <a href="segmentos.html" class="foot-link">Todos os segmentos</a>
             </div>
             <div class="foot-col">
               <p class="foot-label">Links</p>
-              <a href="portfolio.html" class="foot-link">Portfólio</a>
-              <a href="como-funciona.html" class="foot-link">Como funciona</a>
+              <a href="projetos.html" class="foot-link">Projetos</a>
               <a href="politica-de-privacidade.pdf" target="_blank" rel="noopener" class="foot-link">Política de privacidade</a>
             </div>
             <div class="foot-col">

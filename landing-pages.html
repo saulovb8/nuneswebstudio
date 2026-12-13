@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Criação de Landing Pages | NunesWebStudio</title>
   <meta name="description" content="Landing pages para anúncios no Google e no Instagram: página com um só objetivo, texto persuasivo, botão de WhatsApp e carregamento rápido no celular.">
+
   <link rel="canonical" href="https://nuneswebstudio.com.br/landing-pages.html">
 
   <meta property="og:title" content="Criação de Landing Pages | NunesWebStudio">
@@ -22,30 +23,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <!-- Trilha da página nos resultados do Google -->
+  <!-- Trilha da página para o Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Início",
-        "item": "https://nuneswebstudio.com.br/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Serviços",
-        "item": "https://nuneswebstudio.com.br/#servicos"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Landing Pages",
-        "item": "https://nuneswebstudio.com.br/landing-pages.html"
-      }
+      { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://nuneswebstudio.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://nuneswebstudio.com.br/#servicos" },
+      { "@type": "ListItem", "position": 3, "name": "Landing Pages", "item": "https://nuneswebstudio.com.br/landing-pages.html" }
     ]
   }
   </script>
@@ -62,14 +48,23 @@
       <a href="/">INÍCIO</a>
       <div class="nav-item">
         <a href="/#servicos" class="active">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-sub">
-          <a href="criacao-de-sites.html">Criação de Sites</a>
-          <a href="landing-pages.html" class="active" aria-current="page">Landing Pages</a>
-          <a href="lojas-virtuais.html">Lojas Virtuais</a>
+        <div class="nav-sub nav-mega">
+          <div class="nav-mega-col">
+            <p class="nav-mega-label">Serviços</p>
+            <a href="criacao-de-sites.html"><span class="nav-mega-name">Criação de Sites</span><span class="nav-mega-desc">Site institucional completo</span></a>
+            <a href="landing-pages.html" class="active" aria-current="page"><span class="nav-mega-name">Landing Pages</span><span class="nav-mega-desc">Página para anúncios e captação</span></a>
+            <a href="lojas-virtuais.html"><span class="nav-mega-name">Lojas Virtuais</span><span class="nav-mega-desc">Venda online com pagamento</span></a>
+          </div>
+          <div class="nav-mega-col nav-mega-col--seg">
+            <p class="nav-mega-label">Segmentos</p>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html" class="nav-mega-all">Ver todos os segmentos</a>
+          </div>
         </div>
       </div>
-      <a href="portfolio.html">PORTFÓLIO</a>
-      <a href="como-funciona.html">COMO FUNCIONA</a>
+      <a href="projetos.html">PROJETOS</a>
       <a href="/#contato">CONTATO</a>
     </nav>
 
@@ -91,14 +86,22 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="mobile-menu-nav" aria-label="Menu">
       <a href="/">Início</a>
-      <a href="/#servicos" class="mobile-menu-parent">Serviços</a>
-      <div class="mobile-menu-sub">
-        <a href="criacao-de-sites.html">Criação de Sites</a>
-        <a href="landing-pages.html" class="active" aria-current="page">Landing Pages</a>
-        <a href="lojas-virtuais.html">Lojas Virtuais</a>
+      <button type="button" class="mobile-menu-acc active" aria-expanded="false" aria-controls="mobile-menu-servicos">Serviços<svg class="mobile-menu-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mobile-menu-sub" id="mobile-menu-servicos">
+        <div class="mobile-menu-sub-inner">
+          <div class="mobile-menu-sub-list">
+            <a href="criacao-de-sites.html">Criação de Sites</a>
+            <a href="landing-pages.html" class="active" aria-current="page">Landing Pages</a>
+            <a href="lojas-virtuais.html">Lojas Virtuais</a>
+            <span class="mobile-menu-label">Por segmento</span>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html">Ver todos os segmentos</a>
+          </div>
+        </div>
       </div>
-      <a href="portfolio.html">Portfólio</a>
-      <a href="como-funciona.html">Como Funciona</a>
+      <a href="projetos.html">Projetos</a>
       <a href="/#contato">Contato</a>
     </nav>
   </div>
@@ -109,144 +112,358 @@
       <ol><li><a href="/">Início</a></li><li><a href="/#servicos">Serviços</a></li><li aria-current="page">Landing Pages</li></ol>
     </nav>
 
-    <span class="page-eyebrow">SERVIÇO · PÁGINA DE CAPTAÇÃO</span>
-    <h1>Criação de <span>Landing Pages</span></h1>
+    <span class="page-eyebrow">LANDING PAGES</span>
+    <h1 class="page-h1 page-h1--long">Crio landing pages para quem anuncia e precisa que <span>cada clique tenha um destino claro.</span></h1>
     <div class="title-line"></div>
-    <p class="page-lead">Uma landing page é uma página com um único objetivo: levar o visitante a uma ação, como chamar no WhatsApp, deixar o contato ou fazer a inscrição. É a escolha certa para quem anuncia e precisa que o clique vire conversa.</p>
+    <p class="page-lead">Uma página, um objetivo. A landing page recebe quem clicou no anúncio, explica a oferta sem distrações e leva direto para o contato.</p>
 
     <div class="hero-actions">
-      <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Landing%20Pages%20e%20quero%20conversar%20sobre%20uma%20p%C3%A1gina%20para%20a%20minha%20campanha." target="_blank" rel="noopener" class="btn">
-        Solicitar orçamento
+      <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20landing%20pages%20e%20quero%20conversar%20sobre%20uma%20p%C3%A1gina%20para%20os%20meus%20an%C3%BAncios." target="_blank" rel="noopener" class="btn">
+        Começar meu projeto
       </a>
-      <a href="portfolio.html" class="btn-secondary">
-        Ver portfólio <span class="btn-arrow" aria-hidden="true">→</span>
+
+      <a href="projetos.html" class="btn-secondary">
+        Ver projetos <span class="btn-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>PARA QUEM É</span>
-      <h2>Quando uma landing <br> <span>page faz sentido.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Mandar quem clicou no anúncio para a página inicial de um site, ou direto para o perfil do Instagram, costuma dispersar a atenção. A landing page mostra só o que importa para aquela oferta.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-split">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(02)</span> POR QUE IMPORTA</span>
+        <h2>Por que uma landing page <span>importa.</span></h2>
+      </div>
+      <p class="sec-intro">Mandar quem clicou no anúncio para a página inicial do site ou para o perfil no Instagram faz o visitante se perder. A landing page resolve isso.</p>
     </div>
 
-    <div class="page-cards">
-      <article class="audience-card">
-        <span class="audience-label">ANÚNCIOS</span>
-        <h3>Quem investe em tráfego pago</h3>
-        <p>Campanhas no Google Ads, no Instagram ou no Facebook precisam de um destino feito para aquela oferta específica.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-label">LANÇAMENTOS</span>
-        <h3>Lançamentos e eventos</h3>
-        <p>Cursos, mentorias, eventos e produtos novos que pedem uma página própria, com data, detalhes e inscrição.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-label">CAPTAÇÃO</span>
-        <h3>Pedidos de orçamento</h3>
-        <p>Negócios que querem receber pedidos de orçamento ou cadastros de interessados para atender depois.</p>
-      </article>
+      <ol class="num-list reveal">
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">01</span>
+          <div>
+            <h3>Um só objetivo</h3>
+            <p>Sem menus e sem caminhos paralelos: tudo na página leva para a mesma ação.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">02</span>
+          <div>
+            <h3>Mensagem igual à do anúncio</h3>
+            <p>O visitante encontra exatamente o que o anúncio mostrou, e isso aumenta a confiança.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">03</span>
+          <div>
+            <h3>Pensada para o celular</h3>
+            <p>Boa parte dos cliques em anúncios vem do celular. A página abre rápido e funciona bem no toque.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">04</span>
+          <div>
+            <h3>Pronta para medir</h3>
+            <p>A página pode receber as ferramentas de medição dos anúncios, para você saber de onde vêm os contatos.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">05</span>
+          <div>
+            <h3>Uma página por oferta</h3>
+            <p>Cada oferta ou público pode ter a sua página, o que ajuda a entender o que funciona melhor.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>INCLUÍDO</span>
-      <h2>O que <br> <span>está incluído.</span></h2>
-      <div class="title-line"></div>
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(03)</span> PARA QUE SERVE</span>
+        <h2>Feita para a <span>sua campanha.</span></h2>
+      </div>
+      <p class="sec-intro">O conteúdo e a ordem das seções mudam conforme o objetivo do anúncio.</p>
     </div>
 
-    <ul class="include-grid">
+    <div class="area-grid reveal">
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10v4h3.5l7.5 4.5v-13L7 10H3.5zM17.5 9a4 4 0 0 1 0 6M7 14l1.5 5.5"/></svg></span>
+        <h3>Captação de contatos</h3>
+        <p>Pedidos de orçamento e conversas no WhatsApp com quem demonstrou interesse no anúncio.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c2.4-.7 4.3-.9 5.3-.8.1 1 0 2.9-.8 5.3-1 3-3.6 5.8-6.8 7.6L9.4 13.8C11.2 10.6 11.5 5.5 14.5 4.5zM9.4 13.8 6 13l2.2-3.6 3.6-.4M12.2 16.6l.8 3.4 3.6-2.2.4-3.6M6.5 17.5l-2 2"/><circle cx="15.5" cy="8.5" r="1.3"/></svg></span>
+        <h3>Lançamento</h3>
+        <p>Apresentação de um produto, curso ou serviço novo, com a oferta e a chamada para a ação.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-6.5-5.8-6.5-10.5a6.5 6.5 0 0 1 13 0c0 4.7-6.5 10.5-6.5 10.5z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+        <h3>Serviço local</h3>
+        <p>Para negócios que atendem numa cidade ou região e anunciam para quem está por perto.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+        <h3>Eventos e inscrições</h3>
+        <p>Programação, local e inscrição numa página única e direta.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <h3>Oferta em destaque</h3>
+        <p>Uma promoção ou um serviço específico, com uma única chamada para a ação.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M8.5 7V5.5a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5V7M3.5 12.5h17"/></svg></span>
+        <h3>Profissionais liberais</h3>
+        <p>Para médicos, advogados e consultores que anunciam um serviço, dentro das regras da profissão.</p>
+      </article>
+    </div>
+
+    <p class="area-more">Sua campanha é de outro tipo? <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20landing%20pages%20e%20quero%20conversar%20sobre%20uma%20p%C3%A1gina%20para%20os%20meus%20an%C3%BAncios." target="_blank" rel="noopener">Me conte pelo WhatsApp</a></p>
+  </section>
+
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(04)</span> ERROS COMUNS</span>
+        <h2>Por que tantas landing pages <span>não geram contatos.</span></h2>
+      </div>
+      <p class="sec-intro">O anúncio traz o clique. O que acontece depois depende da página.</p>
+    </div>
+
+    <div class="fail-grid reveal">
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Título que não fala da oferta</h3>
+        <p>O visitante não entende em segundos o que está sendo oferecido.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Objetivos demais</h3>
+        <p>Vários botões levando para lugares diferentes dividem a atenção.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Lenta no celular</h3>
+        <p>A página demora a abrir e o visitante volta antes de ver a oferta.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Formulário longo</h3>
+        <p>Campos demais afastam quem só queria tirar uma dúvida.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Diferente do anúncio</h3>
+        <p>A página fala de outra coisa e o visitante acha que caiu no lugar errado.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Sem sinais de confiança</h3>
+        <p>Faltam informações sobre quem está por trás da oferta.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Botão escondido</h3>
+        <p>A chamada para a ação só aparece no fim da página.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Sem medição</h3>
+        <p>Sem saber de onde vêm os contatos, não dá para melhorar a campanha.</p>
+      </article>
+    </div>
+
+    <p class="fail-close reveal">O anúncio paga pelo clique. <strong>A página é que transforma o clique em contato.</strong></p>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(05)</span> O QUE VOCÊ RECEBE</span>
+        <h2>O que você <span>recebe.</span></h2>
+      </div>
+      <p class="sec-intro">Uma landing page completa, pronta para receber o tráfego da sua campanha.</p>
+    </div>
+
+    <ul class="include-grid reveal">
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Copy persuasiva</h3>
-        <p>Texto pensado para a oferta: o problema, a solução, os benefícios, as respostas às dúvidas e a chamada para a ação.</p>
+        <h3>Design sob medida</h3>
+        <p>Visual alinhado à sua marca e ao anúncio que leva até a página.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Um objetivo só</h3>
-        <p>Sem menus que levam para outros lugares: todos os blocos da página conduzem para o mesmo botão.</p>
+        <h3>Texto persuasivo</h3>
+        <p>Estrutura e redação pensadas para conduzir o visitante até a ação.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Pensada primeiro para o celular</h3>
-        <p>Quem clica em anúncio de rede social geralmente está no celular, então a página nasce a partir da tela pequena.</p>
+        <h3>Chamada única para a ação</h3>
+        <p>Botões de WhatsApp ou formulário nos pontos certos da página.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>WhatsApp ou formulário</h3>
-        <p>O visitante escolhe como falar com você, com a mensagem já preenchida com o nome da oferta.</p>
+        <h3>Versão para celular</h3>
+        <p>Pensada primeiro para o celular, de onde vem boa parte dos cliques.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Carregamento rápido</h3>
-        <p>Página leve, para não perder quem clicou no anúncio enquanto ela abre.</p>
+        <p>Imagens otimizadas e código leve, sem efeitos que atrasam a página.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Pronta para medir</h3>
-        <p>Estrutura preparada para receber o pixel da Meta, a tag do Google Ads e o Google Analytics.</p>
+        <h3>Preparada para medição</h3>
+        <p>Espaço para as ferramentas de medição dos anúncios, como o Pixel da Meta e a tag do Google Ads.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Design sob medida</h3>
-        <p>Visual alinhado à sua marca e ao público da campanha, sem cara de modelo pronto.</p>
+        <h3>Base para o Google</h3>
+        <p>Título e descrição preparados, caso a página também seja encontrada pela busca.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>SEO básico</h3>
-        <p>Título, descrição e estrutura corretos, caso a página também seja encontrada pela busca do Google.</p>
+        <h3>Publicação no seu domínio</h3>
+        <p>A página vai ao ar no endereço da sua empresa.</p>
       </li>
     </ul>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>COMO FUNCIONA</span>
-      <h2>Como <br> <span>funciona.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Do briefing da oferta à página no ar, com você revisando o texto antes da publicação.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(06)</span> QUEM FAZ</span>
+        <h2>Com quem você <span>vai trabalhar.</span></h2>
+      </div>
     </div>
 
-    <div class="why-grid page-steps">
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 01</span>
-        <h3>Oferta e público</h3>
-        <p>Entendemos o que será oferecido, para quem e qual ação o visitante deve tomar.</p>
-      </article>
+    <div class="who reveal">
+      <div class="who-photo">
+        <img src="foto-saulo.jpg" alt="Saulo Nunes, desenvolvedor web da NunesWebStudio" width="1080" height="1440" loading="lazy" decoding="async">
+      </div>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 02</span>
-        <h3>Texto da página</h3>
-        <p>Escrevo a copy na ordem em que o visitante lê: chamada, benefícios, provas e botão.</p>
-      </article>
+      <div class="who-text">
+        <p class="who-name">Saulo Nunes <span>Fundador da NunesWebStudio</span></p>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 03</span>
-        <h3>Design e montagem</h3>
-        <p>A página é montada com foco na leitura no celular e na velocidade de carregamento.</p>
-      </article>
+        <p>
+          Sou Saulo Nunes, desenvolvedor web e fundador da NunesWebStudio.
+          Transformo ideias e negócios em experiências digitais profissionais,
+          criadas para transmitir confiança, valorizar a marca e gerar novas oportunidades.
+        </p>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 04</span>
-        <h3>Publicação</h3>
-        <p>Depois da sua revisão, a página vai ao ar pronta para receber o tráfego da campanha.</p>
-      </article>
+        <p>
+          Desenvolvo sites corporativos, landing pages, E-commerce e sistemas web
+          personalizados para empresas que entendem que sua presença digital precisa
+          fazer mais do que simplesmente existir — ela precisa representar o nível
+          do negócio.
+        </p>
+
+        <p>
+          Cada projeto combina design premium, copy estratégica e desenvolvimento
+          cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos
+          de cada empresa.
+        </p>
+
+        <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20landing%20pages%20e%20quero%20conversar%20sobre%20uma%20p%C3%A1gina%20para%20os%20meus%20an%C3%BAncios." target="_blank" rel="noopener" class="cta-link">
+          <span>Conversar no WhatsApp</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(07)</span> PROJETOS</span>
+        <h2>Alguns projetos <span>que entreguei.</span></h2>
+      </div>
+      <p class="sec-intro">Projetos reais desenvolvidos pela NunesWebStudio, com o mesmo cuidado de design e de velocidade que uma landing page precisa.</p>
     </div>
 
-    <a href="como-funciona.html" class="cta-link page-more">
-      <span>Ver o processo completo</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="proj-grid reveal">
+      <a href="projetos.html#odonto-prime" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/odonto-prime-mockup.webp" alt="Site da Odonto Prime exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Odonto Prime</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#helena-duarte" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/helena-duarte-mockup.webp" alt="Site da Dra. Helena Duarte exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Dra. Helena Duarte</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#nuneswebstudio" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/nuneswebstudio-mockup.webp" alt="Site da NunesWebStudio exibido em um MacBook e em um iPhone" width="1440" height="1080" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Identidade visual · Site institucional</span>
+          <span class="proj-name">NunesWebStudio</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+    </div>
+
+    <a href="projetos.html" class="cta-link page-more">
+      <span>Ver todos os projetos</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </section>
 
-  <section class="faq-section page-faq reveal">
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(08)</span> PROCESSO</span>
+        <h2>Do briefing <span>ao ar.</span></h2>
+      </div>
+      <p class="sec-intro">Uma landing page passa pelas mesmas etapas de um site, com atenção redobrada ao texto e à chamada para a ação.</p>
+    </div>
+
+    <ol class="steps-grid reveal">
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">01</span>
+        <h3>Conversa inicial</h3>
+        <p>Uma conversa pelo WhatsApp ou por chamada para entender o seu negócio, o que você precisa e se o projeto faz sentido para os dois lados.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">02</span>
+        <h3>Briefing</h3>
+        <p>Você responde a um roteiro de perguntas sobre público, serviços, diferenciais e referências. É a base de todas as decisões do projeto.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">03</span>
+        <h3>Estrutura e texto</h3>
+        <p>Defino as seções, a ordem das informações e os textos de cada parte, no tom certo para quem vai visitar a página. Você revisa e aprova.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">04</span>
+        <h3>Design</h3>
+        <p>O visual é criado sob medida para a sua marca. Você vê o layout antes do desenvolvimento e aprova ou pede ajustes.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">05</span>
+        <h3>Desenvolvimento</h3>
+        <p>A página é programada, revisada no celular, no tablet e no computador e otimizada para abrir rápido.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">06</span>
+        <h3>Publicação</h3>
+        <p>O site vai ao ar no seu domínio, com a base para o Google configurada e as orientações para os próximos passos.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="faq-section page-faq page-section--graphite reveal">
     <div class="faq-title">
       <span>FAQ</span>
       <h2>Perguntas <br><span>frequentes.</span></h2>
@@ -263,87 +480,77 @@
 
         <div class="faq-answer" id="faq-answer-1">
           <p>
-            O site apresenta o negócio inteiro, com várias páginas e assuntos. A landing page tem um assunto só e uma única ação esperada, o que a torna mais indicada como destino de anúncios e campanhas.
+            O <a href="criacao-de-sites.html">site</a> apresenta a empresa inteira. A landing page tem um objetivo só e é feita para receber o visitante de um anúncio ou de uma campanha.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
-          Preciso escrever o texto da landing page?
+          Preciso ter um site para ter uma landing page?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-2">
           <p>
-            Não. A copy faz parte do serviço. Você passa as informações da oferta e eu transformo isso em um texto claro e persuasivo, que você revisa antes da publicação.
+            Não. A landing page funciona sozinha. Se você já tem um site, ela pode ficar num endereço dentro dele.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
-          A landing page garante vendas?
+          Posso usar a mesma página no Google e no Instagram?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-3">
           <p>
-            Nenhuma página garante vendas, porque o resultado também depende da oferta, do preço e da campanha. O papel da landing page é tirar as distrações e facilitar a ação de quem já se interessou.
+            Pode, desde que a oferta seja a mesma. Quando os públicos são muito diferentes, vale ter uma versão para cada um, com a mensagem ajustada ao anúncio.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
-          Posso usar a mesma página em várias campanhas?
+          A landing page garante mais vendas?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-4">
           <p>
-            Pode, se a oferta for a mesma. Para ofertas ou públicos diferentes, o ideal é ter versões separadas, cada uma com o texto ajustado para quem vai ler.
+            Ninguém pode garantir vendas, porque o resultado depende também do anúncio, da oferta e do atendimento. O que a página faz é tirar os obstáculos entre o clique e o contato.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+          O contato vai para o meu WhatsApp?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-5">
+          <p>
+            Sim. O botão abre uma conversa com o seu número, com uma mensagem inicial pronta. Se preferir, a página também pode ter um formulário.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+          Médicos e advogados podem ter landing page?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-6">
+          <p>
+            Podem, desde que o conteúdo respeite as regras do conselho de cada profissão, sem promessa de resultado. Veja as páginas para <a href="sites-para-medicos.html">médicos e clínicas</a> e para <a href="sites-para-advogados.html">advogados</a>.
           </p>
         </div>
       </div>
 
     </div>
-  </section>
-
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>VEJA TAMBÉM</span>
-      <h2>Outras <br> <span>páginas.</span></h2>
-      <div class="title-line"></div>
-    </div>
-
-    <div class="related-grid">
-      <a href="criacao-de-sites.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Criação de Sites</h3>
-        <p>Site institucional para apresentar sua empresa, seus serviços e seus canais de contato.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-
-      <a href="lojas-virtuais.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Lojas Virtuais</h3>
-        <p>Loja online com catálogo, carrinho e pagamento para vender pela internet.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-
-      <a href="portfolio.html" class="related-card">
-        <span class="related-label">TRABALHOS</span>
-        <h3>Portfólio</h3>
-        <p>Veja projetos desenvolvidos pela NunesWebStudio para diferentes negócios.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-    </div>
-
-    <a href="/" class="cta-link page-more">
-      <span>Voltar para a página inicial</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
   </section>
 
   <section class="cta page-cta reveal">
@@ -359,20 +566,31 @@
       <span>CONTATO</span>
 
       <h2>
-        Tem uma oferta <br>
-        <span>para divulgar?</span>
+        Sua campanha com uma página <br>
+        <span>feita para ela.</span>
       </h2>
 
       <div class="title-line"></div>
 
       <p>
-        Me conte o que você quer anunciar e para quem. Eu respondo com a proposta de uma landing page para essa campanha.
+        Conte o que você anuncia e para quem. Eu retorno com uma proposta de landing page para a sua campanha.
       </p>
     </div>
 
-    <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Landing%20Pages%20e%20quero%20conversar%20sobre%20uma%20p%C3%A1gina%20para%20a%20minha%20campanha." target="_blank" rel="noopener" class="btn cta-btn">
+    <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20landing%20pages%20e%20quero%20conversar%20sobre%20uma%20p%C3%A1gina%20para%20os%20meus%20an%C3%BAncios." target="_blank" rel="noopener" class="btn cta-btn">
       Conversar no WhatsApp
     </a>
+
+    <p class="cta-related">
+      Veja também:
+      <a href="criacao-de-sites.html">Criação de Sites</a>
+      <span aria-hidden="true">·</span>
+      <a href="lojas-virtuais.html">Lojas Virtuais</a>
+      <span aria-hidden="true">·</span>
+      <a href="segmentos.html">Todos os segmentos</a>
+      <span aria-hidden="true">·</span>
+      <a href="/">Página inicial</a>
+    </p>
 
   </section>
 
@@ -391,8 +609,7 @@
         <nav class="foot-nav" aria-label="Rodapé">
           <a href="/" class="foot-nav-link">Início</a>
           <a href="/#servicos" class="foot-nav-link">Serviços</a>
-          <a href="portfolio.html" class="foot-nav-link">Portfólio</a>
-          <a href="como-funciona.html" class="foot-nav-link">Como Funciona</a>
+          <a href="projetos.html" class="foot-nav-link">Projetos</a>
           <a href="/#contato" class="foot-nav-link">Contato</a>
         </nav>
 
@@ -414,11 +631,11 @@
               <a href="sites-para-medicos.html" class="foot-link">Médicos e Clínicas</a>
               <a href="sites-para-advogados.html" class="foot-link">Advogados</a>
               <a href="sites-para-imobiliarias.html" class="foot-link">Imobiliárias</a>
+              <a href="segmentos.html" class="foot-link">Todos os segmentos</a>
             </div>
             <div class="foot-col">
               <p class="foot-label">Links</p>
-              <a href="portfolio.html" class="foot-link">Portfólio</a>
-              <a href="como-funciona.html" class="foot-link">Como funciona</a>
+              <a href="projetos.html" class="foot-link">Projetos</a>
               <a href="politica-de-privacidade.pdf" target="_blank" rel="noopener" class="foot-link">Política de privacidade</a>
             </div>
             <div class="foot-col">

@@ -416,7 +416,11 @@ const scrollToSection = (target, behavior) => {
    - Enquanto aberto, a página não rola por trás (body.menu-open).
    - O foco vai para o 1º link ao abrir, fica preso entre o botão e
      os links (Tab) e volta ao botão ao fechar.
-   - Os rótulos do botão acompanham o idioma (PT/EN). */
+   - Os rótulos do botão acompanham o idioma (PT/EN).
+   - "Serviços" é um botão de acordeão (.mobile-menu-acc): abre e
+     fecha a lista de serviços e segmentos, sempre começa fechado e
+     troca o aria-expanded (o CSS anima a abertura, paginas.css P.2).
+     Os links da lista fechada ficam fora do Tab. */
 const menuToggle = document.querySelector(".menu-toggle");
 const mobileMenu = document.getElementById("mobile-menu");
 
@@ -424,6 +428,21 @@ if (menuToggle && mobileMenu) {
 
   const menuQuery = window.matchMedia("(max-width: 900px)");
   const menuLinks = Array.from(mobileMenu.querySelectorAll("a"));
+  const accButtons = Array.from(mobileMenu.querySelectorAll(".mobile-menu-acc"));
+
+  // Links e botões que dá para focar agora (os da lista fechada não)
+  const menuFocusables = () => Array.from(mobileMenu.querySelectorAll("a, button")).filter(el =>
+    el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+
+  const setAccordion = (button, open) => {
+    button.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+
+  accButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      setAccordion(button, button.getAttribute("aria-expanded") !== "true");
+    });
+  });
   const MENU_LABELS = {
     pt: { open: "Abrir menu", close: "Fechar menu" },
     en: { open: "Open menu", close: "Close menu" }
@@ -446,6 +465,7 @@ if (menuToggle && mobileMenu) {
     clearTimeout(hideTimer);
 
     if (open) {
+      accButtons.forEach(button => setAccordion(button, false));
       mobileMenu.hidden = false;
       // Um quadro com o painel visível (ainda transparente) antes da
       // classe que anima a entrada.
@@ -469,7 +489,7 @@ if (menuToggle && mobileMenu) {
 
   // Toque fora dos links (na área vazia do painel)
   mobileMenu.addEventListener("click", (event) => {
-    if (!event.target.closest("a")) setMenu(false, { returnFocus: true });
+    if (!event.target.closest("a, button")) setMenu(false, { returnFocus: true });
   });
 
   document.addEventListener("keydown", (event) => {
@@ -482,7 +502,7 @@ if (menuToggle && mobileMenu) {
     }
 
     if (event.key === "Tab") {
-      const focusables = [menuToggle, ...menuLinks];
+      const focusables = [menuToggle, ...menuFocusables()];
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (event.shiftKey && document.activeElement === first) {

@@ -1,23 +1,22 @@
 /* =========================================================
-   PAGINAS.CSS — páginas de serviço, nicho e portfólio
-   (13/12/2026)
+   PAGINAS.CSS — páginas de serviço, segmento, segmentos e
+   projetos (13/12/2026, modelo v2)
 
-   Carregado DEPOIS do style.css em todas as páginas que usam o
-   style.css (index.html e as páginas novas) e também em
-   como-funciona.html (só o menu com submenu e o rodapé, ver o
-   bloco final de como-funciona.css).
-
-   O visual vem do style.css: cabeçalho, menu sanduíche, rodapé,
-   botões, .cases-title, .why-card, .audience-card, .faq-*,
-   .portfolio-card, .section-cta e .cta. Aqui ficam só os estilos
-   que não existiam:
-   P.1 Menu: item "Serviços" com submenu
-   P.2 Menu sanduíche: subitens de "Serviços"
+   Carregado DEPOIS do style.css no index.html e em todas as
+   páginas novas. O visual básico vem do style.css (cabeçalho,
+   menu sanduíche, rodapé, botões, FAQ, .cta, .cta-link,
+   .portfolio-tags). Aqui ficam só os estilos que não existiam:
+   P.1 Menu: "Serviços" com submenu em duas colunas
+   P.2 Menu sanduíche: "Serviços" em acordeão
    P.3 Rodapé: colunas de páginas
    P.4 Abertura das páginas (.page-hero) + trilha (breadcrumb)
-   P.5 Seções das páginas (fundos, "O que está incluído",
-       "Veja também", link para o processo)
-   P.6 Celular
+   P.5 Seções do modelo (cabeçalho em duas colunas, "Por que
+       importa", "Feito para a sua área", erros comuns, "O que
+       você recebe", "Com quem você vai trabalhar", projetos,
+       "Do briefing ao ar", FAQ e contato final)
+   P.6 Página Segmentos
+   P.7 Página Projetos
+   P.8 Tablet e celular
 ========================================================= */
 
 /* P.1 — Submenu de "Serviços" (desktop, acima de 900px).
@@ -49,14 +48,16 @@
   top: calc(100% + 14px);
   left: 50%;
   z-index: 5;
-  display: flex;
-  flex-direction: column;
-  min-width: 230px;
-  padding: 8px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8px;
+  width: 520px;
+  padding: 18px;
   border: 1px solid rgba(212, 175, 55, 0.18);
-  border-radius: 14px;
-  background: rgba(10, 11, 12, 0.97);
-  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.7);
+  border-radius: 16px;
+  background: rgba(10, 11, 12, 0.98);
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.75);
+  text-align: left;
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, 8px);
@@ -80,21 +81,68 @@
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
 }
 
+.nav-mega-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-mega-col--seg {
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.nav-mega-label {
+  margin: 0 0 8px;
+  padding: 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
 .nav .nav-sub a {
   display: block;
   min-height: 0;
-  padding: 11px 14px;
+  padding: 9px 12px;
   border-radius: 9px;
-  color: #cfcfcf;
+  color: #d6d6d6;
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
+  line-height: 1.35;
   text-transform: none;
   white-space: nowrap;
 }
 
 .nav .nav-sub a::after {
   display: none;
+}
+
+/* O style.css pinta todo "header span" de dourado; aqui o nome do
+   serviço segue a cor do link, igual aos segmentos. */
+.nav-mega-name {
+  display: block;
+  color: inherit;
+}
+
+.nav-mega-desc {
+  display: block;
+  margin-top: 2px;
+  color: #7f7f7f;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.nav .nav-sub a.nav-mega-all {
+  margin-top: auto;
+  color: var(--gold-light);
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 175, 55, 0.45);
+  text-underline-offset: 4px;
 }
 
 .nav .nav-sub a:hover,
@@ -104,12 +152,13 @@
   transform: none;
 }
 
-.nav .nav-sub a.active {
+.nav .nav-sub a.active,
+.nav .nav-sub a.active .nav-mega-name {
   color: var(--gold-light);
 }
 
 /* De 901 a 1024px o style.css transforma o menu numa faixa que rola
-   de lado (overflow), o que cortaria o submenu. Com 5 itens o menu
+   de lado (overflow), o que cortaria o submenu. Com 4 itens o menu
    cabe inteiro nessa largura, então a faixa volta a ser uma linha
    comum. */
 @media (min-width: 901px) and (max-width: 1024px) {
@@ -122,26 +171,124 @@
 
   .nav .nav-sub a {
     min-height: 0;
-    font-size: 13px;
   }
 }
 
-/* P.2 — Menu sanduíche: subitens de "Serviços", menores e recuados */
+/* P.2 — Menu sanduíche: "Serviços" vira um botão que abre e fecha a
+   lista (acordeão). Começa fechado; o JS (script.js) troca o
+   aria-expanded e o CSS anima a altura (grid-template-rows) e gira a
+   setinha. Fechada, a lista fica com visibility: hidden, então os
+   links escondidos não recebem o foco do teclado. */
 @media (max-width: 900px) {
+  /* O painel deixa de centralizar com justify-content (que cortava o
+     topo quando a lista aberta passava da altura da tela) e centraliza
+     com margens automáticas, que respeitam a rolagem. */
+  .mobile-menu {
+    justify-content: flex-start;
+  }
+
+  .mobile-menu-nav {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+
+  .mobile-menu-acc {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 60px;
+    margin: 0;
+    padding: 6px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: none;
+    color: #f2f2f2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-align: left;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.4s cubic-bezier(.16, .84, .44, 1) 0.08s,
+      transform 0.4s cubic-bezier(.16, .84, .44, 1) 0.08s,
+      color 0.3s ease;
+  }
+
+  .mobile-menu.is-open .mobile-menu-acc {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-menu-acc:hover,
+  .mobile-menu-acc:focus-visible,
+  .mobile-menu-acc.active,
+  .mobile-menu-acc[aria-expanded="true"] {
+    color: var(--gold-light);
+  }
+
+  .mobile-menu-acc:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+  }
+
+  .mobile-menu-caret {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    color: #8a8a8a;
+    transition: transform 0.3s ease;
+  }
+
+  .mobile-menu-acc[aria-expanded="true"] .mobile-menu-caret {
+    transform: rotate(180deg);
+    color: var(--gold-light);
+  }
+
   .mobile-menu-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(.16, .84, .44, 1);
+  }
+
+  .mobile-menu-acc[aria-expanded="true"] + .mobile-menu-sub {
+    grid-template-rows: 1fr;
+  }
+
+  .mobile-menu-sub-inner {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear 0.35s;
+  }
+
+  .mobile-menu-acc[aria-expanded="true"] + .mobile-menu-sub .mobile-menu-sub-inner {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* Lista recuada, com a linha vertical fina à esquerda. O respiro à
+     direita deixa o contorno de foco (teclado) inteiro à vista. */
+  .mobile-menu-sub-list {
     display: flex;
     flex-direction: column;
-    padding: 4px 0 8px 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin: 10px 0 12px 6px;
+    padding: 0 8px 0 22px;
+    border-left: 1px solid rgba(212, 175, 55, 0.22);
   }
 
   .mobile-menu-nav .mobile-menu-sub a {
     min-height: 44px;
     padding: 4px 0;
     border-bottom: 0;
-    color: #bdbdbd;
-    font-size: 17px;
-    font-weight: 500;
+    color: #b4b4b4;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0;
   }
 
   .mobile-menu-nav .mobile-menu-sub a:hover,
@@ -150,22 +297,32 @@
     color: var(--gold-light);
   }
 
-  .mobile-menu-nav .mobile-menu-sub a::before {
-    content: "";
-    width: 10px;
-    height: 1px;
-    margin-right: 12px;
-    background: var(--gold);
-  }
-
-  /* O <a> de "Serviços" logo acima perde a linha de baixo: a linha
-     fica depois dos subitens. */
-  .mobile-menu-nav .mobile-menu-parent {
-    border-bottom: 0;
+  .mobile-menu-label {
+    margin: 16px 0 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #8c8c8c;
   }
 }
 
-/* P.3 — Rodapé: mais colunas (Serviços, Segmentos, Páginas, Contato,
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .mobile-menu-acc,
+  .mobile-menu-caret,
+  .mobile-menu-sub,
+  .mobile-menu-sub-inner {
+    transition: none;
+  }
+
+  .mobile-menu-acc {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* P.3 — Rodapé: mais colunas (Serviços, Segmentos, Links, Contato,
    Social). 3 colunas no desktop, 2 no celular (style.css 31.2). */
 .foot-columns {
   row-gap: 32px;
@@ -234,6 +391,13 @@
   letter-spacing: -0.02em;
 }
 
+/* Abertura que fala com o cliente: frase longa, fonte menor */
+.page-hero h1.page-h1--long {
+  max-width: 1080px;
+  font-size: clamp(2rem, 4.3vw, 3.7rem);
+  line-height: 1.1;
+}
+
 .page-hero h1 span {
   color: var(--gold);
 }
@@ -258,11 +422,15 @@
   margin-top: 44px;
 }
 
-/* P.5 — Seções: alternam preto e grafite, como no index */
+/* P.5 — Seções do modelo: alternam preto e grafite */
 .page-section {
   position: relative;
   padding: 120px 8%;
   text-align: center;
+}
+
+.page-section.sec {
+  text-align: left;
 }
 
 .page-section--dark {
@@ -279,22 +447,244 @@
     linear-gradient(180deg, var(--ink-2) 0%, var(--ink-3) 100%);
 }
 
-/* Grade de 3 cards (Para quem é) */
-.page-cards {
+/* Cabeçalho das seções: título à esquerda, texto de apoio à direita */
+.sec-head {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 32px 64px;
+  align-items: end;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.sec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+.sec-num {
+  color: #6f6f6f;
+  letter-spacing: 1px;
+}
+
+.sec-head h2 {
+  margin: 16px 0 0;
+  color: #fff;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.sec-head h2 span {
+  color: var(--gold);
+}
+
+.sec-intro {
+  margin: 0;
+  color: #9d9d9d;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* Por que importa: cabeçalho à esquerda (fixo ao rolar), lista à direita */
+.sec-split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 48px 80px;
+  align-items: start;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.sec-split .sec-head {
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 0;
+  position: sticky;
+  top: calc(var(--header-offset, 64px) + 40px);
+}
+
+.num-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.num-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 16px;
+  padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.num-item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.num-n {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--gold);
+  padding-top: 4px;
+}
+
+.num-item h3,
+.area-card h3,
+.fail-card h3,
+.step-item h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.num-item p,
+.area-card p,
+.fail-card p,
+.step-item p {
+  margin: 8px 0 0;
+  color: #8f8f8f;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+/* Feito para a sua área: grade com linhas finas entre os cards */
+.area-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 1px;
+  max-width: 1180px;
+  margin: 64px auto 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.area-card {
+  padding: 34px 30px 36px;
+  background: linear-gradient(160deg, #111215 0%, #0b0c0e 100%);
+  transition: background 0.3s ease;
+}
+
+.area-card:hover {
+  background: linear-gradient(160deg, #15161a 0%, #0d0e10 100%);
+}
+
+.area-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 50%;
+  color: var(--gold-light);
+}
+
+.area-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.area-more,
+.cta-related {
+  max-width: 1180px;
+  margin: 32px auto 0;
+  color: #8f8f8f;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.area-more a,
+.cta-related a {
+  color: #f2f2f2;
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 175, 55, 0.55);
+  text-underline-offset: 4px;
+  transition: color 0.3s ease;
+}
+
+.area-more a:hover,
+.area-more a:focus-visible,
+.cta-related a:hover,
+.cta-related a:focus-visible {
+  color: var(--gold-light);
+}
+
+/* Erros comuns: grade de 4 colunas com cards pequenos */
+.fail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
   max-width: 1180px;
   margin: 64px auto 0;
 }
 
-/* O que está incluído: lista com marcador dourado, 2 colunas */
+.fail-card {
+  padding: 26px 24px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  background: linear-gradient(160deg, #121316 0%, #0a0b0c 100%);
+}
+
+.fail-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  color: #b9b9b9;
+}
+
+.fail-x svg {
+  width: 13px;
+  height: 13px;
+}
+
+.fail-card h3 {
+  font-size: 17px;
+}
+
+.fail-card p {
+  font-size: 14.5px;
+}
+
+.fail-close {
+  max-width: 1180px;
+  margin: 56px auto 0;
+  color: #8f8f8f;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.4;
+}
+
+.fail-close strong {
+  display: block;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* O que você recebe: lista com marcador dourado, 2 colunas */
 .include-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 18px 40px;
-  max-width: 1080px;
-  margin: 64px auto 0;
+  max-width: 1180px;
+  margin: 56px auto 0;
   padding: 0;
   list-style: none;
   text-align: left;
@@ -339,19 +729,187 @@
   line-height: 1.7;
 }
 
-/* Como funciona (resumo): 4 cards .why-card + link para a página */
-.page-steps {
-  grid-template-columns: repeat(4, 1fr);
+/* Com quem você vai trabalhar: foto (mesma moldura do Sobre) e texto */
+.who {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 48px 72px;
+  align-items: center;
+  max-width: 1180px;
+  margin: 56px auto 0;
+}
+
+.who-photo {
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 25px;
+  background: #0b0b0b;
+  box-shadow:
+    0 30px 60px -22px rgba(0, 0, 0, 0.85),
+    -14px 0 44px -20px rgba(212, 175, 55, 0.45);
+}
+
+.who-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+
+.who-text p {
+  margin: 0 0 18px;
+  color: #a8a8a8;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.who-text .who-name {
+  margin-bottom: 22px;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.who-name span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.who-text .cta-link {
+  margin-top: 10px;
+}
+
+/* Alguns projetos que entreguei: 3 cards com imagem */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1180px;
+  margin: 56px auto 0;
+}
+
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 22px;
+  background: linear-gradient(160deg, #121316 0%, #08090a 100%);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.proj-card:hover,
+.proj-card:focus-visible {
+  border-color: rgba(212, 175, 55, 0.4);
+  transform: translateY(-3px);
+}
+
+.proj-card:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.proj-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+
+.proj-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(.16, .84, .44, 1);
+}
+
+.proj-card:hover .proj-media img {
+  transform: scale(1.03);
+}
+
+.proj-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 24px 26px;
+}
+
+.proj-type {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.proj-name {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.proj-go {
+  margin-top: 6px;
+  color: var(--gold-light);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .page-more {
-  margin-top: 48px;
+  margin-top: 40px;
+}
+
+.sec .page-more {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Do briefing ao ar: 6 etapas numeradas em 3 colunas */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 40px;
+  max-width: 1180px;
+  margin: 56px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-item {
+  padding: 30px 0 36px;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.step-n {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--mono);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--gold);
 }
 
 /* Perguntas frequentes: respostas mais longas que as do index
    (no celular passavam do limite de 200px do style.css) */
 .page-faq .faq-item.active .faq-answer {
-  max-height: 640px;
+  max-height: 720px;
 }
 
 .page-faq .faq-container {
@@ -361,102 +919,322 @@
   text-align: left;
 }
 
-/* Veja também: cards que são links */
-.related-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  max-width: 1180px;
-  margin: 64px auto 0;
-}
-
-.related-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 30px 28px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 22px;
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgba(212, 175, 55, 0.05), rgba(212, 175, 55, 0) 55%),
-    linear-gradient(160deg, #121316 0%, #08090a 100%);
-  color: inherit;
-  text-align: left;
-  text-decoration: none;
-  transition: border-color 0.3s ease, transform 0.3s ease;
-}
-
-.related-card:hover,
-.related-card:focus-visible {
-  border-color: rgba(212, 175, 55, 0.4);
-  transform: translateY(-2px);
-}
-
-.related-card:focus-visible {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 3px;
-}
-
-.related-label {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 2.5px;
-  color: var(--gold);
-}
-
-.related-card h3 {
-  margin: 0;
-  color: #fff;
-  font-size: 21px;
-  line-height: 1.3;
-}
-
-.related-card p {
-  margin: 0;
-  color: #8f8f8f;
-  font-size: 15px;
-  line-height: 1.65;
-}
-
-.related-go {
-  margin-top: auto;
-  padding-top: 8px;
+.page-faq .faq-answer a {
   color: var(--gold-light);
-  font-size: 14px;
-  font-weight: 600;
+  text-underline-offset: 3px;
 }
 
-/* Portfólio: texto de apoio abaixo dos cards */
-.page-note {
-  max-width: 640px;
-  margin: 40px auto 0;
-  color: #8f8f8f;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-/* CTA final das páginas: o botão é um .btn (style.css) */
+/* Contato final: o botão é um .btn (style.css) */
 .page-cta .cta-btn {
   display: inline-flex;
 }
 
-/* P.6 — Tablet e celular */
+.cta-related {
+  position: relative;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.cta-related span {
+  margin: 0 4px;
+  color: rgba(212, 175, 55, 0.6);
+}
+
+/* P.6 — Página Segmentos: rótulos nas pontas, abertura em duas
+   colunas e um bloco por segmento, separados por linhas finas */
+.seg-page {
+  padding: 96px 8% 40px;
+  text-align: left;
+  background:
+    var(--tech-grid),
+    radial-gradient(70% 45% at 85% 0%, rgba(212, 175, 55, 0.07), rgba(212, 175, 55, 0) 62%),
+    var(--ink-0);
+}
+
+.seg-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.seg-topbar {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #8a8a8a;
+}
+
+.seg-intro {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px 80px;
+  align-items: center;
+  padding: 72px 0 88px;
+}
+
+.seg-intro h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.seg-intro h1 span {
+  color: var(--gold);
+}
+
+.seg-intro p {
+  margin: 0;
+  color: #a3a3a3;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.seg-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 80px;
+  padding: 64px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.seg-tag {
+  display: block;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.seg-left h2 {
+  margin: 16px 0 0;
+  color: #fff;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.seg-left p {
+  max-width: 480px;
+  margin: 16px 0 0;
+  color: #9d9d9d;
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.seg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 18px;
+  color: #f2f2f2;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 175, 55, 0.6);
+  text-underline-offset: 6px;
+  transition: color 0.3s ease;
+}
+
+.seg-link:hover,
+.seg-link:focus-visible {
+  color: var(--gold-light);
+}
+
+.seg-right .seg-tag {
+  padding-bottom: 14px;
+  color: #8a8a8a;
+}
+
+.seg-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seg-items li {
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.seg-items li:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.seg-items h3 {
+  margin: 0;
+  color: var(--gold-light);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.seg-items p {
+  margin: 8px 0 0;
+  color: #b9b9b9;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.seg-more-box {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.seg-more-box h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.seg-more-box h2 span {
+  color: var(--gold);
+}
+
+.seg-more-box > p {
+  margin: 22px auto 34px;
+  color: #a3a3a3;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.seg-more-box .btn {
+  display: inline-flex;
+}
+
+/* P.7 — Página Projetos: um card grande por projeto, imagem e texto
+   lado a lado, alternando os lados */
+.projects-list {
+  padding-top: 100px;
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 40px 64px;
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 0 100px;
+  text-align: left;
+}
+
+.project-row + .project-row {
+  padding-top: 100px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.project-row--rev .project-media {
+  order: 2;
+}
+
+.project-media {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 24px;
+  background: #0b0b0b;
+}
+
+.project-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #6f6f6f;
+}
+
+.project-type {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.project-body h2 {
+  margin: 12px 0 0;
+  color: #fff;
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.project-body > p {
+  margin: 18px 0 24px;
+  color: #a3a3a3;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* P.8 — Tablet e celular */
 @media (max-width: 1100px) {
-  .page-steps {
+  .fail-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .area-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 900px) {
-  .page-cards,
-  .related-grid {
+  .sec-head,
+  .sec-split,
+  .who,
+  .seg-intro,
+  .seg-block,
+  .project-row {
     grid-template-columns: 1fr;
-    max-width: 640px;
   }
 
-  .include-grid {
+  .sec-split .sec-head {
+    position: static;
+  }
+
+  .sec-head {
+    gap: 20px;
+  }
+
+  .include-grid,
+  .proj-grid,
+  .steps-grid {
     grid-template-columns: 1fr;
-    max-width: 640px;
+  }
+
+  .proj-grid {
+    max-width: 560px;
+  }
+
+  .who-photo {
+    max-width: 460px;
+  }
+
+  .project-row--rev .project-media {
+    order: 0;
+  }
+
+  .seg-block {
+    gap: 36px;
   }
 }
 
@@ -478,17 +1256,66 @@
     padding: 80px 6%;
   }
 
-  .page-steps {
+  .sec-intro {
+    font-size: 16px;
+  }
+
+  .area-grid,
+  .fail-grid {
     grid-template-columns: 1fr;
   }
 
-  .page-cards,
-  .related-grid,
-  .include-grid {
-    margin-top: 44px;
+  .area-grid,
+  .fail-grid,
+  .include-grid,
+  .proj-grid,
+  .steps-grid,
+  .who {
+    margin-top: 40px;
+  }
+
+  .area-card {
+    padding: 28px 24px 30px;
+  }
+
+  .num-item {
+    grid-template-columns: 40px 1fr;
+    padding: 24px 0;
   }
 
   .include-item {
     padding: 20px 0;
+  }
+
+  .seg-page {
+    padding: 64px 6% 24px;
+  }
+
+  .seg-intro {
+    padding: 48px 0 56px;
+  }
+
+  .seg-intro h1 {
+    font-size: 1.95rem;
+  }
+
+  .seg-intro p {
+    font-size: 16px;
+  }
+
+  .seg-block {
+    padding: 48px 0;
+  }
+
+  .projects-list {
+    padding-top: 64px;
+  }
+
+  .project-row {
+    padding-bottom: 64px;
+  }
+
+  .project-row + .project-row {
+    padding-top: 64px;
   }
 }

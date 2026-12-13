@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Criação de Lojas Virtuais | NunesWebStudio</title>
   <meta name="description" content="Lojas virtuais para vender pela internet, com catálogo de produtos, carrinho, pagamento online e gestão de pedidos, sem depender de marketplaces.">
+
   <link rel="canonical" href="https://nuneswebstudio.com.br/lojas-virtuais.html">
 
   <meta property="og:title" content="Criação de Lojas Virtuais | NunesWebStudio">
@@ -22,30 +23,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <!-- Trilha da página nos resultados do Google -->
+  <!-- Trilha da página para o Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Início",
-        "item": "https://nuneswebstudio.com.br/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Serviços",
-        "item": "https://nuneswebstudio.com.br/#servicos"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Lojas Virtuais",
-        "item": "https://nuneswebstudio.com.br/lojas-virtuais.html"
-      }
+      { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://nuneswebstudio.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://nuneswebstudio.com.br/#servicos" },
+      { "@type": "ListItem", "position": 3, "name": "Lojas Virtuais", "item": "https://nuneswebstudio.com.br/lojas-virtuais.html" }
     ]
   }
   </script>
@@ -62,14 +48,23 @@
       <a href="/">INÍCIO</a>
       <div class="nav-item">
         <a href="/#servicos" class="active">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-sub">
-          <a href="criacao-de-sites.html">Criação de Sites</a>
-          <a href="landing-pages.html">Landing Pages</a>
-          <a href="lojas-virtuais.html" class="active" aria-current="page">Lojas Virtuais</a>
+        <div class="nav-sub nav-mega">
+          <div class="nav-mega-col">
+            <p class="nav-mega-label">Serviços</p>
+            <a href="criacao-de-sites.html"><span class="nav-mega-name">Criação de Sites</span><span class="nav-mega-desc">Site institucional completo</span></a>
+            <a href="landing-pages.html"><span class="nav-mega-name">Landing Pages</span><span class="nav-mega-desc">Página para anúncios e captação</span></a>
+            <a href="lojas-virtuais.html" class="active" aria-current="page"><span class="nav-mega-name">Lojas Virtuais</span><span class="nav-mega-desc">Venda online com pagamento</span></a>
+          </div>
+          <div class="nav-mega-col nav-mega-col--seg">
+            <p class="nav-mega-label">Segmentos</p>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html" class="nav-mega-all">Ver todos os segmentos</a>
+          </div>
         </div>
       </div>
-      <a href="portfolio.html">PORTFÓLIO</a>
-      <a href="como-funciona.html">COMO FUNCIONA</a>
+      <a href="projetos.html">PROJETOS</a>
       <a href="/#contato">CONTATO</a>
     </nav>
 
@@ -91,14 +86,22 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="mobile-menu-nav" aria-label="Menu">
       <a href="/">Início</a>
-      <a href="/#servicos" class="mobile-menu-parent">Serviços</a>
-      <div class="mobile-menu-sub">
-        <a href="criacao-de-sites.html">Criação de Sites</a>
-        <a href="landing-pages.html">Landing Pages</a>
-        <a href="lojas-virtuais.html" class="active" aria-current="page">Lojas Virtuais</a>
+      <button type="button" class="mobile-menu-acc active" aria-expanded="false" aria-controls="mobile-menu-servicos">Serviços<svg class="mobile-menu-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mobile-menu-sub" id="mobile-menu-servicos">
+        <div class="mobile-menu-sub-inner">
+          <div class="mobile-menu-sub-list">
+            <a href="criacao-de-sites.html">Criação de Sites</a>
+            <a href="landing-pages.html">Landing Pages</a>
+            <a href="lojas-virtuais.html" class="active" aria-current="page">Lojas Virtuais</a>
+            <span class="mobile-menu-label">Por segmento</span>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html">Ver todos os segmentos</a>
+          </div>
+        </div>
       </div>
-      <a href="portfolio.html">Portfólio</a>
-      <a href="como-funciona.html">Como Funciona</a>
+      <a href="projetos.html">Projetos</a>
       <a href="/#contato">Contato</a>
     </nav>
   </div>
@@ -109,240 +112,312 @@
       <ol><li><a href="/">Início</a></li><li><a href="/#servicos">Serviços</a></li><li aria-current="page">Lojas Virtuais</li></ol>
     </nav>
 
-    <span class="page-eyebrow">SERVIÇO · E-COMMERCE</span>
-    <h1>Criação de <span>Lojas Virtuais</span></h1>
+    <span class="page-eyebrow">LOJAS VIRTUAIS</span>
+    <h1 class="page-h1 page-h1--long">Crio lojas virtuais para quem quer <span>vender pela internet com a própria marca.</span></h1>
     <div class="title-line"></div>
-    <p class="page-lead">Uma loja virtual própria permite vender seus produtos pela internet com a sua marca, os seus preços e o seu relacionamento com o cliente, sem depender apenas de marketplaces ou de conversas soltas no direct.</p>
+    <p class="page-lead">Marketplaces trazem visitas, mas cobram taxas e colocam a sua marca no meio dos concorrentes. Uma loja própria deixa produtos, preços e clientes sob o seu controle.</p>
 
     <div class="hero-actions">
-      <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Lojas%20Virtuais%20e%20quero%20conversar%20sobre%20uma%20loja%20online%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn">
-        Solicitar orçamento
+      <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20lojas%20virtuais%20e%20quero%20conversar%20sobre%20uma%20loja%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn">
+        Começar meu projeto
       </a>
-      <a href="portfolio.html" class="btn-secondary">
-        Ver portfólio <span class="btn-arrow" aria-hidden="true">→</span>
+
+      <a href="projetos.html" class="btn-secondary">
+        Ver projetos <span class="btn-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>PARA QUEM É</span>
-      <h2>Para quem <br> <span>quer vender online.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Vender só pelo WhatsApp ou pelo Instagram funciona até certo ponto: cada pedido vira uma conversa, o catálogo fica espalhado em fotos e o controle depende da memória. A loja virtual organiza tudo isso.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-split">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(02)</span> POR QUE IMPORTA</span>
+        <h2>Por que a sua loja <span>própria importa.</span></h2>
+      </div>
+      <p class="sec-intro">Vender só pelas redes sociais ou por marketplaces funciona até certo ponto. A loja própria é o que dá estrutura para crescer.</p>
     </div>
 
-    <div class="page-cards">
-      <article class="audience-card">
-        <span class="audience-label">LOJA FÍSICA</span>
-        <h3>Lojas que querem vender também pela internet</h3>
-        <p>Para levar o estoque da loja para o online e atender clientes de outros bairros e cidades.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-label">MARCA PRÓPRIA</span>
-        <h3>Marcas e pequenos fabricantes</h3>
-        <p>Para quem produz e quer um canal próprio de vendas, com a identidade da marca do início ao fim da compra.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-label">MARKETPLACES</span>
-        <h3>Quem já vende em marketplaces</h3>
-        <p>Para ter um canal próprio ao lado dos marketplaces, com mais controle sobre a vitrine e o contato com o cliente.</p>
-      </article>
+      <ol class="num-list reveal">
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">01</span>
+          <div>
+            <h3>Sua marca em primeiro lugar</h3>
+            <p>O cliente compra da sua loja, e não de um anúncio no meio de outros vendedores.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">02</span>
+          <div>
+            <h3>Venda a qualquer hora</h3>
+            <p>Catálogo, carrinho e pagamento funcionando sem depender de alguém responder no direct.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">03</span>
+          <div>
+            <h3>Relação direta com o cliente</h3>
+            <p>Os dados dos pedidos ficam com você, o que facilita falar de novo com quem já comprou.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">04</span>
+          <div>
+            <h3>Menos dependência</h3>
+            <p>Você pode continuar nos marketplaces, mas deixa de depender só das regras e das taxas deles.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">05</span>
+          <div>
+            <h3>Catálogo organizado</h3>
+            <p>Produtos com fotos, variações, medidas e descrições completas, fáceis de encontrar.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>INCLUÍDO</span>
-      <h2>O que <br> <span>está incluído.</span></h2>
-      <div class="title-line"></div>
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(03)</span> PARA QUEM É</span>
+        <h2>Feita para o <span>seu mercado.</span></h2>
+      </div>
+      <p class="sec-intro">Cada tipo de produto pede uma vitrine diferente. A loja é planejada a partir do que você vende e de como o seu cliente compra.</p>
     </div>
 
-    <ul class="include-grid">
+    <div class="area-grid reveal">
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5 3.5 6.5l2 4 2-1v11h9v-11l2 1 2-4-5-3c-.5 1.4-1.9 2.3-3.5 2.3S9 4.9 8.5 3.5z"/></svg></span>
+        <h3>Moda e acessórios</h3>
+        <p>Variações de tamanho e cor, tabela de medidas e fotos que mostram o caimento.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11l3 5-8.5 11L3.5 9l3-5zM3.5 9h17M9.5 4 12 20M14.5 4 12 20"/></svg></span>
+        <h3>Cosméticos e beleza</h3>
+        <p>Ativos, modo de uso e kits de produtos explicados com clareza.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5C4.5 11 9 5 19.5 4.5 19.5 14 14 19.5 5 19.5zM5 19.5c3-4.5 6-7.5 10-10"/></svg></span>
+        <h3>Alimentos e produtos naturais</h3>
+        <p>Ingredientes, validade e regras de entrega para produtos que pedem cuidado.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.2a4.3 4.3 0 0 0-5.3 5.5L3.8 15.1a1.9 1.9 0 0 0 2.7 2.7l5.4-5.4a4.3 4.3 0 0 0 5.5-5.3l-2.6 2.6-2.3-.4-.4-2.3 2.4-2.8z"/></svg></span>
+        <h3>Produção própria</h3>
+        <p>Produtos feitos sob encomenda, com o tempo de produção explicado ao cliente.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10v10h15V10M3.5 10l1.8-5.5h13.4L20.5 10zM9.5 20v-5h5v5"/></svg></span>
+        <h3>Lojas físicas</h3>
+        <p>Para quem já vende no balcão e quer levar o catálogo para a internet.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5l8-2v17M12 9h8v11M7 8h2M7 12h2M7 16h2M15 13h2M15 16h2M3 20h18"/></svg></span>
+        <h3>Venda para empresas</h3>
+        <p>Catálogo com pedido mínimo e condições comerciais para revendedores.</p>
+      </article>
+    </div>
+
+    <p class="area-more">Vende outro tipo de produto? <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20lojas%20virtuais%20e%20quero%20conversar%20sobre%20uma%20loja%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Me conte pelo WhatsApp</a></p>
+  </section>
+
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(04)</span> ERROS COMUNS</span>
+        <h2>Por que tantas lojas <span>virtuais não vendem.</span></h2>
+      </div>
+      <p class="sec-intro">Visitas sem vendas quase sempre têm a mesma causa: alguma coisa atrapalhou o cliente entre o produto e o pagamento.</p>
+    </div>
+
+    <div class="fail-grid reveal">
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Fotos ruins</h3>
+        <p>Imagens pequenas ou escuras que não mostram o produto de verdade.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Descrição incompleta</h3>
+        <p>Falta medida, material ou modo de uso, e o cliente desiste.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Frete escondido</h3>
+        <p>O valor da entrega só aparece no fim da compra.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Pagamento cansativo</h3>
+        <p>Etapas e campos demais até finalizar o pedido.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Sem versão para celular</h3>
+        <p>Carrinho e pagamento difíceis de usar na tela pequena.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Loja lenta</h3>
+        <p>Muitos produtos e imagens sem otimização deixam tudo pesado.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Pouca confiança</h3>
+        <p>Sem política de trocas, CNPJ e canais de contato visíveis.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Categorias confusas</h3>
+        <p>O cliente não encontra o produto que veio procurar.</p>
+      </article>
+    </div>
+
+    <p class="fail-close reveal">O cliente compara preço e confiança em poucos cliques. <strong>A loja precisa facilitar a decisão.</strong></p>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(05)</span> O QUE VOCÊ RECEBE</span>
+        <h2>O que você <span>recebe.</span></h2>
+      </div>
+      <p class="sec-intro">Uma loja virtual completa, pronta para vender.</p>
+    </div>
+
+    <ul class="include-grid reveal">
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Design sob medida</h3>
+        <p>Visual criado a partir da sua marca, para a loja não parecer mais uma.</p>
+      </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Catálogo de produtos</h3>
-        <p>Produtos com fotos, descrição, variações como tamanho e cor, e categorias para facilitar a busca.</p>
+        <p>Categorias, variações, fotos e descrições organizadas.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Carrinho e checkout</h3>
-        <p>Compra em poucos passos, do carrinho à confirmação do pedido.</p>
+        <h3>Carrinho e pagamento online</h3>
+        <p>Pagamento por cartão, Pix e outros meios, conforme a plataforma escolhida.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Pagamento online</h3>
-        <p>Integração com meios de pagamento como Pix e cartão, de acordo com a plataforma escolhida.</p>
+        <h3>Cálculo de frete</h3>
+        <p>Frete calculado no carrinho, de acordo com as formas de entrega que você usa.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Gestão de pedidos</h3>
-        <p>Painel para acompanhar pedidos, atualizar o estoque e cadastrar novos produtos.</p>
+        <p>Painel para acompanhar pedidos, estoque e clientes.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Versão para celular</h3>
-        <p>Vitrine e checkout pensados para comprar pelo celular sem dificuldade.</p>
+        <p>Compra completa pensada para a tela do celular.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Botão de WhatsApp</h3>
-        <p>Para o cliente tirar dúvidas antes de comprar, sem sair da loja.</p>
+        <h3>Páginas de confiança</h3>
+        <p>Trocas, entregas e privacidade, com os dados da empresa visíveis.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>SEO básico</h3>
-        <p>Páginas de produto e de categoria com título e descrição próprios, para serem encontradas no Google.</p>
-      </li>
-      <li class="include-item">
-        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Velocidade</h3>
-        <p>Imagens otimizadas para a vitrine abrir rápido mesmo com muitos produtos.</p>
+        <h3>Estrutura para o Google</h3>
+        <p>Produtos e categorias com títulos e descrições próprios.</p>
       </li>
     </ul>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>COMO FUNCIONA</span>
-      <h2>Como <br> <span>funciona.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">A loja é planejada a partir da sua operação: o que você vende, como entrega e como recebe.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(06)</span> QUEM FAZ</span>
+        <h2>Com quem você <span>vai trabalhar.</span></h2>
+      </div>
     </div>
 
-    <div class="why-grid page-steps">
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 01</span>
-        <h3>Produtos e operação</h3>
-        <p>Entendemos o que você vende, como entrega e como quer receber os pagamentos.</p>
-      </article>
-
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 02</span>
-        <h3>Estrutura da loja</h3>
-        <p>Definimos categorias, páginas de produto, frete e formas de pagamento.</p>
-      </article>
-
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 03</span>
-        <h3>Design e integrações</h3>
-        <p>A loja ganha o visual da marca e os pagamentos e o frete são configurados.</p>
-      </article>
-
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 04</span>
-        <h3>Testes e lançamento</h3>
-        <p>Fazemos compras de teste, você revisa e a loja é publicada pronta para vender.</p>
-      </article>
-    </div>
-
-    <a href="como-funciona.html" class="cta-link page-more">
-      <span>Ver o processo completo</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-  </section>
-
-  <section class="faq-section page-faq reveal">
-    <div class="faq-title">
-      <span>FAQ</span>
-      <h2>Perguntas <br><span>frequentes.</span></h2>
-      <div class="title-line"></div>
-    </div>
-
-    <div class="faq-container">
-
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
-          Quais formas de pagamento a loja aceita?
-          <span aria-hidden="true">+</span>
-        </button>
-
-        <div class="faq-answer" id="faq-answer-1">
-          <p>
-            Depende da plataforma de pagamento escolhida para o projeto. As mais usadas permitem Pix, cartão de crédito e boleto. Definimos juntos a opção que faz mais sentido para o seu negócio.
-          </p>
-        </div>
+    <div class="who reveal">
+      <div class="who-photo">
+        <img src="foto-saulo.jpg" alt="Saulo Nunes, desenvolvedor web da NunesWebStudio" width="1080" height="1440" loading="lazy" decoding="async">
       </div>
 
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
-          Eu mesmo consigo cadastrar os produtos?
-          <span aria-hidden="true">+</span>
-        </button>
+      <div class="who-text">
+        <p class="who-name">Saulo Nunes <span>Fundador da NunesWebStudio</span></p>
 
-        <div class="faq-answer" id="faq-answer-2">
-          <p>
-            Sim. A loja tem um painel para cadastrar produtos, alterar preços e acompanhar pedidos. Na entrega, eu mostro como usar cada parte.
-          </p>
-        </div>
+        <p>
+          Sou Saulo Nunes, desenvolvedor web e fundador da NunesWebStudio.
+          Transformo ideias e negócios em experiências digitais profissionais,
+          criadas para transmitir confiança, valorizar a marca e gerar novas oportunidades.
+        </p>
+
+        <p>
+          Desenvolvo sites corporativos, landing pages, E-commerce e sistemas web
+          personalizados para empresas que entendem que sua presença digital precisa
+          fazer mais do que simplesmente existir — ela precisa representar o nível
+          do negócio.
+        </p>
+
+        <p>
+          Cada projeto combina design premium, copy estratégica e desenvolvimento
+          cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos
+          de cada empresa.
+        </p>
+
+        <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20lojas%20virtuais%20e%20quero%20conversar%20sobre%20uma%20loja%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="cta-link">
+          <span>Conversar no WhatsApp</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
-
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
-          Como funciona o frete?
-          <span aria-hidden="true">+</span>
-        </button>
-
-        <div class="faq-answer" id="faq-answer-3">
-          <p>
-            O frete pode ser calculado por integração com transportadoras ou Correios, por uma tabela própria ou com retirada no local. A forma é definida na proposta, conforme a sua operação.
-          </p>
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
-          Vale a pena ter loja própria se já vendo em marketplace?
-          <span aria-hidden="true">+</span>
-        </button>
-
-        <div class="faq-answer" id="faq-answer-4">
-          <p>
-            Os dois podem funcionar juntos. O marketplace traz visitantes da própria plataforma; a loja própria dá controle sobre a marca, a apresentação dos produtos e o relacionamento com quem compra.
-          </p>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>VEJA TAMBÉM</span>
-      <h2>Outras <br> <span>páginas.</span></h2>
-      <div class="title-line"></div>
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(07)</span> PROJETOS</span>
+        <h2>Alguns projetos <span>que entreguei.</span></h2>
+      </div>
+      <p class="sec-intro">Projetos reais desenvolvidos pela NunesWebStudio, com o mesmo cuidado de design e de velocidade que uma loja precisa.</p>
     </div>
 
-    <div class="related-grid">
-      <a href="criacao-de-sites.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Criação de Sites</h3>
-        <p>Site institucional para apresentar sua empresa, seus serviços e seus canais de contato.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
+    <div class="proj-grid reveal">
+      <a href="projetos.html#odonto-prime" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/odonto-prime-mockup.webp" alt="Site da Odonto Prime exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Odonto Prime</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
       </a>
-
-      <a href="landing-pages.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Landing Pages</h3>
-        <p>Página com um único objetivo, feita para receber o tráfego de anúncios e gerar contatos.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
+      <a href="projetos.html#helena-duarte" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/helena-duarte-mockup.webp" alt="Site da Dra. Helena Duarte exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Dra. Helena Duarte</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
       </a>
-
-      <a href="portfolio.html" class="related-card">
-        <span class="related-label">TRABALHOS</span>
-        <h3>Portfólio</h3>
-        <p>Veja projetos desenvolvidos pela NunesWebStudio para diferentes negócios.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
+      <a href="projetos.html#nuneswebstudio" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/nuneswebstudio-mockup.webp" alt="Site da NunesWebStudio exibido em um MacBook e em um iPhone" width="1440" height="1080" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Identidade visual · Site institucional</span>
+          <span class="proj-name">NunesWebStudio</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
       </a>
+      <!-- PREENCHER: projeto de loja virtual (imagem do mockup em img/portfolio/, nome e tipo), quando houver -->
     </div>
 
-    <a href="/" class="cta-link page-more">
-      <span>Voltar para a página inicial</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <a href="projetos.html" class="cta-link page-more">
+      <span>Ver todos os projetos</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </section>
 
@@ -359,20 +434,31 @@
       <span>CONTATO</span>
 
       <h2>
-        Pronto para <br>
-        <span>vender online?</span>
+        Sua marca vendendo <br>
+        <span>pela internet.</span>
       </h2>
 
       <div class="title-line"></div>
 
       <p>
-        Conte o que você vende e como trabalha hoje. Eu retorno com uma proposta de loja virtual com escopo, prazo e investimento.
+        Conte o que você vende e como vende hoje. Eu retorno com uma proposta de loja virtual para o seu negócio.
       </p>
     </div>
 
-    <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Lojas%20Virtuais%20e%20quero%20conversar%20sobre%20uma%20loja%20online%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn cta-btn">
+    <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20lojas%20virtuais%20e%20quero%20conversar%20sobre%20uma%20loja%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn cta-btn">
       Conversar no WhatsApp
     </a>
+
+    <p class="cta-related">
+      Veja também:
+      <a href="criacao-de-sites.html">Criação de Sites</a>
+      <span aria-hidden="true">·</span>
+      <a href="landing-pages.html">Landing Pages</a>
+      <span aria-hidden="true">·</span>
+      <a href="projetos.html">Projetos</a>
+      <span aria-hidden="true">·</span>
+      <a href="/">Página inicial</a>
+    </p>
 
   </section>
 
@@ -391,8 +477,7 @@
         <nav class="foot-nav" aria-label="Rodapé">
           <a href="/" class="foot-nav-link">Início</a>
           <a href="/#servicos" class="foot-nav-link">Serviços</a>
-          <a href="portfolio.html" class="foot-nav-link">Portfólio</a>
-          <a href="como-funciona.html" class="foot-nav-link">Como Funciona</a>
+          <a href="projetos.html" class="foot-nav-link">Projetos</a>
           <a href="/#contato" class="foot-nav-link">Contato</a>
         </nav>
 
@@ -414,11 +499,11 @@
               <a href="sites-para-medicos.html" class="foot-link">Médicos e Clínicas</a>
               <a href="sites-para-advogados.html" class="foot-link">Advogados</a>
               <a href="sites-para-imobiliarias.html" class="foot-link">Imobiliárias</a>
+              <a href="segmentos.html" class="foot-link">Todos os segmentos</a>
             </div>
             <div class="foot-col">
               <p class="foot-label">Links</p>
-              <a href="portfolio.html" class="foot-link">Portfólio</a>
-              <a href="como-funciona.html" class="foot-link">Como funciona</a>
+              <a href="projetos.html" class="foot-link">Projetos</a>
               <a href="politica-de-privacidade.pdf" target="_blank" rel="noopener" class="foot-link">Política de privacidade</a>
             </div>
             <div class="foot-col">

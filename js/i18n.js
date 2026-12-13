@@ -1,5 +1,5 @@
 /* =========================================================
-   IDIOMA PT / EN — usado por index.html e como-funciona.html
+   IDIOMA PT / EN — usado pelo index.html e pelas páginas de serviços, segmentos e projetos
 
    O HTML continua escrito em português (bom para SEO e para quem
    está sem JS). Ao escolher EN, cada trecho de texto da página é
@@ -22,10 +22,8 @@
 
   var PT_EN = {
     /* Título da aba e descrição */
-    "NunesWebStudio | Landing Pages, Sites e Sistemas Web sob Medida": "NunesWebStudio | Landing Pages, Websites and Custom Web Systems",
-    "NunesWebStudio desenvolve landing pages, sites corporativos, lojas virtuais e sistemas web personalizados, com design premium em preto e dourado, foco em clareza, performance e credibilidade digital.": "NunesWebStudio builds landing pages, corporate websites, online stores and custom web systems with premium black-and-gold design, focused on clarity, performance and digital credibility.",
-    "Como Funciona | NunesWebStudio": "How It Works | NunesWebStudio",
-    "Entenda o processo de desenvolvimento da NunesWebStudio: entendimento, estrutura e design, desenvolvimento e publicação do seu projeto.": "Learn about the NunesWebStudio development process: discovery, structure and design, development and launch of your project.",
+    "NunesWebStudio | Criação de Sites e Landing Pages": "NunesWebStudio | Websites and Landing Pages",
+    "Criamos sites e landing pages para médicos, advogados, imobiliárias e lojas virtuais. Design premium, rápido no celular e feito para gerar clientes.": "We build websites and landing pages for doctors, lawyers, real estate agencies and online stores. Premium design, fast on mobile and made to bring in clients.",
 
     /* Menu e acessibilidade */
     "INÍCIO": "HOME",
@@ -178,24 +176,9 @@
     "Contato": "Contact",
     "© 2026 NunesWebStudio. Todos os direitos reservados.": "© 2026 NunesWebStudio. All rights reserved.",
 
-    /* Página "Como funciona" */
-    "PROCESSO DE DESENVOLVIMENTO": "DEVELOPMENT PROCESS",
-    "Da ideia ao site no ar.": "From idea to live website.",
-    "Cada projeto é desenvolvido pensando em gerar resultados para o seu negócio. Do planejamento até a entrega, você acompanha todas as etapas. O prazo varia conforme a complexidade e o escopo do projeto.": "Every project is built to deliver results for your business. From planning to delivery, you follow every stage. The timeline varies according to the project's complexity and scope.",
+    /* Antes da página "Como funciona" (retirada em 13/12/2026); usados no index */
     "O que está incluso": "What's included",
-    "Tudo que você precisa para ter presença digital profissional.": "Everything you need for a professional digital presence.",
-    "Design Premium": "Premium Design",
-    "Interface exclusiva, moderna e pensada para transmitir confiança.": "An exclusive, modern interface designed to build trust.",
-    "Seu site funcionará perfeitamente em celular, tablet e computador.": "Your website will work perfectly on phones, tablets and computers.",
-    "Alta Performance": "High Performance",
-    "Carregamento rápido e experiência otimizada.": "Fast loading and an optimized experience.",
-    "SEO Básico": "SEO Basics",
-    "Estrutura preparada para aparecer nos mecanismos de busca.": "A structure ready to show up in search engines.",
-    "Botões estratégicos para facilitar o contato.": "Strategically placed buttons to make contact easy.",
     "Suporte": "Support",
-    "Auxílio após a entrega para garantir que tudo funcione.": "Help after delivery to make sure everything works.",
-    "Vamos transformar sua ideia em realidade?": "Shall we turn your idea into reality?",
-    "Solicite um orçamento sem compromisso e descubra como um site profissional pode gerar mais clientes para sua empresa.": "Request a no-obligation quote and discover how a professional website can bring more clients to your company.",
 
     /* BLOCO 22 — seções novas, CTAs e orçamento em etapas */
     "POR QUE TER UM SITE": "WHY HAVE A WEBSITE",
@@ -318,13 +301,15 @@
     "Política de privacidade": "Privacy policy",
     "Design e desenvolvimento por NunesWebStudio": "Design and development by NunesWebStudio",
 
-    /* 13/12/2026 — menu e rodapé com as páginas de serviços e
-       segmentos. O conteúdo dessas páginas ainda está só em PT. */
-    "PORTFÓLIO": "PORTFOLIO",
-    "COMO FUNCIONA": "HOW IT WORKS",
-    "Portfólio": "Portfolio",
-    "Como Funciona": "How It Works",
-    "Como funciona": "How it works",
+    /* 13/12/2026 — menu (com submenu de duas colunas) e rodapé com as
+       páginas de serviços, segmentos e projetos. O conteúdo dessas
+       páginas ainda está só em PT. */
+    "Por segmento": "By industry",
+    "Ver todos os segmentos": "See all industries",
+    "Todos os segmentos": "All industries",
+    "Site institucional completo": "Complete company website",
+    "Página para anúncios e captação": "Page for ads and lead capture",
+    "Venda online com pagamento": "Online sales with checkout",
     "Criação de Sites": "Website Design",
     "Lojas Virtuais": "Online Stores",
     "Segmentos": "Industries",

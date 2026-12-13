@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Criação de Sites Profissionais | NunesWebStudio</title>
   <meta name="description" content="Criação de sites profissionais para empresas e profissionais liberais: design sob medida, versão para celular, botão de WhatsApp e estrutura para o Google.">
+
   <link rel="canonical" href="https://nuneswebstudio.com.br/criacao-de-sites.html">
 
   <meta property="og:title" content="Criação de Sites Profissionais | NunesWebStudio">
@@ -22,30 +23,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <!-- Trilha da página nos resultados do Google -->
+  <!-- Trilha da página para o Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Início",
-        "item": "https://nuneswebstudio.com.br/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Serviços",
-        "item": "https://nuneswebstudio.com.br/#servicos"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "Criação de Sites",
-        "item": "https://nuneswebstudio.com.br/criacao-de-sites.html"
-      }
+      { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://nuneswebstudio.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://nuneswebstudio.com.br/#servicos" },
+      { "@type": "ListItem", "position": 3, "name": "Criação de Sites", "item": "https://nuneswebstudio.com.br/criacao-de-sites.html" }
     ]
   }
   </script>
@@ -62,14 +48,23 @@
       <a href="/">INÍCIO</a>
       <div class="nav-item">
         <a href="/#servicos" class="active">SERVIÇOS<svg class="nav-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav-sub">
-          <a href="criacao-de-sites.html" class="active" aria-current="page">Criação de Sites</a>
-          <a href="landing-pages.html">Landing Pages</a>
-          <a href="lojas-virtuais.html">Lojas Virtuais</a>
+        <div class="nav-sub nav-mega">
+          <div class="nav-mega-col">
+            <p class="nav-mega-label">Serviços</p>
+            <a href="criacao-de-sites.html" class="active" aria-current="page"><span class="nav-mega-name">Criação de Sites</span><span class="nav-mega-desc">Site institucional completo</span></a>
+            <a href="landing-pages.html"><span class="nav-mega-name">Landing Pages</span><span class="nav-mega-desc">Página para anúncios e captação</span></a>
+            <a href="lojas-virtuais.html"><span class="nav-mega-name">Lojas Virtuais</span><span class="nav-mega-desc">Venda online com pagamento</span></a>
+          </div>
+          <div class="nav-mega-col nav-mega-col--seg">
+            <p class="nav-mega-label">Segmentos</p>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html" class="nav-mega-all">Ver todos os segmentos</a>
+          </div>
         </div>
       </div>
-      <a href="portfolio.html">PORTFÓLIO</a>
-      <a href="como-funciona.html">COMO FUNCIONA</a>
+      <a href="projetos.html">PROJETOS</a>
       <a href="/#contato">CONTATO</a>
     </nav>
 
@@ -91,14 +86,22 @@
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="mobile-menu-nav" aria-label="Menu">
       <a href="/">Início</a>
-      <a href="/#servicos" class="mobile-menu-parent">Serviços</a>
-      <div class="mobile-menu-sub">
-        <a href="criacao-de-sites.html" class="active" aria-current="page">Criação de Sites</a>
-        <a href="landing-pages.html">Landing Pages</a>
-        <a href="lojas-virtuais.html">Lojas Virtuais</a>
+      <button type="button" class="mobile-menu-acc active" aria-expanded="false" aria-controls="mobile-menu-servicos">Serviços<svg class="mobile-menu-caret" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="mobile-menu-sub" id="mobile-menu-servicos">
+        <div class="mobile-menu-sub-inner">
+          <div class="mobile-menu-sub-list">
+            <a href="criacao-de-sites.html" class="active" aria-current="page">Criação de Sites</a>
+            <a href="landing-pages.html">Landing Pages</a>
+            <a href="lojas-virtuais.html">Lojas Virtuais</a>
+            <span class="mobile-menu-label">Por segmento</span>
+            <a href="sites-para-medicos.html">Médicos e Clínicas</a>
+            <a href="sites-para-advogados.html">Advogados</a>
+            <a href="sites-para-imobiliarias.html">Imobiliárias</a>
+            <a href="segmentos.html">Ver todos os segmentos</a>
+          </div>
+        </div>
       </div>
-      <a href="portfolio.html">Portfólio</a>
-      <a href="como-funciona.html">Como Funciona</a>
+      <a href="projetos.html">Projetos</a>
       <a href="/#contato">Contato</a>
     </nav>
   </div>
@@ -109,144 +112,358 @@
       <ol><li><a href="/">Início</a></li><li><a href="/#servicos">Serviços</a></li><li aria-current="page">Criação de Sites</li></ol>
     </nav>
 
-    <span class="page-eyebrow">SERVIÇO · SITE INSTITUCIONAL</span>
-    <h1>Criação de Sites <span>Profissionais</span></h1>
+    <span class="page-eyebrow">CRIAÇÃO DE SITES</span>
+    <h1 class="page-h1 page-h1--long">Crio sites profissionais para empresas que querem <span>ser levadas a sério na internet.</span></h1>
     <div class="title-line"></div>
-    <p class="page-lead">Um site institucional apresenta sua empresa, seus serviços e seus canais de contato em um endereço próprio, organizado e com a cara do seu negócio. É a página que o cliente abre quando quer confirmar se pode confiar em você.</p>
+    <p class="page-lead">Antes de fechar negócio, o cliente pesquisa. Um site institucional bem feito apresenta a empresa, explica os serviços e leva o visitante até o contato.</p>
 
     <div class="hero-actions">
-      <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Cria%C3%A7%C3%A3o%20de%20Sites%20e%20quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn">
-        Solicitar orçamento
+      <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20cria%C3%A7%C3%A3o%20de%20sites%20e%20quero%20conversar%20sobre%20um%20site%20para%20a%20minha%20empresa." target="_blank" rel="noopener" class="btn">
+        Começar meu projeto
       </a>
-      <a href="portfolio.html" class="btn-secondary">
-        Ver portfólio <span class="btn-arrow" aria-hidden="true">→</span>
+
+      <a href="projetos.html" class="btn-secondary">
+        Ver projetos <span class="btn-arrow" aria-hidden="true">→</span>
       </a>
     </div>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>PARA QUEM É</span>
-      <h2>Para quem <br> <span>é este serviço.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Se hoje o seu negócio depende só do Instagram ou de um perfil no Google, quem pesquisa por você encontra informações soltas, incompletas ou desatualizadas. O site reúne tudo em um lugar só e passa uma imagem mais sólida.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-split">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(02)</span> POR QUE IMPORTA</span>
+        <h2>Por que o seu site <span>importa.</span></h2>
+      </div>
+      <p class="sec-intro">As redes sociais mostram o dia a dia. O site é o lugar onde o cliente encontra tudo o que precisa para decidir.</p>
     </div>
 
-    <div class="page-cards">
-      <article class="audience-card">
-        <span class="audience-label">EMPRESAS</span>
-        <h3>Empresas e prestadores de serviço</h3>
-        <p>Para apresentar o que a empresa faz, onde atende e como contratar, com uma estrutura que pode crescer junto com o negócio.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-label">PROFISSIONAIS</span>
-        <h3>Profissionais liberais e consultores</h3>
-        <p>Para quem vende conhecimento e precisa mostrar formação, áreas de atuação e forma de atendimento com clareza.</p>
-      </article>
-
-      <article class="audience-card">
-        <span class="audience-label">RENOVAÇÃO</span>
-        <h3>Quem já tem um site desatualizado</h3>
-        <p>Para trocar um site lento, difícil de ler no celular ou com visual antigo por uma versão nova, rápida e fácil de manter.</p>
-      </article>
+      <ol class="num-list reveal">
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">01</span>
+          <div>
+            <h3>Um endereço no seu controle</h3>
+            <p>O site fica no seu domínio, disponível a qualquer hora, sem depender de mudanças nas regras das redes sociais.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">02</span>
+          <div>
+            <h3>Serviços explicados</h3>
+            <p>Cada serviço apresentado com calma: o que é, para quem é e como contratar.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">03</span>
+          <div>
+            <h3>Credibilidade imediata</h3>
+            <p>Um site profissional mostra que existe uma empresa estruturada por trás do nome.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">04</span>
+          <div>
+            <h3>Mais fácil de encontrar</h3>
+            <p>Páginas organizadas para a busca ajudam quem procura o seu serviço a chegar até você.</p>
+          </div>
+        </li>
+        <li class="num-item">
+          <span class="num-n" aria-hidden="true">05</span>
+          <div>
+            <h3>Contato a um clique</h3>
+            <p>WhatsApp, telefone e e-mail visíveis em todas as páginas.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>INCLUÍDO</span>
-      <h2>O que <br> <span>está incluído.</span></h2>
-      <div class="title-line"></div>
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(03)</span> PARA QUEM É</span>
+        <h2>Feito para o <span>seu negócio.</span></h2>
+      </div>
+      <p class="sec-intro">Uma prestadora de serviços, uma indústria e um profissional liberal precisam mostrar coisas diferentes. A estrutura do site parte do seu modelo de negócio.</p>
     </div>
 
-    <ul class="include-grid">
+    <div class="area-grid reveal">
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.2a4.3 4.3 0 0 0-5.3 5.5L3.8 15.1a1.9 1.9 0 0 0 2.7 2.7l5.4-5.4a4.3 4.3 0 0 0 5.5-5.3l-2.6 2.6-2.3-.4-.4-2.3 2.4-2.8z"/></svg></span>
+        <h3>Prestadores de serviço</h3>
+        <p>Empresas de manutenção, consultoria, engenharia e outras que precisam explicar o que fazem e onde atendem.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg></span>
+        <h3>Profissionais liberais</h3>
+        <p>Contadores, arquitetos, consultores e outros profissionais que vendem a própria experiência.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10v10h15V10M3.5 10l1.8-5.5h13.4L20.5 10zM9.5 20v-5h5v5"/></svg></span>
+        <h3>Comércio local</h3>
+        <p>Lojas e negócios de bairro que querem mostrar produtos, endereço e horário de funcionamento.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5l8-2v17M12 9h8v11M7 8h2M7 12h2M7 16h2M15 13h2M15 16h2M3 20h18"/></svg></span>
+        <h3>Indústrias e distribuidoras</h3>
+        <p>Linhas de produtos apresentadas como catálogo, com contato comercial para orçamentos.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6"/><circle cx="16.5" cy="9" r="2.5"/><path d="M15.5 14.6c2.3.1 4 1.5 4.8 4"/></svg></span>
+        <h3>Empresas com várias unidades</h3>
+        <p>Uma página para cada unidade, com endereço, mapa e contato próprios.</p>
+      </article>
+      <article class="area-card">
+        <span class="area-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5c2.4-.7 4.3-.9 5.3-.8.1 1 0 2.9-.8 5.3-1 3-3.6 5.8-6.8 7.6L9.4 13.8C11.2 10.6 11.5 5.5 14.5 4.5zM9.4 13.8 6 13l2.2-3.6 3.6-.4M12.2 16.6l.8 3.4 3.6-2.2.4-3.6M6.5 17.5l-2 2"/><circle cx="15.5" cy="8.5" r="1.3"/></svg></span>
+        <h3>Empresas começando agora</h3>
+        <p>Uma apresentação profissional desde o primeiro cliente, pronta para crescer junto com o negócio.</p>
+      </article>
+    </div>
+
+    <p class="area-more">Seu negócio não está aqui? <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20cria%C3%A7%C3%A3o%20de%20sites%20e%20quero%20conversar%20sobre%20um%20site%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Me conte pelo WhatsApp</a></p>
+  </section>
+
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(04)</span> ERROS COMUNS</span>
+        <h2>Por que tantos sites <span>de empresa falham.</span></h2>
+      </div>
+      <p class="sec-intro">Muitos sites existem, mas não ajudam: o visitante entra, não entende o que a empresa faz e vai embora.</p>
+    </div>
+
+    <div class="fail-grid reveal">
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Título vago</h3>
+        <p>“Soluções de qualidade” não diz o que a empresa faz nem onde atende.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Sem versão para celular</h3>
+        <p>Menus quebrados e textos cortados na tela do celular.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Carregamento lento</h3>
+        <p>Imagens e efeitos pesados fazem o visitante desistir.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Contato escondido</h3>
+        <p>Telefone e WhatsApp só no rodapé ou numa página separada.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Serviços genéricos</h3>
+        <p>Uma lista de serviços sem explicar como cada um funciona.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Informação velha</h3>
+        <p>Telefones que não atendem, endereços antigos e fotos de anos atrás.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Cara de modelo pronto</h3>
+        <p>O mesmo layout de outras empresas, sem a identidade da marca.</p>
+      </article>
+      <article class="fail-card">
+        <span class="fail-x"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M4 4l6 6M10 4 4 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <h3>Invisível no Google</h3>
+        <p>Páginas sem título nem descrição, difíceis de encontrar na busca.</p>
+      </article>
+    </div>
+
+    <p class="fail-close reveal">O visitante decide em poucos segundos se a empresa é séria. <strong>O site precisa responder isso logo de cara.</strong></p>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(05)</span> O QUE VOCÊ RECEBE</span>
+        <h2>O que você <span>recebe.</span></h2>
+      </div>
+      <p class="sec-intro">Um site institucional completo, pronto para apresentar a empresa e receber contatos.</p>
+    </div>
+
+    <ul class="include-grid reveal">
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Design sob medida</h3>
-        <p>Layout criado a partir da sua marca e do seu público, sem modelo pronto repetido em outros sites.</p>
+        <p>Visual criado a partir da marca da empresa, sem modelo pronto.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Páginas essenciais</h3>
+        <p>Início, sobre, serviços e contato, com a estrutura definida no briefing.</p>
+      </li>
+      <li class="include-item">
+        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h3>Página para cada serviço</h3>
+        <p>Quando faz sentido, cada serviço ganha a sua página, o que ajuda na busca.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Versão para celular</h3>
-        <p>Cada página é pensada também para a tela do celular, onde muita gente abre o site pela primeira vez.</p>
+        <p>Todas as telas revisadas no celular, no tablet e no computador.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Páginas bem organizadas</h3>
-        <p>Início, sobre, serviços e contato estruturados para o visitante achar o que procura em poucos cliques.</p>
+        <h3>WhatsApp e formulário</h3>
+        <p>Botão de WhatsApp em todas as páginas e formulário de contato, se você precisar.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Botão de WhatsApp</h3>
-        <p>Contato direto a partir de qualquer página, com mensagem já preenchida para facilitar o primeiro passo.</p>
+        <h3>Estrutura para o Google</h3>
+        <p>Títulos, descrições, sitemap e organização das páginas preparados para a busca.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h3>Velocidade</h3>
-        <p>Imagens otimizadas e código enxuto, para o site abrir rápido mesmo na internet do celular.</p>
+        <p>Imagens otimizadas e código leve para o site abrir rápido.</p>
       </li>
       <li class="include-item">
         <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>SEO básico</h3>
-        <p>Títulos, descrições, cabeçalhos e sitemap preparados para o Google entender cada página do site.</p>
-      </li>
-      <li class="include-item">
-        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Textos estratégicos</h3>
-        <p>Ajuda na escrita dos textos, para comunicar seus serviços de forma clara e objetiva.</p>
-      </li>
-      <li class="include-item">
-        <span class="include-check"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3>Domínio e hospedagem no seu nome</h3>
-        <p>Eu auxilio na contratação e na configuração, e as contas ficam registradas no seu nome.</p>
+        <h3>Publicação no seu domínio</h3>
+        <p>O site vai ao ar no endereço da sua empresa.</p>
       </li>
     </ul>
   </section>
 
-  <section class="page-section page-section--graphite reveal">
-
-    <div class="cases-title">
-      <span>COMO FUNCIONA</span>
-      <h2>Como <br> <span>funciona.</span></h2>
-      <div class="title-line"></div>
-      <p class="section-lead">Um processo simples, com você acompanhando cada etapa. O prazo é combinado na proposta, de acordo com o tamanho do site.</p>
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(06)</span> QUEM FAZ</span>
+        <h2>Com quem você <span>vai trabalhar.</span></h2>
+      </div>
     </div>
 
-    <div class="why-grid page-steps">
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 01</span>
-        <h3>Conversa inicial</h3>
-        <p>Você conta sobre o negócio, os serviços e o público que quer alcançar.</p>
-      </article>
+    <div class="who reveal">
+      <div class="who-photo">
+        <img src="foto-saulo.jpg" alt="Saulo Nunes, desenvolvedor web da NunesWebStudio" width="1080" height="1440" loading="lazy" decoding="async">
+      </div>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 02</span>
-        <h3>Estrutura das páginas</h3>
-        <p>Definimos quais páginas o site terá e o que cada uma precisa dizer.</p>
-      </article>
+      <div class="who-text">
+        <p class="who-name">Saulo Nunes <span>Fundador da NunesWebStudio</span></p>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 03</span>
-        <h3>Design e desenvolvimento</h3>
-        <p>O layout ganha forma e vira um site funcional, testado no celular e no computador.</p>
-      </article>
+        <p>
+          Sou Saulo Nunes, desenvolvedor web e fundador da NunesWebStudio.
+          Transformo ideias e negócios em experiências digitais profissionais,
+          criadas para transmitir confiança, valorizar a marca e gerar novas oportunidades.
+        </p>
 
-      <article class="why-card">
-        <span class="why-num" aria-hidden="true">ETAPA 04</span>
-        <h3>Revisão e publicação</h3>
-        <p>Você revisa, os ajustes combinados são feitos e o site vai ao ar no seu domínio.</p>
-      </article>
+        <p>
+          Desenvolvo sites corporativos, landing pages, E-commerce e sistemas web
+          personalizados para empresas que entendem que sua presença digital precisa
+          fazer mais do que simplesmente existir — ela precisa representar o nível
+          do negócio.
+        </p>
+
+        <p>
+          Cada projeto combina design premium, copy estratégica e desenvolvimento
+          cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos
+          de cada empresa.
+        </p>
+
+        <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20cria%C3%A7%C3%A3o%20de%20sites%20e%20quero%20conversar%20sobre%20um%20site%20para%20a%20minha%20empresa." target="_blank" rel="noopener" class="cta-link">
+          <span>Conversar no WhatsApp</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section sec page-section--graphite reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(07)</span> PROJETOS</span>
+        <h2>Alguns projetos <span>que entreguei.</span></h2>
+      </div>
+      <p class="sec-intro">Projetos reais desenvolvidos pela NunesWebStudio. Cada um partiu do público e do objetivo daquele negócio.</p>
     </div>
 
-    <a href="como-funciona.html" class="cta-link page-more">
-      <span>Ver o processo completo</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="proj-grid reveal">
+      <a href="projetos.html#odonto-prime" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/odonto-prime-mockup.webp" alt="Site da Odonto Prime exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Odonto Prime</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#helena-duarte" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/helena-duarte-mockup.webp" alt="Site da Dra. Helena Duarte exibido em um MacBook" width="1200" height="896" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Site institucional · Saúde</span>
+          <span class="proj-name">Dra. Helena Duarte</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+      <a href="projetos.html#nuneswebstudio" class="proj-card">
+        <span class="proj-media">
+          <img src="img/portfolio/nuneswebstudio-mockup.webp" alt="Site da NunesWebStudio exibido em um MacBook e em um iPhone" width="1440" height="1080" loading="lazy" decoding="async">
+        </span>
+        <span class="proj-body">
+          <span class="proj-type">Identidade visual · Site institucional</span>
+          <span class="proj-name">NunesWebStudio</span>
+          <span class="proj-go" aria-hidden="true">Ver projeto →</span>
+        </span>
+      </a>
+    </div>
+
+    <a href="projetos.html" class="cta-link page-more">
+      <span>Ver todos os projetos</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </section>
 
-  <section class="faq-section page-faq reveal">
+  <section class="page-section sec page-section--dark reveal">
+    <div class="sec-head reveal">
+      <div class="sec-head-title">
+        <span class="sec-eyebrow"><span class="sec-num">(08)</span> PROCESSO</span>
+        <h2>Do briefing <span>ao ar.</span></h2>
+      </div>
+      <p class="sec-intro">Todo site passa pelas mesmas etapas, e você acompanha e aprova cada uma delas.</p>
+    </div>
+
+    <ol class="steps-grid reveal">
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">01</span>
+        <h3>Conversa inicial</h3>
+        <p>Uma conversa pelo WhatsApp ou por chamada para entender o seu negócio, o que você precisa e se o projeto faz sentido para os dois lados.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">02</span>
+        <h3>Briefing</h3>
+        <p>Você responde a um roteiro de perguntas sobre público, serviços, diferenciais e referências. É a base de todas as decisões do projeto.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">03</span>
+        <h3>Estrutura e texto</h3>
+        <p>Defino as seções, a ordem das informações e os textos de cada parte, no tom certo para quem vai visitar a página. Você revisa e aprova.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">04</span>
+        <h3>Design</h3>
+        <p>O visual é criado sob medida para a sua marca. Você vê o layout antes do desenvolvimento e aprova ou pede ajustes.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">05</span>
+        <h3>Desenvolvimento</h3>
+        <p>A página é programada, revisada no celular, no tablet e no computador e otimizada para abrir rápido.</p>
+      </li>
+      <li class="step-item">
+        <span class="step-n" aria-hidden="true">06</span>
+        <h3>Publicação</h3>
+        <p>O site vai ao ar no seu domínio, com a base para o Google configurada e as orientações para os próximos passos.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="faq-section page-faq page-section--graphite reveal">
     <div class="faq-title">
       <span>FAQ</span>
       <h2>Perguntas <br><span>frequentes.</span></h2>
@@ -263,87 +480,77 @@
 
         <div class="faq-answer" id="faq-answer-1">
           <p>
-            Depende do que o seu negócio precisa comunicar. Um site institucional costuma ter início, sobre, serviços e contato, e pode ganhar uma página para cada serviço ou um blog. O número exato de páginas é definido na proposta.
+            Depende do que a empresa precisa mostrar. O número de páginas é definido no briefing, a partir dos seus serviços e do seu público, e entra na proposta.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
-          Vou conseguir atualizar o site depois?
+          Eu preciso ter os textos prontos?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-2">
           <p>
-            Sim. Textos, fotos, serviços e páginas podem ser atualizados depois da entrega. Na proposta, combinamos como essas atualizações serão feitas.
+            Não. A estrutura e os textos são feitos junto com você, a partir do briefing. Se você já tiver algum material, ele é aproveitado.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
-          Meu site vai aparecer no Google?
+          Preciso ter domínio e hospedagem?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-3">
           <p>
-            O site é entregue com a estrutura básica de SEO: título e descrição em cada página, cabeçalhos organizados, sitemap e carregamento rápido. Isso ajuda o Google a entender o site, mas a posição nos resultados também depende da concorrência e do tempo, e ninguém pode garantir o primeiro lugar.
+            Se ainda não tiver, eu oriento na contratação. Se já tiver, o site é publicado no que você já usa, quando for possível.
           </p>
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
-          Já tenho um site. Dá para refazer usando o mesmo domínio?
+          Qual a diferença entre um site e uma landing page?
           <span aria-hidden="true">+</span>
         </button>
 
         <div class="faq-answer" id="faq-answer-4">
           <p>
-            Sim. O novo site pode ser publicado no mesmo domínio, e o conteúdo antigo que ainda faz sentido pode ser aproveitado e reescrito.
+            O site apresenta a empresa inteira, com várias páginas. A <a href="landing-pages.html">landing page</a> é uma página única, com um objetivo só, geralmente usada em anúncios. Muitas empresas usam os dois.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+          O site vai aparecer no Google?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-5">
+          <p>
+            O site é entregue com a estrutura que o Google precisa para ler as páginas. A posição nos resultados depende de vários fatores, como concorrência e conteúdo, e ninguém pode garanti-la.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+          Posso mudar o site depois de pronto?
+          <span aria-hidden="true">+</span>
+        </button>
+
+        <div class="faq-answer" id="faq-answer-6">
+          <p>
+            Pode. Ajustes e novas páginas podem ser feitos depois da entrega, e a forma de fazer isso é combinada no briefing.
           </p>
         </div>
       </div>
 
     </div>
-  </section>
-
-  <section class="page-section page-section--dark reveal">
-
-    <div class="cases-title">
-      <span>VEJA TAMBÉM</span>
-      <h2>Outras <br> <span>páginas.</span></h2>
-      <div class="title-line"></div>
-    </div>
-
-    <div class="related-grid">
-      <a href="landing-pages.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Landing Pages</h3>
-        <p>Página com um único objetivo, feita para receber o tráfego de anúncios e gerar contatos.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-
-      <a href="lojas-virtuais.html" class="related-card">
-        <span class="related-label">SERVIÇO</span>
-        <h3>Lojas Virtuais</h3>
-        <p>Loja online com catálogo, carrinho e pagamento para vender pela internet.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-
-      <a href="portfolio.html" class="related-card">
-        <span class="related-label">TRABALHOS</span>
-        <h3>Portfólio</h3>
-        <p>Veja projetos desenvolvidos pela NunesWebStudio para diferentes negócios.</p>
-        <span class="related-go" aria-hidden="true">Ver página →</span>
-      </a>
-    </div>
-
-    <a href="/" class="cta-link page-more">
-      <span>Voltar para a página inicial</span> <svg class="cta-link-arrow" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
   </section>
 
   <section class="cta page-cta reveal">
@@ -359,20 +566,31 @@
       <span>CONTATO</span>
 
       <h2>
-        Vamos tirar o seu <br>
-        <span>site do papel?</span>
+        Sua empresa com um site <br>
+        <span>à altura do que ela é.</span>
       </h2>
 
       <div class="title-line"></div>
 
       <p>
-        Conte o que você faz e o que espera do site. Eu retorno com uma proposta com escopo, prazo e investimento.
+        Conte sobre a sua empresa e o que você espera do site. Eu retorno com uma proposta personalizada.
       </p>
     </div>
 
-    <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20Cria%C3%A7%C3%A3o%20de%20Sites%20e%20quero%20conversar%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener" class="btn cta-btn">
+    <a href="https://wa.me/5579998365235?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20cria%C3%A7%C3%A3o%20de%20sites%20e%20quero%20conversar%20sobre%20um%20site%20para%20a%20minha%20empresa." target="_blank" rel="noopener" class="btn cta-btn">
       Conversar no WhatsApp
     </a>
+
+    <p class="cta-related">
+      Veja também:
+      <a href="landing-pages.html">Landing Pages</a>
+      <span aria-hidden="true">·</span>
+      <a href="lojas-virtuais.html">Lojas Virtuais</a>
+      <span aria-hidden="true">·</span>
+      <a href="segmentos.html">Todos os segmentos</a>
+      <span aria-hidden="true">·</span>
+      <a href="/">Página inicial</a>
+    </p>
 
   </section>
 
@@ -391,8 +609,7 @@
         <nav class="foot-nav" aria-label="Rodapé">
           <a href="/" class="foot-nav-link">Início</a>
           <a href="/#servicos" class="foot-nav-link">Serviços</a>
-          <a href="portfolio.html" class="foot-nav-link">Portfólio</a>
-          <a href="como-funciona.html" class="foot-nav-link">Como Funciona</a>
+          <a href="projetos.html" class="foot-nav-link">Projetos</a>
           <a href="/#contato" class="foot-nav-link">Contato</a>
         </nav>
 
@@ -414,11 +631,11 @@
               <a href="sites-para-medicos.html" class="foot-link">Médicos e Clínicas</a>
               <a href="sites-para-advogados.html" class="foot-link">Advogados</a>
               <a href="sites-para-imobiliarias.html" class="foot-link">Imobiliárias</a>
+              <a href="segmentos.html" class="foot-link">Todos os segmentos</a>
             </div>
             <div class="foot-col">
               <p class="foot-label">Links</p>
-              <a href="portfolio.html" class="foot-link">Portfólio</a>
-              <a href="como-funciona.html" class="foot-link">Como funciona</a>
+              <a href="projetos.html" class="foot-link">Projetos</a>
               <a href="politica-de-privacidade.pdf" target="_blank" rel="noopener" class="foot-link">Política de privacidade</a>
             </div>
             <div class="foot-col">
