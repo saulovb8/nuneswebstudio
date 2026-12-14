@@ -325,7 +325,13 @@
     "Site da Odonto Prime aberto em um notebook e em um celular": "Odonto Prime website on a laptop and a phone",
     "Exemplo de landing page de um escritório de advocacia, em um notebook e em um celular": "Sample landing page for a law firm, on a laptop and a phone",
     "Exemplo de painel administrativo com receita, pedidos e clientes, em um notebook": "Sample admin dashboard with revenue, orders and customers, on a laptop",
-    "Exemplo de loja virtual em dois celulares: vitrine e página do produto": "Sample online store on two phones: storefront and product page"
+    "Exemplo de loja virtual em dois celulares: vitrine e página do produto": "Sample online store on two phones: storefront and product page",
+
+    /* 13/12/2026 — página Criação de Sites em Aracaju (o conteúdo dela
+       fica só em PT), linha de região no rodapé e frase no Sobre do index. */
+    "Criação de Sites em Aracaju": "Website Design in Aracaju",
+    "Aracaju · Sergipe · Atendimento em todo o Brasil": "Aracaju · Sergipe · Serving all of Brazil",
+    "Cada projeto combina design premium, copy estratégica e desenvolvimento cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos de cada empresa. Atendo empresas e profissionais de Aracaju, de todo Sergipe e de outros estados, com atendimento online.": "Every project combines premium design, strategic copy and careful development, creating a fast, modern experience aligned with each company's goals. I work with companies and professionals in Aracaju, across Sergipe and in other states, with online service."
   };
 
   /* Dicionário inverso (EN → PT), montado a partir do de cima. */
