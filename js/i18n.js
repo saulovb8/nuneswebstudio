@@ -57,7 +57,7 @@
     "Feito sob medida": "Tailor-made",
     "PARA CADA NEGÓCIO": "FOR EVERY BUSINESS",
     "Sou Saulo Nunes, desenvolvedor web e fundador da NunesWebStudio. Transformo ideias e negócios em experiências digitais profissionais, criadas para transmitir confiança, valorizar a marca e gerar novas oportunidades.": "I'm Saulo Nunes, web developer and founder of NunesWebStudio. I turn ideas and businesses into professional digital experiences, designed to build trust, strengthen the brand and create new opportunities.",
-    "Desenvolvo sites corporativos, landing pages, lojas virtuais e sistemas web personalizados para empresas que entendem que sua presença digital precisa fazer mais do que simplesmente existir — ela precisa representar o nível do negócio.": "I develop corporate websites, landing pages, online stores and custom web systems for companies that understand their digital presence must do more than simply exist — it has to reflect the level of the business.",
+    "Desenvolvo sites corporativos, landing pages, E-commerce e sistemas web personalizados para empresas que entendem que sua presença digital precisa fazer mais do que simplesmente existir — ela precisa representar o nível do negócio.": "I develop corporate websites, landing pages, online stores and custom web systems for companies that understand their digital presence must do more than simply exist — it has to reflect the level of the business.",
     "Cada projeto combina design premium, copy estratégica e desenvolvimento cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos de cada empresa.": "Every project combines premium design, strategic copy and careful development, creating a fast, modern experience aligned with each company's goals.",
     "Responsivo": "Responsive",
     "SEO básico": "Basic SEO",
@@ -325,13 +325,13 @@
     "Site da Odonto Prime aberto em um notebook e em um celular": "Odonto Prime website on a laptop and a phone",
     "Exemplo de landing page de um escritório de advocacia, em um notebook e em um celular": "Sample landing page for a law firm, on a laptop and a phone",
     "Exemplo de painel administrativo com receita, pedidos e clientes, em um notebook": "Sample admin dashboard with revenue, orders and customers, on a laptop",
-    "Exemplo de loja virtual em dois celulares: vitrine e página do produto": "Sample online store on two phones: storefront and product page",
+    "Exemplo de loja virtual de perfumes no notebook e no celular": "Sample perfume online store on a laptop and a phone",
 
     /* 13/12/2026 — página Criação de Sites em Aracaju (o conteúdo dela
        fica só em PT), linha de região no rodapé e frase no Sobre do index. */
     "Criação de Sites em Aracaju": "Website Design in Aracaju",
-    "Aracaju · Sergipe · Atendimento em todo o Brasil": "Aracaju · Sergipe · Serving all of Brazil",
-    "Cada projeto combina design premium, copy estratégica e desenvolvimento cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos de cada empresa. Atendo empresas e profissionais de Aracaju, de todo Sergipe e de outros estados, com atendimento online.": "Every project combines premium design, strategic copy and careful development, creating a fast, modern experience aligned with each company's goals. I work with companies and professionals in Aracaju, across Sergipe and in other states, with online service."
+    "Aracaju · Sergipe · Brasil · Atendimento internacional": "Aracaju · Sergipe · Brazil · International clients",
+    "Cada projeto combina design premium, copy estratégica e desenvolvimento cuidadoso, criando uma experiência rápida, moderna e alinhada aos objetivos de cada empresa. Atendo empresas e profissionais de Aracaju, de todo Sergipe, de outros estados e de outros países, com atendimento online.": "Every project combines premium design, strategic copy and careful development, creating a fast, modern experience aligned with each company's goals. I work with companies and professionals in Aracaju, across Sergipe, in other states and in other countries, with online service."
   };
 
   /* Dicionário inverso (EN → PT), montado a partir do de cima. */
